@@ -30,9 +30,7 @@ func _assert_round_trip(step: String) -> void:
 func test_step_1_intro_sequence_sets_the_scene() -> void:
 	assert_eq(runner.state().current_room_id, "room_street")
 	assert_eq(runner.stage(), "reach_bar")
-	assert_true(
-		runner.spoken().has("seq_intro_street.line1"), "the intro sequence played"
-	)
+	assert_true(runner.spoken().has("seq_intro_street.line1"), "the intro sequence played")
 	_assert_round_trip("after the intro")
 
 
@@ -92,9 +90,7 @@ func test_step_9_giving_the_coin_reveals_the_password() -> void:
 	assert_true(bool(runner.flag("street.knows_password")))
 	assert_false(runner.has_item("item_coin"), "Herminia went home")
 	assert_eq(runner.entity_state("npc_drunk"), "happy")
-	assert_eq(
-		runner.puzzle_step("learn_password"), Statuses.STEP_DONE, "the branch closed"
-	)
+	assert_eq(runner.puzzle_step("learn_password"), Statuses.STEP_DONE, "the branch closed")
 	_assert_round_trip("after the password")
 
 
@@ -135,7 +131,8 @@ func test_steps_12_and_13_the_reunion_completes_the_demo() -> void:
 	runner.intent(Verbs.TALK, "npc_friend")
 	runner.finish_dialogue()
 	assert_true(
-		runner.spoken().has("dlg_marcos_cant_hear.dani_4"), "the can't-hear gag pointed at the mixer"
+		runner.spoken().has("dlg_marcos_cant_hear.dani_4"),
+		"the can't-hear gag pointed at the mixer"
 	)
 	assert_eq(runner.stage(), "find_friend_inside", "shouting alone does not finish the demo")
 

@@ -48,27 +48,12 @@ func evaluate(condition: Variant) -> bool:
 	if node.has("not"):
 		return not evaluate(node["not"])
 
-	if node.has("flag"):
-		return _compare(queries.get_flag(String(node["flag"]), false), node)
-	if node.has("has_item"):
-		return queries.has_item(String(node["has_item"]))
-	if node.has("entity_state"):
-		return _compare(queries.get_entity_state(String(node["entity_state"])), node)
-	if node.has("entity_var"):
-		var pair: Array = node["entity_var"]
-		return _compare(queries.get_entity_var(String(pair[0]), String(pair[1]), null), node)
-	if node.has("in_room"):
-		return queries.get_current_room() == String(node["in_room"])
-	if node.has("quest_stage"):
-		return _compare(queries.get_quest_stage(String(node["quest_stage"])), node)
-	if node.has("puzzle_step"):
-		var step_pair: Array = node["puzzle_step"]
-		return _compare(queries.get_puzzle_step(String(step_pair[0]), String(step_pair[1])), node)
-	if node.has("node_visits"):
-		return _compare(queries.get_node_visits(String(node["node_visits"])), node)
-	if node.has("attempts"):
-		var attempt_pair: Array = node["attempts"]
-		return _compare(queries.get_attempts(String(attempt_pair[0]), String(attempt_pair[1])), node)
+	# Leaves split in two groups purely for readability: what the world is, and
+	# how far the player has got.
+	if _is_world_leaf(node):
+		return _evaluate_world_leaf(node)
+	if _is_progress_leaf(node):
+		return _evaluate_progress_leaf(node)
 
 	Log.runtime_warning("ConditionEvaluator", "unknown condition shape: %s" % str(node))
 	return false
@@ -126,3 +111,49 @@ func _is_truthy(value: Variant) -> bool:
 	if value is String:
 		return not (value as String).is_empty()
 	return value != null
+
+
+## Leaves describing the state of the world right now.
+func _is_world_leaf(node: Dictionary) -> bool:
+	return (
+		node.has("flag")
+		or node.has("has_item")
+		or node.has("entity_state")
+		or node.has("entity_var")
+		or node.has("in_room")
+	)
+
+
+func _evaluate_world_leaf(node: Dictionary) -> bool:
+	if node.has("flag"):
+		return _compare(queries.get_flag(String(node["flag"]), false), node)
+	if node.has("has_item"):
+		return queries.has_item(String(node["has_item"]))
+	if node.has("entity_state"):
+		return _compare(queries.get_entity_state(String(node["entity_state"])), node)
+	if node.has("entity_var"):
+		var pair: Array = node["entity_var"]
+		return _compare(queries.get_entity_var(String(pair[0]), String(pair[1]), null), node)
+	return queries.get_current_room() == String(node["in_room"])
+
+
+## Leaves describing how far the playthrough has got.
+func _is_progress_leaf(node: Dictionary) -> bool:
+	return (
+		node.has("quest_stage")
+		or node.has("puzzle_step")
+		or node.has("node_visits")
+		or node.has("attempts")
+	)
+
+
+func _evaluate_progress_leaf(node: Dictionary) -> bool:
+	if node.has("quest_stage"):
+		return _compare(queries.get_quest_stage(String(node["quest_stage"])), node)
+	if node.has("puzzle_step"):
+		var step_pair: Array = node["puzzle_step"]
+		return _compare(queries.get_puzzle_step(String(step_pair[0]), String(step_pair[1])), node)
+	if node.has("node_visits"):
+		return _compare(queries.get_node_visits(String(node["node_visits"])), node)
+	var attempt_pair: Array = node["attempts"]
+	return _compare(queries.get_attempts(String(attempt_pair[0]), String(attempt_pair[1])), node)

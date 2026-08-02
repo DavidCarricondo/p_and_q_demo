@@ -25,18 +25,14 @@ func test_new_game_applies_the_content_config() -> void:
 
 ## Section 7.2: an overlay entry exists only once an entity deviates.
 func test_entity_overlay_is_sparse() -> void:
-	assert_false(
-		harness.state.has_entity_overlay("obj_box"), "untouched entities carry no overlay"
-	)
+	assert_false(harness.state.has_entity_overlay("obj_box"), "untouched entities carry no overlay")
 	assert_eq(harness.queries.get_entity_state("obj_box"), "closed", "read falls through to L0")
 	harness.state.set_entity_state("obj_box", "open")
 	assert_true(harness.state.has_entity_overlay("obj_box"))
 
 
 func test_relationship_tags_are_seeded_from_the_actor_definition() -> void:
-	assert_eq(
-		harness.queries.get_entity_var("npc_guard", "rel_pc_hero"), ["stranger"] as Array
-	)
+	assert_eq(harness.queries.get_entity_var("npc_guard", "rel_pc_hero"), ["stranger"] as Array)
 
 
 func test_flag_defaults() -> void:

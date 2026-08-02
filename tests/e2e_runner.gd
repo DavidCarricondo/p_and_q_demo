@@ -103,9 +103,7 @@ func finish_dialogue() -> void:
 
 ## Walks into a region, which is what publishes `region_entered` in game (10.2).
 func enter_region(region_id: String) -> void:
-	EventBus.publish(
-		Events.REGION_ENTERED, {"region_id": region_id, "actor_id": "pc_player"}
-	)
+	EventBus.publish(Events.REGION_ENTERED, {"region_id": region_id, "actor_id": "pc_player"})
 	_settle()
 
 
@@ -245,8 +243,7 @@ func _enter_room(room_id: String, entry_id: String) -> void:
 	var first_time: bool = not _visited_rooms.has(room_id)
 	_visited_rooms[room_id] = true
 	EventBus.publish(
-		Events.ROOM_ENTERED,
-		{"room_id": room_id, "entry_id": entry_id, "first_time": first_time}
+		Events.ROOM_ENTERED, {"room_id": room_id, "entry_id": entry_id, "first_time": first_time}
 	)
 
 
@@ -275,9 +272,7 @@ func _watch_events() -> void:
 	if not _watchers.is_empty():
 		return
 	for event_name: String in Events.ALL:
-		var handler: Callable = (
-			func(payload: Dictionary) -> void: _on_event(event_name, payload)
-		)
+		var handler: Callable = func(payload: Dictionary) -> void: _on_event(event_name, payload)
 		EventBus.subscribe(event_name, handler)
 		_watchers.append({"event": event_name, "handler": handler})
 
@@ -290,9 +285,17 @@ func _on_event(event_name: String, payload: Dictionary) -> void:
 			var from_index: int = quest.stage_index(String(payload["old_stage"]))
 			var to_index: int = quest.stage_index(String(payload["new_stage"]))
 			if from_index >= 0 and to_index <= from_index:
-				_regressions.append("quest %s: %s -> %s" % [
-					payload["quest_id"], payload["old_stage"], payload["new_stage"]
-				])
+				_regressions.append(
+					(
+						"quest %s: %s -> %s"
+						% [payload["quest_id"], payload["old_stage"], payload["new_stage"]]
+					)
+				)
 	elif event_name == Events.PUZZLE_STEP_CHANGED:
-		if String(payload["old"]) == Statuses.STEP_DONE and String(payload["new"]) != Statuses.STEP_DONE:
-			_regressions.append("puzzle step %s.%s regressed" % [payload["puzzle_id"], payload["step_id"]])
+		if (
+			String(payload["old"]) == Statuses.STEP_DONE
+			and String(payload["new"]) != Statuses.STEP_DONE
+		):
+			_regressions.append(
+				"puzzle step %s.%s regressed" % [payload["puzzle_id"], payload["step_id"]]
+			)

@@ -2,9 +2,9 @@
 .godot/
 /android/
 
-# Exported builds
+# Exported builds (the presets themselves are versioned: they are the
+# release contract CI builds from)
 build/
-export_presets.cfg
 
 # OS / editor noise
 .DS_Store

@@ -39,11 +39,7 @@ static func validate(
 
 ## Shared between objects and actors: names, states, capabilities, rules.
 static func validate_common(
-	report: ValidationReport,
-	refs: ReferenceCollector,
-	ctx: String,
-	data: Dictionary,
-	id: String
+	report: ValidationReport, refs: ReferenceCollector, ctx: String, data: Dictionary, id: String
 ) -> void:
 	refs.add_key(Schema.require_string(report, ctx, data, "display_name_key"), ctx)
 	var initial_state: String = Schema.require_string(report, ctx, data, "initial_state")
@@ -63,7 +59,9 @@ static func validate_common(
 			continue
 		var state_dict: Dictionary = state
 		Schema.check_fields(report, state_ctx, state_dict, STATE_FIELDS)
-		var examine_key: String = Schema.optional_string(report, state_ctx, state_dict, "examine_key")
+		var examine_key: String = Schema.optional_string(
+			report, state_ctx, state_dict, "examine_key"
+		)
 		if examine_key != "":
 			has_look = true
 			# Examine lines are read through the variant selector (11.3), so a
@@ -101,11 +99,7 @@ static func validate_common(
 
 
 static func _validate_capabilities(
-	report: ValidationReport,
-	refs: ReferenceCollector,
-	ctx: String,
-	data: Dictionary,
-	id: String
+	report: ValidationReport, refs: ReferenceCollector, ctx: String, data: Dictionary, id: String
 ) -> void:
 	var capabilities: Dictionary = Schema.optional_dict(report, ctx, data, "capabilities")
 	Schema.check_fields(report, ctx + ".capabilities", capabilities, CAPABILITIES)

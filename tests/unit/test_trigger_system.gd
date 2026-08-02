@@ -57,11 +57,14 @@ func test_disabled_triggers_stay_silent_until_re_enabled() -> void:
 
 ## Effects enqueued by a trigger are appended to the queue, never nested (8.4.3).
 func test_trigger_effects_are_appended_to_the_queue() -> void:
-	harness.run(
-		[
-			{"op": Ops.SET_FLAG, "name": "test.order", "value": "before"},
-			{"op": Ops.INC_FLAG, "name": "test.region_count"},
-		]
+	(
+		harness
+		. run(
+			[
+				{"op": Ops.SET_FLAG, "name": "test.order", "value": "before"},
+				{"op": Ops.INC_FLAG, "name": "test.region_count"},
+			]
+		)
 	)
 	assert_true(harness.interpreter.is_idle())
 
@@ -73,9 +76,7 @@ func test_subscribed_events_come_from_the_corpus() -> void:
 
 
 func test_timers_tick_down_and_publish_once() -> void:
-	harness.run(
-		[{"op": Ops.START_TIMER, "timer_id": "timer_probe", "seconds": 1.0}]
-	)
+	harness.run([{"op": Ops.START_TIMER, "timer_id": "timer_probe", "seconds": 1.0}])
 	assert_true(harness.state.timers.has("timer_probe"))
 	var elapsed: Array[String] = TimerTicker.tick(harness.state, 0.4)
 	assert_true(elapsed.is_empty())

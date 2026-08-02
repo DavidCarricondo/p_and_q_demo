@@ -17,9 +17,7 @@ static func set_quest_stage(
 	quest_engine.set_stage(String(effect["quest_id"]), String(effect["stage"]))
 
 
-static func start_quest(
-	ctx: EffectContext, quest_engine: QuestEngine, effect: Dictionary
-) -> void:
+static func start_quest(ctx: EffectContext, quest_engine: QuestEngine, effect: Dictionary) -> void:
 	if quest_engine == null:
 		ctx.warn("start_quest: no quest engine wired")
 		return
@@ -55,9 +53,7 @@ static func start_puzzle(
 	puzzle_engine.start(String(effect["puzzle_id"]))
 
 
-static func set_trigger_enabled(
-	ctx: EffectContext, effect: Dictionary, enabled: bool
-) -> void:
+static func set_trigger_enabled(ctx: EffectContext, effect: Dictionary, enabled: bool) -> void:
 	var trigger_id: String = String(effect["trigger_id"])
 	if not ctx.corpus.triggers.has(trigger_id):
 		ctx.warn("trigger '%s' does not exist" % trigger_id)

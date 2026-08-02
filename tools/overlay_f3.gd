@@ -59,8 +59,7 @@ func _draw() -> void:
 		)
 		draw_rect(rect, Color(1, 1, 1, 0.5), false, 2.0)
 		_draw_tag(
-			rect.position,
-			"%s [%s]" % [entity_id, GameStateService.get_entity_state(entity_id)]
+			rect.position, "%s [%s]" % [entity_id, GameStateService.get_entity_state(entity_id)]
 		)
 
 	var mouse: Vector2 = get_viewport().get_mouse_position()
@@ -85,6 +84,4 @@ func _draw_point(point: Vector2, color: Color) -> void:
 
 func _draw_tag(point: Vector2, text: String) -> void:
 	var font: Font = ThemeDB.fallback_font
-	draw_string(
-		font, point + Vector2(4, 16), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.WHITE
-	)
+	draw_string(font, point + Vector2(4, 16), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.WHITE)

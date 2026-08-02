@@ -87,13 +87,16 @@ static func move_entity(ctx: EffectContext, effect: Dictionary) -> void:
 		ctx.state.set_entity_position(entity_id, ContentUtils.as_vector2(effect["position"]))
 	if effect.has("facing"):
 		ctx.state.set_entity_facing(entity_id, String(effect["facing"]))
-	ctx.publish(
-		Events.ENTITY_MOVED,
-		{
-			"entity_id": entity_id,
-			"from_room": from_room,
-			"to_room": "" if to_room == null else String(to_room),
-		}
+	(
+		ctx
+		. publish(
+			Events.ENTITY_MOVED,
+			{
+				"entity_id": entity_id,
+				"from_room": from_room,
+				"to_room": "" if to_room == null else String(to_room),
+			}
+		)
 	)
 
 

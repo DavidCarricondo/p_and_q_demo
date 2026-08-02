@@ -6,9 +6,7 @@ extends RefCounted
 ## Section 9.4.6 lints report content that is technically valid but suspicious.
 
 
-static func validate(
-	report: ValidationReport, corpus: Corpus, refs: ReferenceCollector
-) -> void:
+static func validate(report: ValidationReport, corpus: Corpus, refs: ReferenceCollector) -> void:
 	_check_id_refs(report, corpus, refs)
 	_check_locale_keys(report, corpus, refs)
 	_check_quest_stages(report, corpus, refs)
@@ -90,9 +88,7 @@ static func _check_quest_stages(
 		if quest == null:
 			continue
 		if quest.get_stage(ref["stage"]) == null:
-			report.error(
-				ref["ctx"], "quest '%s' has no stage '%s'" % [quest.id, ref["stage"]]
-			)
+			report.error(ref["ctx"], "quest '%s' has no stage '%s'" % [quest.id, ref["stage"]])
 
 
 static func _check_puzzle_steps(
@@ -103,9 +99,7 @@ static func _check_puzzle_steps(
 		if puzzle == null:
 			continue
 		if puzzle.get_step(ref["step_id"]) == null:
-			report.error(
-				ref["ctx"], "puzzle '%s' has no step '%s'" % [puzzle.id, ref["step_id"]]
-			)
+			report.error(ref["ctx"], "puzzle '%s' has no step '%s'" % [puzzle.id, ref["step_id"]])
 
 
 static func _check_dialogue_nodes(

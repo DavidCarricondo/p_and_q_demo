@@ -43,13 +43,16 @@ func pick(point: Vector2) -> Dictionary:
 			)
 	for hotspot: HotspotDef in room.hotspots:
 		if RoomGeometry.polygon_contains(hotspot.polygon, point):
-			candidates.append(
-				{
-					"id": hotspot.id,
-					"kind": "hotspot",
-					"priority": hotspot.priority,
-					"cursor": Statuses.CURSOR_DEFAULT,
-				}
+			(
+				candidates
+				. append(
+					{
+						"id": hotspot.id,
+						"kind": "hotspot",
+						"priority": hotspot.priority,
+						"cursor": Statuses.CURSOR_DEFAULT,
+					}
+				)
 			)
 	for entity_id: String in entity_views.keys():
 		var view: ActorView = entity_views[entity_id]
@@ -57,13 +60,16 @@ func pick(point: Vector2) -> Dictionary:
 			continue
 		if view.get_pick_rect().has_point(point):
 			var definition: EntityDef = ContentDB.get_entity(entity_id)
-			candidates.append(
-				{
-					"id": entity_id,
-					"kind": "entity",
-					"priority": definition.priority if definition != null else 0,
-					"cursor": Statuses.CURSOR_DEFAULT,
-				}
+			(
+				candidates
+				. append(
+					{
+						"id": entity_id,
+						"kind": "entity",
+						"priority": definition.priority if definition != null else 0,
+						"cursor": Statuses.CURSOR_DEFAULT,
+					}
+				)
 			)
 	if candidates.is_empty():
 		return {}
@@ -139,7 +145,9 @@ func _build_entities() -> void:
 		if entity_id == player_id:
 			player_view = view
 			if view.walker != null:
-				view.walker.navigation_map = (%Navigation as NavigationRegion2D).get_navigation_map()
+				view.walker.navigation_map = (
+					(%Navigation as NavigationRegion2D).get_navigation_map()
+				)
 
 
 ## Region events drive walk-in triggers (10.2).
@@ -153,9 +161,7 @@ func _update_regions(point: Vector2) -> void:
 		var actor_id: String = ContentDB.get_config().player_actor_id
 		if inside:
 			region_entered.emit(region.id)
-			EventBus.publish(
-				Events.REGION_ENTERED, {"region_id": region.id, "actor_id": actor_id}
-			)
+			EventBus.publish(Events.REGION_ENTERED, {"region_id": region.id, "actor_id": actor_id})
 		else:
 			region_exited.emit(region.id)
 			EventBus.publish(Events.REGION_EXITED, {"region_id": region.id, "actor_id": actor_id})

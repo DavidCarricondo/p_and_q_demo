@@ -37,10 +37,14 @@ static func from_dict(node_id: String, data: Dictionary, dialogue_id: String) ->
 		node.options.append(DialogueOptionDef.from_dict(option, dialogue_id, node_id))
 	for case_data: Variant in ContentUtils.as_array(data.get("cases")):
 		var case_dict: Dictionary = case_data
-		node.cases.append(
-			{
-				"conditions": ContentUtils.as_condition_list(case_dict.get("conditions")),
-				"next": String(case_dict.get("next", "")),
-			}
+		(
+			node
+			. cases
+			. append(
+				{
+					"conditions": ContentUtils.as_condition_list(case_dict.get("conditions")),
+					"next": String(case_dict.get("next", "")),
+				}
+			)
 		)
 	return node

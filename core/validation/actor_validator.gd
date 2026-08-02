@@ -31,9 +31,7 @@ static func validate(
 	Schema.check_fields(report, ctx, data, FIELDS)
 	var id: String = Schema.require_string(report, ctx, data, "id")
 	var is_npc: bool = id.begins_with(Statuses.PREFIX_NPC)
-	Schema.check_id(
-		report, ctx, id, Statuses.PREFIX_NPC if is_npc else Statuses.PREFIX_PC
-	)
+	Schema.check_id(report, ctx, id, Statuses.PREFIX_NPC if is_npc else Statuses.PREFIX_PC)
 	ctx = "%s [%s]" % [file_path, id]
 
 	EntityValidator.validate_common(report, refs, ctx, data, id)
@@ -107,8 +105,7 @@ static func _validate_npc_fields(
 		)
 		if is_last and has_conditions:
 			report.error(
-				binding_ctx,
-				"the last dialogue binding must be unconditional (Section 15.2 lint)"
+				binding_ctx, "the last dialogue binding must be unconditional (Section 15.2 lint)"
 			)
 		index += 1
 

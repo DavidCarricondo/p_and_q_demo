@@ -59,6 +59,5 @@ func _refresh() -> void:
 		var active: bool = verb == armed_verb
 		var hinted: bool = verb == _highlighted and armed_verb.is_empty()
 		button.add_theme_color_override(
-			"font_color",
-			UiTheme.COLOR_HIGHLIGHT if active or hinted else UiTheme.COLOR_TEXT
+			"font_color", UiTheme.COLOR_HIGHLIGHT if active or hinted else UiTheme.COLOR_TEXT
 		)

@@ -35,8 +35,9 @@ func setup(id: String, room: RoomDef) -> void:
 	refresh_texture()
 	apply_depth_scale()
 	EventBus.subscribe_filtered(
-		Events.ENTITY_STATE_CHANGED, {"entity_id": id}, func(_p: Dictionary) -> void:
-			refresh_texture()
+		Events.ENTITY_STATE_CHANGED,
+		{"entity_id": id},
+		func(_p: Dictionary) -> void: refresh_texture()
 	)
 
 
@@ -73,6 +74,23 @@ func set_facing(facing: String) -> void:
 	_facing = facing
 	GameStateService.state.set_entity_facing(entity_id, facing)
 	refresh_texture()
+
+
+## Walks to `point` through the walker, if this view has one (12.1).
+func walk_to(point: Vector2) -> void:
+	if walker != null:
+		walker.walk_to(point)
+
+
+## Places the actor immediately, as an entry point or a skipped sequence does.
+func place_at(point: Vector2, facing: String = "") -> void:
+	if walker != null:
+		walker.snap_to(point)
+	else:
+		position = point
+		apply_depth_scale()
+	if not facing.is_empty():
+		set_facing(facing)
 
 
 func get_facing() -> String:

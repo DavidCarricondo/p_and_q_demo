@@ -31,9 +31,7 @@ func compose(verb: String, item_id: String, target_id: String) -> void:
 			"ui.verb.%s.pattern_with" % effective_verb, {"a": item_name, "b": target_name}
 		)
 		return
-	text = LocalizationHelper.t_format(
-		"ui.verb.%s.pattern" % effective_verb, {"a": target_name}
-	)
+	text = LocalizationHelper.t_format("ui.verb.%s.pattern" % effective_verb, {"a": target_name})
 
 
 func clear_sentence() -> void:

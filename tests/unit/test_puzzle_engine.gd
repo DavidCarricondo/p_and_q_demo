@@ -58,15 +58,18 @@ func test_on_done_effects_run_through_the_queue() -> void:
 func test_imperative_completion_path() -> void:
 	harness.state.remove_item("item_key")
 	harness.puzzle_engine.start("puzzle_test")
-	harness.run(
-		[
-			{
-				"op": Ops.SET_PUZZLE_STEP,
-				"puzzle_id": "puzzle_test",
-				"step_id": "find_key",
-				"status": Statuses.STEP_DONE,
-			}
-		]
+	(
+		harness
+		. run(
+			[
+				{
+					"op": Ops.SET_PUZZLE_STEP,
+					"puzzle_id": "puzzle_test",
+					"step_id": "find_key",
+					"status": Statuses.STEP_DONE,
+				}
+			]
+		)
 	)
 	assert_eq(_step("find_key"), Statuses.STEP_DONE)
 
@@ -74,15 +77,18 @@ func test_imperative_completion_path() -> void:
 ## Section 16.2.5: `done` is final, keeping saves monotonic and honest.
 func test_steps_never_regress() -> void:
 	harness.puzzle_engine.start("puzzle_test")
-	harness.run(
-		[
-			{
-				"op": Ops.SET_PUZZLE_STEP,
-				"puzzle_id": "puzzle_test",
-				"step_id": "find_key",
-				"status": Statuses.STEP_ACTIVE,
-			}
-		]
+	(
+		harness
+		. run(
+			[
+				{
+					"op": Ops.SET_PUZZLE_STEP,
+					"puzzle_id": "puzzle_test",
+					"step_id": "find_key",
+					"status": Statuses.STEP_ACTIVE,
+				}
+			]
+		)
 	)
 	assert_eq(_step("find_key"), Statuses.STEP_DONE, "the regression was refused")
 
@@ -102,9 +108,7 @@ func test_solved_fires_once_and_chains_into_the_quest() -> void:
 	assert_eq(_step("finish"), Statuses.STEP_DONE)
 	assert_eq(harness.events_named(Events.PUZZLE_SOLVED).size(), 1)
 	assert_eq(
-		harness.queries.get_quest_stage("quest_test"),
-		"stage_two",
-		"on_solved advanced the quest"
+		harness.queries.get_quest_stage("quest_test"), "stage_two", "on_solved advanced the quest"
 	)
 
 	harness.run([{"op": Ops.SET_FLAG, "name": "test.finished", "value": true}])

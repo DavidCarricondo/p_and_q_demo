@@ -64,7 +64,8 @@ func test_every_item_is_obtainable() -> void:
 func test_every_interactable_has_a_custom_look_line() -> void:
 	for object_id: String in corpus.objects.keys():
 		assert_true(
-			_has_look_coverage(corpus.objects[object_id]), "object '%s' has no look line" % object_id
+			_has_look_coverage(corpus.objects[object_id]),
+			"object '%s' has no look line" % object_id
 		)
 	for hotspot_id: String in corpus.hotspots.keys():
 		var hotspot: HotspotDef = corpus.hotspots[hotspot_id]
@@ -82,7 +83,8 @@ func test_every_puzzle_step_declares_clues() -> void:
 			assert_false(step.clue_refs.is_empty(), "step '%s.%s'" % [puzzle_id, step_id])
 			for clue: String in step.clue_refs:
 				assert_true(
-					_key_exists(clue), "clue '%s' of '%s.%s' has no text" % [clue, puzzle_id, step_id]
+					_key_exists(clue),
+					"clue '%s' of '%s.%s' has no text" % [clue, puzzle_id, step_id]
 				)
 
 
@@ -164,8 +166,15 @@ func test_every_locale_row_is_used_by_the_corpus() -> void:
 func test_all_content_ids_are_english_snake_case() -> void:
 	var pattern := RegEx.create_from_string("^[a-z][a-z0-9_]*$")
 	for source: Dictionary in [
-		corpus.rooms, corpus.objects, corpus.actors, corpus.items, corpus.dialogues,
-		corpus.quests, corpus.puzzles, corpus.triggers, corpus.sequences,
+		corpus.rooms,
+		corpus.objects,
+		corpus.actors,
+		corpus.items,
+		corpus.dialogues,
+		corpus.quests,
+		corpus.puzzles,
+		corpus.triggers,
+		corpus.sequences,
 	]:
 		for id: String in source.keys():
 			assert_not_null(pattern.search(id), "id '%s' breaks the naming rules (6.2)" % id)
@@ -189,9 +198,7 @@ func _collect_granted_items(granted: Dictionary) -> void:
 			var entity: EntityDef = source_dict[entity_id]
 			for capability: String in entity.capabilities.keys():
 				if capability == "portable":
-					granted[String((entity.capabilities[capability] as Dictionary).get(
-						"grants_item_id", ""
-					))] = true
+					granted[String((entity.capabilities[capability] as Dictionary).get("grants_item_id", ""))] = true
 			for set_name: String in entity.interactions.keys():
 				sources.append(entity.interactions[set_name])
 	for hotspot_id: String in corpus.hotspots.keys():

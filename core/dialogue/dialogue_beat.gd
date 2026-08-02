@@ -20,11 +20,7 @@ var options: Array[Dictionary] = []
 
 
 static func line(
-	node_id_value: String,
-	speaker: String,
-	key: String,
-	auto_advance: bool,
-	duration: float
+	node_id_value: String, speaker: String, key: String, auto_advance: bool, duration: float
 ) -> DialogueBeat:
 	var beat := DialogueBeat.new()
 	beat.kind = KIND_LINE

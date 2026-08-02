@@ -32,6 +32,8 @@ var presented: Array[Dictionary] = []
 ## When true, blocking ops report that they will complete later.
 var block_presentation: bool = false
 
+var _engine_subscriptions: bool = false
+
 
 ## Loads the fixture corpus and builds a bare new-game state. Tests that need
 ## the configured opening quest running call `start_new_game()` themselves.
@@ -161,9 +163,6 @@ func spoken_keys() -> Array[String]:
 ## subscriptions `GameStateService` makes at startup.
 func subscribe_engines() -> void:
 	_engine_subscriptions = true
-
-
-var _engine_subscriptions: bool = false
 
 
 func _publish(event_name: String, payload: Dictionary) -> void:

@@ -38,7 +38,10 @@ func _initialize() -> void:
 			print("  %s: %d chars (budget %d)" % [key, text.length(), budget])
 
 	print(
-		"%d keys · %d unused · %d over budget" % [corpus.locale_keys.size(), unused.warnings.size(), over]
+		(
+			"%d keys · %d unused · %d over budget"
+			% [corpus.locale_keys.size(), unused.warnings.size(), over]
+		)
 	)
 	quit(1 if (over > 0 or unused.has_warnings()) else 0)
 

@@ -113,9 +113,7 @@ func choose(option_id: String) -> void:
 			{"dialogue_id": dialogue.id, "node_id": node.id, "option_id": option.id}
 		)
 		if not option.effects.is_empty():
-			context.enqueue(
-				option.effects, "%s.%s.%s.effects" % [dialogue.id, node.id, option.id]
-			)
+			context.enqueue(option.effects, "%s.%s.%s.effects" % [dialogue.id, node.id, option.id])
 		current_node_id = option.next
 		return
 	context.warn("dialogue option '%s' is not available on '%s'" % [option_id, node.id])

@@ -56,9 +56,7 @@ func refresh() -> void:
 			slot.modulate = Color.WHITE
 			continue
 		slot.texture = _icon_for(item_id)
-		slot.modulate = (
-			UiTheme.COLOR_HIGHLIGHT if item_id == _flash_item else Color.WHITE
-		)
+		slot.modulate = (UiTheme.COLOR_HIGHLIGHT if item_id == _flash_item else Color.WHITE)
 
 
 func _item_at(slot_index: int) -> String:

@@ -18,9 +18,7 @@ const NODE_FIELDS: Array[String] = [
 	"options",
 	"cases",
 ]
-const OPTION_FIELDS: Array[String] = [
-	"id", "text_key", "conditions", "once", "effects", "next"
-]
+const OPTION_FIELDS: Array[String] = ["id", "text_key", "conditions", "once", "effects", "next"]
 const START_CASE_FIELDS: Array[String] = ["conditions", "node"]
 
 
@@ -179,9 +177,9 @@ static func _validate_options(
 			report, refs, option_ctx + ".effects", option_dict.get("effects")
 		)
 		_check_next(report, option_ctx, option_dict, nodes, refs)
-		var conditional: bool = not ContentUtils.as_condition_list(
-			option_dict.get("conditions")
-		).is_empty()
+		var conditional: bool = not (
+			ContentUtils.as_condition_list(option_dict.get("conditions")).is_empty()
+		)
 		if not conditional and not bool(option_dict.get("once", false)):
 			has_always_available = true
 	if not has_always_available:

@@ -20,11 +20,15 @@ static func from_dict(data: Dictionary) -> DialogueDef:
 	if start is Array:
 		for case_data: Variant in start as Array:
 			var case_dict: Dictionary = case_data
-			dialogue.start_cases.append(
-				{
-					"conditions": ContentUtils.as_condition_list(case_dict.get("conditions")),
-					"node": String(case_dict.get("node", "")),
-				}
+			(
+				dialogue
+				. start_cases
+				. append(
+					{
+						"conditions": ContentUtils.as_condition_list(case_dict.get("conditions")),
+						"node": String(case_dict.get("node", "")),
+					}
+				)
 			)
 	else:
 		dialogue.start_node = String(start)

@@ -79,7 +79,9 @@ static func _expand_portable(entity: EntityDef, block: Dictionary, rules: Dictio
 		effects.append({"op": Ops.SET_ENTITY_STATE, "entity_id": entity.id, "state": "taken"})
 	else:
 		effects.append({"op": Ops.MOVE_ENTITY, "entity_id": entity.id, "room_id": null})
-	rules[Verbs.PICK_UP] = InteractionRule.from_effects(effects, "%s.capability.portable" % entity.id)
+	rules[Verbs.PICK_UP] = InteractionRule.from_effects(
+		effects, "%s.capability.portable" % entity.id
+	)
 
 
 ## `open`/`close` toggle the `closed`/`open` states; a locked object gates
@@ -117,17 +119,25 @@ static func _expand_pushable(entity: EntityDef, corpus: Corpus, rules: Dictionar
 		var response: DefaultResponseDef = corpus.get_default_response(verb)
 		if response == null:
 			continue
-		rules[verb] = InteractionRule.from_effects(
-			[
-				{"op": Ops.PLAY_ANIM, "entity_id": "pc_player", "anim": "interact", "wait": true},
-				{
-					"op": Ops.SAY_LINE,
-					"speaker_id": "pc_player",
-					"text_key": response.text_key,
-					"variants": response.variants,
-				},
-			],
-			"%s.capability.pushable" % entity.id
+		rules[verb] = (
+			InteractionRule
+			. from_effects(
+				[
+					{
+						"op": Ops.PLAY_ANIM,
+						"entity_id": "pc_player",
+						"anim": "interact",
+						"wait": true
+					},
+					{
+						"op": Ops.SAY_LINE,
+						"speaker_id": "pc_player",
+						"text_key": response.text_key,
+						"variants": response.variants,
+					},
+				],
+				"%s.capability.pushable" % entity.id
+			)
 		)
 
 

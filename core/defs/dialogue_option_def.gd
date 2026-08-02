@@ -18,9 +18,7 @@ var counter_key: String = ""
 static func from_dict(data: Dictionary, dialogue_id: String, node_id: String) -> DialogueOptionDef:
 	var option := DialogueOptionDef.new()
 	option.id = String(data.get("id", ""))
-	option.text_key = String(
-		data.get("text_key", "%s.%s.%s" % [dialogue_id, node_id, option.id])
-	)
+	option.text_key = String(data.get("text_key", "%s.%s.%s" % [dialogue_id, node_id, option.id]))
 	option.conditions = ContentUtils.as_condition_list(data.get("conditions"))
 	option.once = bool(data.get("once", false))
 	option.effects = ContentUtils.as_array(data.get("effects"))

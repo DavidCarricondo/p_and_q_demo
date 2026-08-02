@@ -27,9 +27,7 @@ func test_start_emits_quest_started_and_runs_stage_effects() -> void:
 
 func test_forward_transition_is_legal() -> void:
 	harness.start_new_game()
-	harness.run(
-		[{"op": Ops.SET_QUEST_STAGE, "quest_id": "quest_test", "stage": "stage_two"}]
-	)
+	harness.run([{"op": Ops.SET_QUEST_STAGE, "quest_id": "quest_test", "stage": "stage_two"}])
 	assert_eq(harness.queries.get_quest_stage("quest_test"), "stage_two")
 	var changes: Array[Dictionary] = harness.events_named(Events.QUEST_STAGE_CHANGED)
 	assert_eq(changes[-1]["old_stage"], "stage_one")
@@ -39,35 +37,23 @@ func test_forward_transition_is_legal() -> void:
 ## With `allow_skips: false` only the immediately next stage is reachable.
 func test_skipping_a_stage_is_refused() -> void:
 	harness.start_new_game()
-	harness.run(
-		[{"op": Ops.SET_QUEST_STAGE, "quest_id": "quest_test", "stage": "stage_done"}]
-	)
+	harness.run([{"op": Ops.SET_QUEST_STAGE, "quest_id": "quest_test", "stage": "stage_done"}])
 	assert_eq(harness.queries.get_quest_stage("quest_test"), "stage_one", "the jump was refused")
 
 
 func test_backward_transition_is_refused() -> void:
 	harness.start_new_game()
-	harness.run(
-		[{"op": Ops.SET_QUEST_STAGE, "quest_id": "quest_test", "stage": "stage_two"}]
-	)
-	harness.run(
-		[{"op": Ops.SET_QUEST_STAGE, "quest_id": "quest_test", "stage": "stage_one"}]
-	)
+	harness.run([{"op": Ops.SET_QUEST_STAGE, "quest_id": "quest_test", "stage": "stage_two"}])
+	harness.run([{"op": Ops.SET_QUEST_STAGE, "quest_id": "quest_test", "stage": "stage_one"}])
 	assert_eq(harness.queries.get_quest_stage("quest_test"), "stage_two", "progress is monotonic")
 
 
 func test_terminal_stage_completes_the_quest_and_runs_its_sequence() -> void:
 	harness.start_new_game()
-	harness.run(
-		[{"op": Ops.SET_QUEST_STAGE, "quest_id": "quest_test", "stage": "stage_two"}]
-	)
-	harness.run(
-		[{"op": Ops.SET_QUEST_STAGE, "quest_id": "quest_test", "stage": "stage_done"}]
-	)
+	harness.run([{"op": Ops.SET_QUEST_STAGE, "quest_id": "quest_test", "stage": "stage_two"}])
+	harness.run([{"op": Ops.SET_QUEST_STAGE, "quest_id": "quest_test", "stage": "stage_done"}])
 	assert_eq(harness.events_named(Events.QUEST_COMPLETED).size(), 1)
-	assert_true(
-		bool(harness.state.get_flag("test.sequence_done")), "the finale sequence ran"
-	)
+	assert_true(bool(harness.state.get_flag("test.sequence_done")), "the finale sequence ran")
 
 
 func test_complete_quest_op_jumps_to_the_terminal_stage() -> void:
@@ -79,9 +65,7 @@ func test_complete_quest_op_jumps_to_the_terminal_stage() -> void:
 
 
 func test_unknown_quest_is_logged_not_fatal() -> void:
-	harness.run(
-		[{"op": Ops.SET_QUEST_STAGE, "quest_id": "quest_nope", "stage": "x"}]
-	)
+	harness.run([{"op": Ops.SET_QUEST_STAGE, "quest_id": "quest_nope", "stage": "x"}])
 	assert_true(harness.interpreter.is_idle())
 
 

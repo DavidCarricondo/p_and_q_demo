@@ -13,6 +13,10 @@ const AUTOSAVE_DEBOUNCE_SEC: float = 30.0
 const THUMB_SIZE: Vector2i = Vector2i(480, 270)
 const GAME_VERSION: String = "0.1.0"
 
+## Debounce window in seconds; overridable so tests can exercise both sides of
+## it without waiting half a minute.
+var autosave_debounce_sec: float = AUTOSAVE_DEBOUNCE_SEC
+
 var _last_autosave_msec: int = -1000000
 
 
@@ -107,7 +111,7 @@ func autosave() -> void:
 	if not GameStateService.can_save():
 		return
 	var now: int = Time.get_ticks_msec()
-	if now - _last_autosave_msec < int(AUTOSAVE_DEBOUNCE_SEC * 1000.0):
+	if now - _last_autosave_msec < int(autosave_debounce_sec * 1000.0):
 		return
 	_last_autosave_msec = now
 	save(AUTO_SLOT)
@@ -120,12 +124,27 @@ func migrate(state_dict: Dictionary) -> Dictionary:
 	while version < GameState.SCHEMA_VERSION:
 		match version:
 			_:
-				Log.runtime_warning(
-					"SaveService", "no migration from schema_version %d" % version
-				)
+				Log.runtime_warning("SaveService", "no migration from schema_version %d" % version)
 				break
 		version += 1
 	return state_dict
+
+
+## Absolute path of a slot's state file — used by the save panel and by tests.
+func state_path(slot: String) -> String:
+	return "%s/state.json" % _slot_dir(slot)
+
+
+## Removes a slot at the player's explicit request. Nothing else ever deletes
+## saves: corrupt slots are reported and kept (19.3).
+func delete_slot(slot: String) -> void:
+	var dir: String = _slot_dir(slot)
+	for file_name: String in ["state.json", "thumb.png"]:
+		var path: String = "%s/%s" % [dir, file_name]
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(path)
+	if DirAccess.dir_exists_absolute(dir):
+		DirAccess.remove_absolute(dir)
 
 
 func _slot_dir(slot: String) -> String:
@@ -138,9 +157,7 @@ func _build_meta(slot: String) -> Dictionary:
 		"slot": slot,
 		"timestamp_iso": Time.get_datetime_string_from_system(true),
 		"playtime_sec": GameStateService.state.get_playtime(),
-		"room_display_name": (
-			LocalizationHelper.t(room.display_name_key) if room != null else ""
-		),
+		"room_display_name": LocalizationHelper.t(room.display_name_key) if room != null else "",
 		"schema_version": GameState.SCHEMA_VERSION,
 		"content_version": String(GameStateService.state.meta.get("content_version", "demo")),
 		"game_version": GAME_VERSION,

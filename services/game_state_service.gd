@@ -7,10 +7,10 @@ extends Node
 ## on the `EventBus`. Ops that need rendering, audio or navigation are forwarded
 ## to whoever registered for them, and the effect queue waits for their reply.
 
+signal state_replaced  ## a new game started or a save was loaded
+
 ## Deterministic by default; tests and the E2E runner set their own seed (30.2.3).
 const DEFAULT_RNG_SEED: int = 20260801
-
-signal state_replaced  ## a new game started or a save was loaded
 
 var state: GameState = null
 var queries: StateQueries = null
@@ -142,9 +142,11 @@ func _finish_intent(
 		EventBus.publish(Events.INTERACTION_BLOCKED, payload)
 	else:
 		EventBus.publish(Events.INTERACTION_PERFORMED, payload)
-	enqueue_effects(result.effects, "intent.%s.%s" % [verb, target_id], {
-		"variant_counter": result.variant_counter
-	})
+	enqueue_effects(
+		result.effects,
+		"intent.%s.%s" % [verb, target_id],
+		{"variant_counter": result.variant_counter}
+	)
 
 
 func _combination_payload(result: InteractionResult) -> Dictionary:
@@ -221,17 +223,15 @@ func _subscribe_engines() -> void:
 
 	var engine_puzzle: PuzzleEngine = puzzle_engine
 	for event_name: String in engine_puzzle.subscribed_events():
-		var handler: Callable = (
-			func(payload: Dictionary) -> void: engine_puzzle.on_event(event_name, payload)
-		)
+		var handler: Callable = func(payload: Dictionary) -> void:
+			engine_puzzle.on_event(event_name, payload)
 		EventBus.subscribe(event_name, handler)
 		_engine_subscriptions.append({"event": event_name, "handler": handler})
 
 	var engine_triggers: TriggerSystem = trigger_system
 	for event_name: String in engine_triggers.subscribed_events():
-		var handler: Callable = (
-			func(payload: Dictionary) -> void: engine_triggers.on_event(event_name, payload)
-		)
+		var handler: Callable = func(payload: Dictionary) -> void:
+			engine_triggers.on_event(event_name, payload)
 		EventBus.subscribe(event_name, handler)
 		_engine_subscriptions.append({"event": event_name, "handler": handler})
 
@@ -242,7 +242,9 @@ func _seed_relationships() -> void:
 		var actor: ActorDef = ContentDB.corpus.actors[actor_id]
 		for target_id: String in actor.relationships.keys():
 			state.set_entity_var(
-				actor_id, "rel_%s" % target_id, (actor.relationships[target_id] as Array).duplicate()
+				actor_id,
+				"rel_%s" % target_id,
+				(actor.relationships[target_id] as Array).duplicate()
 			)
 
 
@@ -307,4 +309,7 @@ func get_current_room() -> String:
 
 
 func get_inventory() -> Array[String]:
-	return state.inventory.duplicate() if state != null else []
+	var items: Array[String] = []
+	if state != null:
+		items.assign(state.inventory)
+	return items

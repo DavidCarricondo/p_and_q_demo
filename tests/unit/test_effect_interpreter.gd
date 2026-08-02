@@ -27,13 +27,10 @@ func test_inc_flag_treats_absent_flags_as_zero() -> void:
 
 
 func test_set_entity_state_runs_state_hooks_and_emits() -> void:
-	harness.run(
-		[{"op": Ops.SET_ENTITY_STATE, "entity_id": "obj_box", "state": "open"}]
-	)
+	harness.run([{"op": Ops.SET_ENTITY_STATE, "entity_id": "obj_box", "state": "open"}])
 	assert_eq(harness.queries.get_entity_state("obj_box"), "open")
 	assert_true(
-		bool(harness.state.get_flag("test.box_opened")),
-		"the entered state's on_enter_effects ran"
+		bool(harness.state.get_flag("test.box_opened")), "the entered state's on_enter_effects ran"
 	)
 	var changes: Array[Dictionary] = harness.events_named(Events.ENTITY_STATE_CHANGED)
 	assert_eq(changes[0]["old"], "closed")
@@ -41,9 +38,7 @@ func test_set_entity_state_runs_state_hooks_and_emits() -> void:
 
 
 func test_unknown_entity_state_is_skipped_not_fatal() -> void:
-	harness.run(
-		[{"op": Ops.SET_ENTITY_STATE, "entity_id": "obj_box", "state": "nonexistent"}]
-	)
+	harness.run([{"op": Ops.SET_ENTITY_STATE, "entity_id": "obj_box", "state": "nonexistent"}])
 	assert_eq(harness.queries.get_entity_state("obj_box"), "closed", "the write was refused")
 
 
@@ -57,24 +52,25 @@ func test_inventory_ops() -> void:
 
 
 func test_move_entity_reports_the_room_it_left() -> void:
-	harness.run(
-		[{"op": Ops.MOVE_ENTITY, "entity_id": "obj_box", "room_id": "room_b"}]
-	)
+	harness.run([{"op": Ops.MOVE_ENTITY, "entity_id": "obj_box", "room_id": "room_b"}])
 	var moves: Array[Dictionary] = harness.events_named(Events.ENTITY_MOVED)
 	assert_eq(moves[0]["from_room"], "room_a")
 	assert_eq(moves[0]["to_room"], "room_b")
 
 
 func test_if_op_inlines_the_taken_branch() -> void:
-	harness.run(
-		[
-			{
-				"op": Ops.IF,
-				"condition": {"flag": "test.started", "is": true},
-				"then": [{"op": Ops.SET_FLAG, "name": "test.branch", "value": "then"}],
-				"else": [{"op": Ops.SET_FLAG, "name": "test.branch", "value": "else"}],
-			}
-		]
+	(
+		harness
+		. run(
+			[
+				{
+					"op": Ops.IF,
+					"condition": {"flag": "test.started", "is": true},
+					"then": [{"op": Ops.SET_FLAG, "name": "test.branch", "value": "then"}],
+					"else": [{"op": Ops.SET_FLAG, "name": "test.branch", "value": "else"}],
+				}
+			]
+		)
 	)
 	assert_eq(harness.state.get_flag("test.branch"), "then")
 
@@ -96,11 +92,14 @@ func test_run_sequence_brackets_the_list_with_events() -> void:
 
 func test_blocking_op_suspends_until_presentation_reports_back() -> void:
 	harness.block_presentation = true
-	harness.run(
-		[
-			{"op": Ops.SAY_LINE, "speaker_id": "pc_hero", "text_key": "seq_test.line1"},
-			{"op": Ops.SET_FLAG, "name": "test.after_line", "value": true},
-		]
+	(
+		harness
+		. run(
+			[
+				{"op": Ops.SAY_LINE, "speaker_id": "pc_hero", "text_key": "seq_test.line1"},
+				{"op": Ops.SET_FLAG, "name": "test.after_line", "value": true},
+			]
+		)
 	)
 	assert_true(harness.interpreter.is_waiting(), "the list is suspended on say_line")
 	assert_false(bool(harness.state.get_flag("test.after_line")))
@@ -111,12 +110,15 @@ func test_blocking_op_suspends_until_presentation_reports_back() -> void:
 
 ## Section 8.4.3: effects enqueued by a subscriber are appended, never nested.
 func test_enqueued_effects_run_flat_and_in_order() -> void:
-	harness.run(
-		[
-			{"op": Ops.SET_FLAG, "name": "test.order", "value": "first"},
-			{"op": Ops.RUN_SEQUENCE, "sequence_id": "seq_test_flags"},
-			{"op": Ops.SET_FLAG, "name": "test.order", "value": "last"},
-		]
+	(
+		harness
+		. run(
+			[
+				{"op": Ops.SET_FLAG, "name": "test.order", "value": "first"},
+				{"op": Ops.RUN_SEQUENCE, "sequence_id": "seq_test_flags"},
+				{"op": Ops.SET_FLAG, "name": "test.order", "value": "last"},
+			]
+		)
 	)
 	assert_eq(harness.state.get_flag("test.order"), "last")
 	assert_true(bool(harness.state.get_flag("test.strong")), "the sequence ran in between")
@@ -143,16 +145,19 @@ func test_skip_invariant_holds() -> void:
 
 func test_text_variants_use_the_frame_counter() -> void:
 	for counter: int in 4:
-		harness.run(
-			[
-				{
-					"op": Ops.SAY_LINE,
-					"speaker_id": "npc_guard",
-					"text_key": "dlg_guard.intro",
-					"variants": Statuses.VARIANTS_SEQUENCE,
-				}
-			],
-			{"variant_counter": counter}
+		(
+			harness
+			. run(
+				[
+					{
+						"op": Ops.SAY_LINE,
+						"speaker_id": "npc_guard",
+						"text_key": "dlg_guard.intro",
+						"variants": Statuses.VARIANTS_SEQUENCE,
+					}
+				],
+				{"variant_counter": counter}
+			)
 		)
 	assert_eq(
 		harness.spoken_keys(),
@@ -168,9 +173,7 @@ func test_text_variants_use_the_frame_counter() -> void:
 
 func test_change_room_writes_state_before_presenting() -> void:
 	harness.block_presentation = true
-	harness.run(
-		[{"op": Ops.CHANGE_ROOM, "room_id": "room_b", "entry_id": "entry_from_a"}]
-	)
+	harness.run([{"op": Ops.CHANGE_ROOM, "room_id": "room_b", "entry_id": "entry_from_a"}])
 	assert_eq(harness.state.current_room_id, "room_b")
 	assert_eq(harness.queries.get_entity_position("pc_hero"), Vector2(300, 900))
 	var requests: Array[Dictionary] = harness.presented_ops(Ops.CHANGE_ROOM)

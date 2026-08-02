@@ -36,11 +36,7 @@ static func require_string(
 
 
 static func optional_string(
-	report: ValidationReport,
-	ctx: String,
-	data: Dictionary,
-	field: String,
-	fallback: String = ""
+	report: ValidationReport, ctx: String, data: Dictionary, field: String, fallback: String = ""
 ) -> String:
 	if not data.has(field) or data[field] == null:
 		return fallback

@@ -24,21 +24,23 @@ func _initialize() -> void:
 	var corpus: Corpus = content_db.get("corpus")
 	print(
 		(
-			"corpus: %d rooms · %d objects · %d actors · %d items · %d dialogues · "
-			+ "%d quests · %d puzzles · %d triggers · %d sequences · %d locale keys"
+			(
+				"corpus: %d rooms · %d objects · %d actors · %d items · %d dialogues · "
+				+ "%d quests · %d puzzles · %d triggers · %d sequences · %d locale keys"
+			)
+			% [
+				corpus.rooms.size(),
+				corpus.objects.size(),
+				corpus.actors.size(),
+				corpus.items.size(),
+				corpus.dialogues.size(),
+				corpus.quests.size(),
+				corpus.puzzles.size(),
+				corpus.triggers.size(),
+				corpus.sequences.size(),
+				corpus.locale_keys.size(),
+			]
 		)
-		% [
-			corpus.rooms.size(),
-			corpus.objects.size(),
-			corpus.actors.size(),
-			corpus.items.size(),
-			corpus.dialogues.size(),
-			corpus.quests.size(),
-			corpus.puzzles.size(),
-			corpus.triggers.size(),
-			corpus.sequences.size(),
-			corpus.locale_keys.size(),
-		]
 	)
 	var failed: bool = report.has_errors() or report.has_warnings()
 	print("VALIDATION FAILED" if failed else "VALIDATION OK")

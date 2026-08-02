@@ -94,8 +94,9 @@ func _place_above_speaker() -> void:
 		view = SceneManager.current_view.get_entity_view(_speaker_id)
 	if view != null:
 		var rect: Rect2 = view.get_pick_rect()
-		anchor = SceneManager.current_view.get_global_transform() * Vector2(
-			rect.position.x + rect.size.x * 0.5, rect.position.y
+		anchor = (
+			SceneManager.current_view.get_global_transform()
+			* Vector2(rect.position.x + rect.size.x * 0.5, rect.position.y)
 		)
 	_label.size = Vector2(width, 80.0)
 	_label.position = Vector2(

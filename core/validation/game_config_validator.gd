@@ -21,9 +21,7 @@ static func validate(
 	var ctx: String = file_path
 	Schema.check_fields(report, ctx, data, FIELDS)
 	refs.add_id(
-		ReferenceCollector.KIND_ROOM,
-		Schema.require_string(report, ctx, data, "starting_room"),
-		ctx
+		ReferenceCollector.KIND_ROOM, Schema.require_string(report, ctx, data, "starting_room"), ctx
 	)
 	Schema.require_string(report, ctx, data, "starting_entry")
 	for item_id: Variant in Schema.optional_array(report, ctx, data, "starting_inventory"):

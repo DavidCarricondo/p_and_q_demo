@@ -25,6 +25,15 @@ func attach(container: Node, fade_rect: ColorRect) -> void:
 	GameStateService.register_presenter(OPS, handle_op)
 
 
+## Drops the world: frees the current view and forgets the container. Used when
+## returning to the main menu and between tests.
+func detach() -> void:
+	_free_current_view()
+	_container = null
+	_fade_rect = null
+	_pending_completion = false
+
+
 ## Enters `room_id` through `entry_id` by enqueuing the ordinary effect op, so
 ## new games, loads and in-world transitions all take the same path.
 func go_to_room(room_id: String, entry_id: String) -> void:
@@ -89,13 +98,16 @@ func _run_transition(op: Dictionary) -> void:
 	_fade(0.0)
 	await _fade_finished()
 
-	EventBus.publish(
-		Events.ROOM_ENTERED,
-		{
-			"room_id": room_id,
-			"entry_id": entry_id,
-			"first_time": bool(op.get("first_time", false)),
-		}
+	(
+		EventBus
+		. publish(
+			Events.ROOM_ENTERED,
+			{
+				"room_id": room_id,
+				"entry_id": entry_id,
+				"first_time": bool(op.get("first_time", false)),
+			}
+		)
 	)
 	_complete()
 

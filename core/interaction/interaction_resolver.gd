@@ -56,15 +56,18 @@ func resolve_exit(exit_id: String) -> InteractionResult:
 	var evaluator := ConditionEvaluator.new(queries)
 	var result: InteractionResult = null
 	if evaluator.evaluate_list(exit_def.conditions):
-		result = InteractionResult.make(
-			[
-				{
-					"op": Ops.CHANGE_ROOM,
-					"room_id": exit_def.target_room,
-					"entry_id": exit_def.target_entry,
-				}
-			],
-			"exit"
+		result = (
+			InteractionResult
+			. make(
+				[
+					{
+						"op": Ops.CHANGE_ROOM,
+						"room_id": exit_def.target_room,
+						"entry_id": exit_def.target_entry,
+					}
+				],
+				"exit"
+			)
 		)
 	elif not exit_def.blocked_text_key.is_empty():
 		result = InteractionResult.make(
@@ -160,7 +163,7 @@ func _pick(verb_map: Dictionary, verb: String, item_id: String) -> InteractionRu
 
 
 ## Runs a rule's conditions and returns its effects or its blocked branch.
-func _apply_rule(rule: InteractionRule, source: String, verb: String) -> InteractionResult:
+func _apply_rule(rule: InteractionRule, source: String, _verb: String) -> InteractionResult:
 	var evaluator := ConditionEvaluator.new(queries)
 	if evaluator.evaluate_list(rule.conditions):
 		var result: InteractionResult = InteractionResult.make(rule.effects, source)
@@ -190,22 +193,28 @@ func _resolve_item_verb(verb: String, item: ItemDef) -> InteractionResult:
 				{"op": Ops.REMOVE_ITEM, "item_id": item.id, "reason": Statuses.REASON_DROPPED}
 			]
 			if not item.world_object.is_empty():
-				effects.append(
-					{
-						"op": Ops.MOVE_ENTITY,
-						"entity_id": item.world_object,
-						"room_id": queries.get_current_room(),
-						"position": _player_position_array(),
-					}
+				(
+					effects
+					. append(
+						{
+							"op": Ops.MOVE_ENTITY,
+							"entity_id": item.world_object,
+							"room_id": queries.get_current_room(),
+							"position": _player_position_array(),
+						}
+					)
 				)
 				var world: EntityDef = corpus.get_entity(item.world_object)
 				if world != null and world.states.has(world.initial_state):
-					effects.append(
-						{
-							"op": Ops.SET_ENTITY_STATE,
-							"entity_id": item.world_object,
-							"state": world.initial_state,
-						}
+					(
+						effects
+						. append(
+							{
+								"op": Ops.SET_ENTITY_STATE,
+								"entity_id": item.world_object,
+								"state": world.initial_state,
+							}
+						)
 					)
 			return InteractionResult.make(effects, "item_drop")
 	return null

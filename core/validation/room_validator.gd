@@ -23,7 +23,13 @@ const FIELDS: Array[String] = [
 ]
 const ENTRY_FIELDS: Array[String] = ["id", "position", "facing"]
 const EXIT_FIELDS: Array[String] = [
-	"id", "polygon", "target_room", "target_entry", "cursor", "conditions", "blocked_text_key",
+	"id",
+	"polygon",
+	"target_room",
+	"target_entry",
+	"cursor",
+	"conditions",
+	"blocked_text_key",
 	"walk_to"
 ]
 const PLACEMENT_FIELDS: Array[String] = ["entity_id", "position", "facing", "walk_to"]
@@ -69,9 +75,7 @@ static func validate(
 			refs.add_id(ReferenceCollector.KIND_SOUND, String(audio[field]), ctx + ".audio")
 
 	for hook: String in ["on_first_enter", "on_enter", "on_exit"]:
-		EffectValidator.validate_list(
-			report, refs, "%s.%s" % [ctx, hook], data.get(hook)
-		)
+		EffectValidator.validate_list(report, refs, "%s.%s" % [ctx, hook], data.get(hook))
 
 
 static func _validate_walkable(report: ValidationReport, ctx: String, data: Dictionary) -> void:
@@ -208,11 +212,7 @@ static func _validate_hotspots(
 			Schema.check_point(report, hotspot_ctx, hotspot_dict["walk_to"], "walk_to")
 		if hotspot_dict.has("default_verb"):
 			Schema.check_enum(
-				report,
-				hotspot_ctx,
-				String(hotspot_dict["default_verb"]),
-				Verbs.ALL,
-				"default_verb"
+				report, hotspot_ctx, String(hotspot_dict["default_verb"]), Verbs.ALL, "default_verb"
 			)
 		var interactions: Dictionary = Schema.require_dict(
 			report, hotspot_ctx, hotspot_dict, "interactions"

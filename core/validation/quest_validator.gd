@@ -3,9 +3,7 @@ extends RefCounted
 
 ## Validates quests (Appendix B.7, Section 17.1).
 
-const FIELDS: Array[String] = [
-	"id", "name_key", "description_key", "stages", "allow_skips"
-]
+const FIELDS: Array[String] = ["id", "name_key", "description_key", "stages", "allow_skips"]
 const STAGE_FIELDS: Array[String] = ["id", "summary_key", "on_enter", "terminal"]
 
 

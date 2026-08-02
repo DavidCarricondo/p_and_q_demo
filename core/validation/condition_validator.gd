@@ -60,11 +60,7 @@ static func validate(
 			leaf = candidate
 	if leaf == "":
 		report.error(
-			ctx,
-			(
-				"condition has no known leaf or composite (keys: %s)"
-				% ", ".join(condition.keys())
-			)
+			ctx, "condition has no known leaf or composite (keys: %s)" % ", ".join(condition.keys())
 		)
 		return
 	_validate_leaf(report, refs, ctx, condition, leaf)

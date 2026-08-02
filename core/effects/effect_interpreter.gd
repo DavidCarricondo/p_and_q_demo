@@ -260,8 +260,10 @@ func _execute_dialogue_beat(op: Dictionary) -> bool:
 	# node forever. Close the session loudly rather than hang (Section 5.6).
 	if dialogue_engine.is_active() and dialogue_engine.current_node_id == node.id:
 		context.warn(
-			"dialogue '%s': presentation left the session stuck on node '%s'"
-			% [dialogue_engine.get_dialogue_id(), node.id]
+			(
+				"dialogue '%s': presentation left the session stuck on node '%s'"
+				% [dialogue_engine.get_dialogue_id(), node.id]
+			)
 		)
 		dialogue_engine.close()
 	return false

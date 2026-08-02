@@ -88,11 +88,7 @@ static func validate(
 
 
 static func _collect_refs(
-	report: ValidationReport,
-	refs: ReferenceCollector,
-	ctx: String,
-	op: String,
-	effect: Dictionary
+	report: ValidationReport, refs: ReferenceCollector, ctx: String, op: String, effect: Dictionary
 ) -> void:
 	match op:
 		Ops.SET_FLAG, Ops.INC_FLAG:
@@ -192,6 +188,4 @@ static func _collect_refs(
 static func _check_variants(report: ValidationReport, ctx: String, effect: Dictionary) -> void:
 	if not effect.has("variants"):
 		return
-	Schema.check_enum(
-		report, ctx, String(effect["variants"]), Statuses.VARIANTS_ALL, "variants"
-	)
+	Schema.check_enum(report, ctx, String(effect["variants"]), Statuses.VARIANTS_ALL, "variants")

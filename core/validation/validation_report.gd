@@ -48,7 +48,5 @@ func format_report(include_notes: bool = false) -> String:
 	if include_notes:
 		for note_line: String in notes:
 			lines.append("NOTE    " + note_line)
-	lines.append(
-		"%d error(s), %d warning(s)" % [errors.size(), warnings.size()]
-	)
+	lines.append("%d error(s), %d warning(s)" % [errors.size(), warnings.size()])
 	return "\n".join(lines)

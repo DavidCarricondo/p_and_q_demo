@@ -86,9 +86,5 @@ func test_composites_nest_arbitrarily() -> void:
 
 
 func test_condition_list_is_implicit_all() -> void:
-	assert_true(
-		evaluator.evaluate_list([{"has_item": "item_key"}, {"in_room": "room_a"}])
-	)
-	assert_false(
-		evaluator.evaluate_list([{"has_item": "item_key"}, {"in_room": "room_b"}])
-	)
+	assert_true(evaluator.evaluate_list([{"has_item": "item_key"}, {"in_room": "room_a"}]))
+	assert_false(evaluator.evaluate_list([{"has_item": "item_key"}, {"in_room": "room_b"}]))

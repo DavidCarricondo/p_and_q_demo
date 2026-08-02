@@ -11,8 +11,7 @@ const DATA_ROOT: String = "res://data"
 ## Domain subdirectory -> validator + builder, in load order. Rooms come last so
 ## their hotspot indexes see every entity already loaded.
 const DOMAINS: Array[String] = [
-	"items", "objects", "actors", "dialogues", "quests", "puzzles", "sequences", "triggers",
-	"rooms"
+	"items", "objects", "actors", "dialogues", "quests", "puzzles", "sequences", "triggers", "rooms"
 ]
 
 var corpus: Corpus = null
@@ -197,7 +196,10 @@ func _read_json(path: String) -> Dictionary:
 	var json := JSON.new()
 	var error: int = json.parse(text)
 	if error != OK:
-		report.error(path, "JSON parse error at line %d: %s" % [json.get_error_line(), json.get_error_message()])
+		report.error(
+			path,
+			"JSON parse error at line %d: %s" % [json.get_error_line(), json.get_error_message()]
+		)
 		return {}
 	if not (json.data is Dictionary):
 		report.error(path, "top-level JSON value must be an object")

@@ -31,13 +31,9 @@ static func validate(
 			report, ctx, entry_dict, "variants", Statuses.VARIANTS_RANDOM
 		)
 		Schema.check_enum(report, ctx, variants, Statuses.VARIANTS_ALL, "variants")
-		refs.add_key(
-			Schema.require_string(report, ctx, entry_dict, "text_key"), ctx, variants
-		)
+		refs.add_key(Schema.require_string(report, ctx, entry_dict, "text_key"), ctx, variants)
 		if entry_dict.has("speaker_id"):
-			refs.add_id(
-				ReferenceCollector.KIND_SPEAKER, String(entry_dict["speaker_id"]), ctx
-			)
+			refs.add_id(ReferenceCollector.KIND_SPEAKER, String(entry_dict["speaker_id"]), ctx)
 
 	for key: String in required:
 		if not data.has(key):
