@@ -45,13 +45,16 @@ func test_save_writes_a_slot_that_reports_its_metadata() -> void:
 
 ## Success criterion 1.7.3, through the real file path this time.
 func test_round_trip_through_disk_is_lossless() -> void:
-	GameStateService.enqueue_effects(
-		[
-			{"op": Ops.SET_FLAG, "name": "street.knows_password", "value": true},
-			{"op": Ops.ADD_ITEM, "item_id": "item_flyer"},
-			{"op": Ops.SET_ENTITY_STATE, "entity_id": "obj_bench", "state": "gum_taken"},
-		],
-		"test.setup"
+	(
+		GameStateService
+		. enqueue_effects(
+			[
+				{"op": Ops.SET_FLAG, "name": "street.knows_password", "value": true},
+				{"op": Ops.ADD_ITEM, "item_id": "item_flyer"},
+				{"op": Ops.SET_ENTITY_STATE, "entity_id": "obj_bench", "state": "gum_taken"},
+			],
+			"test.setup"
+		)
 	)
 	assert_true(SaveService.save(PROBE_SLOT))
 	# The saved payload is the reference: playtime keeps ticking in the live

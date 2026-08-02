@@ -60,9 +60,7 @@ func test_the_room_view_renders_the_entities_placed_in_it() -> void:
 	assert_not_null(view.get_entity_view("pc_player"), "the player character is on screen")
 	assert_not_null(view.get_entity_view("npc_bouncer"), "Gonzalo guards the door")
 	assert_not_null(view.get_entity_view("obj_bar_door"))
-	assert_null(
-		view.get_entity_view("npc_drunk"), "Rufino is in the alley, not here"
-	)
+	assert_null(view.get_entity_view("npc_drunk"), "Rufino is in the alley, not here")
 
 
 func test_the_player_character_walks_to_a_clicked_point() -> void:
@@ -113,9 +111,7 @@ func test_a_room_transition_rebuilds_the_view() -> void:
 
 	assert_eq(GameStateService.state.current_room_id, "room_alley")
 	assert_eq(SceneManager.current_view.room.id, "room_alley")
-	assert_not_null(
-		SceneManager.current_view.get_entity_view("npc_drunk"), "Rufino is here"
-	)
+	assert_not_null(SceneManager.current_view.get_entity_view("npc_drunk"), "Rufino is here")
 
 
 func test_the_sentence_line_composes_spanish_from_pattern_keys() -> void:
@@ -126,3 +122,26 @@ func test_the_sentence_line_composes_spanish_from_pattern_keys() -> void:
 
 	main.gameplay_ui.sentence_line.compose(Verbs.PULL, "", "obj_grate")
 	assert_eq(main.gameplay_ui.sentence_line.text, "Tirar de Rejilla")
+
+
+## Section 29.3: the debug tools draw over a live room and drive real effects.
+func test_debug_overlay_and_console_operate_on_the_live_game() -> void:
+	await _start_and_settle()
+	var tools: DebugTools = main.get_node_or_null("DebugTools")
+	assert_not_null(tools, "debug tooling is installed in debug builds")
+
+	tools.get_overlay().visible = true
+	await wait_frames(2)
+	assert_true(tools.get_overlay().visible, "the F3 overlay drew without erroring")
+
+	tools.get_console().run_command("give item_flyer")
+	GameStateService.drain()
+	assert_true(GameStateService.queries.has_item("item_flyer"))
+
+	tools.get_console().run_command("flag street.heard_brag true")
+	GameStateService.drain()
+	assert_true(bool(GameStateService.queries.get_flag("street.heard_brag")))
+
+	tools.get_console().run_command("state obj_bench gum_spotted")
+	GameStateService.drain()
+	assert_eq(GameStateService.queries.get_entity_state("obj_bench"), "gum_spotted")

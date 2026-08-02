@@ -47,6 +47,12 @@ func toggle() -> void:
 		_input.grab_focus()
 
 
+## Runs one console line. Public so the smoke test can exercise the commands
+## without synthesising keystrokes.
+func run_command(line: String) -> void:
+	_run(line)
+
+
 func _run(line: String) -> void:
 	_input.clear()
 	_print("> " + line)

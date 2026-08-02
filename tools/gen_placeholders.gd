@@ -42,7 +42,14 @@ func _generate_rooms(corpus: Corpus) -> void:
 		var path: String = room.background
 		if path.is_empty():
 			path = AssetPaths.room_background(room_id)
-		_write_image(path, PlaceholderArt.room_image(room_id, Vector2i(room.size)))
+		# The painted walkable area is what makes LLM-guessed polygons checkable
+		# at a glance (Section 33, risk 1).
+		_write_image(
+			path,
+			PlaceholderArt.room_image(
+				room_id, Vector2i(room.size), room.walkable_polygons, room.walkable_holes
+			)
+		)
 
 
 ## One sprite per declared state, named after the state's `sprite` /

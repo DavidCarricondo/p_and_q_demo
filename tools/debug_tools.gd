@@ -25,6 +25,15 @@ static func install(parent: Node, menu_layer: CanvasLayer) -> DebugTools:
 	return tools
 
 
+## The two tools, for tests and for any future in-game trigger.
+func get_overlay() -> DebugOverlay:
+	return _overlay
+
+
+func get_console() -> DebugConsole:
+	return _console
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("debug_overlay"):
 		get_viewport().set_input_as_handled()

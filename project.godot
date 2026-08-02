@@ -89,6 +89,9 @@ locale/fallback="es"
 
 [rendering]
 
+; The room canvas is letterboxed into the room viewport (18.1); a near-black
+; clear colour makes those bars read as frame rather than as empty screen.
+environment/defaults/default_clear_color=Color(0.04, 0.035, 0.05, 1)
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/canvas_textures/default_texture_filter=0

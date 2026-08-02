@@ -114,6 +114,11 @@ func _run_transition(op: Dictionary) -> void:
 
 func _build_view(room: RoomDef) -> void:
 	current_view = _room_scene.instantiate()
+	# The room canvas is authored at 1920×1080 but is drawn above the bottom bar
+	# (18.1), so it is fitted into the room viewport. Every authored coordinate
+	# stays visible, and screen→room picking inverts this same transform.
+	current_view.scale = Vector2.ONE * UiTheme.room_scale()
+	current_view.position = UiTheme.room_offset()
 	if _container != null:
 		_container.add_child(current_view)
 	current_view.build(room)
