@@ -1,0 +1,28 @@
+{
+  "id": "obj_dj_booth",
+  "_note": "Section 24.3 — scenery with opinions.",
+  "display_name_key": "obj_dj_booth.name",
+  "initial_state": "default",
+  "states": {
+    "default": {
+      "sprite": "default",
+      "examine_key": "obj_dj_booth.look",
+      "interaction_set": "default_rules"
+    }
+  },
+  "default_verb": "look",
+  "interactions": {
+    "default_rules": {
+      "look": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_dj_booth.look" }
+        ]
+      },
+      "use": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_dj_booth.use" }
+        ]
+      }
+    }
+  }
+}

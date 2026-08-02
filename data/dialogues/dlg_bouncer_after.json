@@ -1,0 +1,13 @@
+{
+  "id": "dlg_bouncer_after",
+  "_note": "Section 23.3 — the door opened itself. That is what the report will say.",
+  "start": "line",
+  "nodes": {
+    "line": {
+      "type": "line",
+      "speaker": "npc_bouncer",
+      "variants": "sequence",
+      "next": "@end"
+    }
+  }
+}

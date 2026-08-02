@@ -1,0 +1,55 @@
+{
+  "id": "dlg_bouncer",
+  "_note": "Section 23.2 — the stonewalling menu. Advances the quest on first contact.",
+  "start": "intro",
+  "nodes": {
+    "intro": {
+      "type": "line",
+      "speaker": "npc_bouncer",
+      "variants": "sequence",
+      "effects": [
+        {
+          "op": "if",
+          "condition": { "quest_stage": "quest_find_friend", "is": "reach_bar" },
+          "then": [
+            {
+              "op": "set_quest_stage",
+              "quest_id": "quest_find_friend",
+              "stage": "get_inside"
+            }
+          ]
+        }
+      ],
+      "next": "menu"
+    },
+    "menu": {
+      "type": "choice",
+      "options": [
+        { "id": "opt_music", "once": true, "next": "music" },
+        { "id": "opt_flyers", "once": true, "next": "brag" },
+        { "id": "opt_rufino", "once": true, "next": "rufino_tip" },
+        {
+          "id": "opt_password",
+          "conditions": [{ "flag": "street.knows_password", "is": true }],
+          "next": "pass_wall"
+        },
+        { "id": "opt_bye", "next": "bye" }
+      ]
+    },
+    "music": { "type": "line", "speaker": "npc_bouncer", "next": "music_2" },
+    "music_2": { "type": "line", "speaker": "pc_player", "next": "music_3" },
+    "music_3": { "type": "line", "speaker": "npc_bouncer", "next": "menu" },
+    "brag": {
+      "type": "line",
+      "speaker": "npc_bouncer",
+      "effects": [{ "op": "set_flag", "name": "street.heard_brag", "value": true }],
+      "next": "brag_2"
+    },
+    "brag_2": { "type": "line", "speaker": "pc_player", "next": "menu" },
+    "rufino_tip": { "type": "line", "speaker": "npc_bouncer", "next": "rufino_tip_2" },
+    "rufino_tip_2": { "type": "line", "speaker": "pc_player", "next": "rufino_tip_3" },
+    "rufino_tip_3": { "type": "line", "speaker": "npc_bouncer", "next": "menu" },
+    "pass_wall": { "type": "line", "speaker": "npc_bouncer", "next": "menu" },
+    "bye": { "type": "line", "speaker": "npc_bouncer", "next": "@end" }
+  }
+}

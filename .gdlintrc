@@ -1,0 +1,23 @@
+class-definitions-order:
+- tools
+- classnames
+- extends
+- docstrings
+- signals
+- enums
+- consts
+- exports
+- pubvars
+- prvvars
+- onreadypubvars
+- onreadyprvvars
+- staticvars
+- others
+class-name: (([A-Z][a-z0-9]*)+|_)
+class-variable-name: (_{0,2})[a-z][a-z0-9]*(_[a-z0-9]+)*
+function-arguments-number: 12
+function-name: (_{0,2})[a-z][a-z0-9]*(_[a-z0-9]+)*(_{0,2})
+max-file-lines: 1200
+max-line-length: 120
+max-public-methods: 40
+max-returns: 12

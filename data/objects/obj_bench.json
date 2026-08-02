@@ -1,0 +1,90 @@
+{
+  "id": "obj_bench",
+  "_note": "Section 24.1 — looking under it reveals item_gum (state-driven discovery).",
+  "display_name_key": "obj_bench.name",
+  "initial_state": "default",
+  "states": {
+    "default": {
+      "sprite": "default",
+      "examine_key": "obj_bench.look.default",
+      "interaction_set": "default_rules"
+    },
+    "gum_spotted": {
+      "sprite": "default",
+      "examine_key": "obj_bench.look.gum_spotted",
+      "interaction_set": "gum_spotted_rules",
+      "default_verb": "pick_up"
+    },
+    "gum_taken": {
+      "sprite": "default",
+      "examine_key": "obj_bench.look.gum_taken",
+      "interaction_set": "gum_taken_rules"
+    }
+  },
+  "default_verb": "look",
+  "interactions": {
+    "default_rules": {
+      "look": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_bench.look.default" },
+          { "op": "set_entity_state", "entity_id": "obj_bench", "state": "gum_spotted" },
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_bench.look.discover" }
+        ]
+      },
+      "pick_up": {
+        "effects": [
+          {
+            "op": "say_line",
+            "speaker_id": "pc_player",
+            "text_key": "obj_bench.pick_up.default"
+          }
+        ]
+      },
+      "push": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_bench.push" }
+        ]
+      },
+      "pull": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_bench.push" }
+        ]
+      }
+    },
+    "gum_spotted_rules": {
+      "pick_up": {
+        "effects": [
+          { "op": "add_item", "item_id": "item_gum" },
+          { "op": "set_entity_state", "entity_id": "obj_bench", "state": "gum_taken" },
+          {
+            "op": "say_line",
+            "speaker_id": "pc_player",
+            "text_key": "obj_bench.pick_up.gum_spotted"
+          }
+        ]
+      },
+      "push": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_bench.push" }
+        ]
+      },
+      "pull": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_bench.push" }
+        ]
+      }
+    },
+    "gum_taken_rules": {
+      "push": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_bench.push" }
+        ]
+      },
+      "pull": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_bench.push" }
+        ]
+      }
+    }
+  }
+}

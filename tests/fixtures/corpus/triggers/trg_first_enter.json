@@ -1,0 +1,19 @@
+{
+  "id": "trg_first_enter",
+  "on": {
+    "event": "room_entered",
+    "match": {
+      "room_id": "room_a",
+      "first_time": true
+    }
+  },
+  "effects": [
+    {
+      "op": "set_flag",
+      "name": "test.first_enter",
+      "value": true
+    }
+  ],
+  "fire_limit": 1,
+  "enabled": true
+}

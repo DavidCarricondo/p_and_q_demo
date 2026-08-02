@@ -1,0 +1,33 @@
+{
+  "id": "obj_neon_sign",
+  "_note": "Section 24.1 — «E BA». No walk_to: interact from anywhere.",
+  "display_name_key": "obj_neon_sign.name",
+  "initial_state": "flickering",
+  "states": {
+    "flickering": {
+      "sprite": "flickering",
+      "examine_key": "obj_neon_sign.look",
+      "interaction_set": "default_rules"
+    }
+  },
+  "default_verb": "look",
+  "interactions": {
+    "default_rules": {
+      "look": {
+        "effects": [
+          {
+            "op": "say_line",
+            "speaker_id": "pc_player",
+            "text_key": "obj_neon_sign.look",
+            "variants": "cycle"
+          }
+        ]
+      },
+      "use": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_neon_sign.use" }
+        ]
+      }
+    }
+  }
+}

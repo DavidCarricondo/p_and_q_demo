@@ -1,0 +1,11 @@
+{
+  "id": "trg_street_first_enter",
+  "_note": "Section 25.3 — the intro plays once, on the very first arrival.",
+  "on": {
+    "event": "room_entered",
+    "match": { "room_id": "room_street", "first_time": true }
+  },
+  "effects": [{ "op": "run_sequence", "sequence_id": "seq_intro_street" }],
+  "fire_limit": 1,
+  "enabled": true
+}

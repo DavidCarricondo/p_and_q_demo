@@ -1,0 +1,79 @@
+{
+  "id": "room_street",
+  "_note": "Section 22.1 — the hub: bar facade, door, neon, flyers, bench, Gonzalo.",
+  "display_name_key": "room_street.name",
+  "background": "res://assets/rooms/room_street/bg.png",
+  "size": [1920, 1080],
+  "walkable": {
+    "polygons": [[[80, 790], [1840, 790], [1900, 1050], [40, 1050]]],
+    "holes": [[[600, 800], [760, 800], [760, 900], [600, 900]]]
+  },
+  "depth_scale": {
+    "y_top": 720,
+    "scale_top": 0.6,
+    "y_bottom": 1080,
+    "scale_bottom": 1.0
+  },
+  "entries": [
+    { "id": "entry_default", "position": [180, 920], "facing": "right" },
+    { "id": "entry_from_alley", "position": [1780, 880], "facing": "left" },
+    { "id": "entry_from_bar", "position": [980, 830], "facing": "down" }
+  ],
+  "exits": [
+    {
+      "id": "exit_to_alley",
+      "polygon": [[1850, 720], [1920, 720], [1920, 1010], [1850, 1010]],
+      "target_room": "room_alley",
+      "target_entry": "entry_from_street",
+      "cursor": "exit_right",
+      "walk_to": [1800, 900]
+    }
+  ],
+  "placements": [
+    { "entity_id": "pc_player", "position": [180, 920], "facing": "right" },
+    { "entity_id": "obj_bar_door", "position": [980, 760], "walk_to": [980, 840] },
+    { "entity_id": "obj_neon_sign", "position": [980, 300] },
+    { "entity_id": "obj_flyer_stack", "position": [1180, 720], "walk_to": [1180, 850] },
+    { "entity_id": "obj_bench", "position": [660, 780], "walk_to": [700, 910] },
+    {
+      "entity_id": "npc_bouncer",
+      "position": [1080, 850],
+      "facing": "left",
+      "walk_to": [1010, 880]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hs_traspaso_sign",
+      "display_name_key": "hs_traspaso_sign.name",
+      "polygon": [[380, 420], [560, 420], [560, 520], [380, 520]],
+      "walk_to": [470, 830],
+      "interactions": {
+        "look": {
+          "effects": [
+            {
+              "op": "say_line",
+              "speaker_id": "pc_player",
+              "text_key": "hs_traspaso_sign.look"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "regions": [
+    {
+      "id": "rg_near_door",
+      "polygon": [[880, 780], [1180, 780], [1180, 980], [880, 980]]
+    }
+  ],
+  "markers": [
+    { "id": "mk_street_center", "position": [960, 900] },
+    { "id": "mk_flyer_stack", "position": [1180, 860] },
+    { "id": "mk_door_post", "position": [1080, 850] }
+  ],
+  "audio": {
+    "music": null,
+    "ambient": "amb_street_night"
+  }
+}

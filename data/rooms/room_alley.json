@@ -1,0 +1,67 @@
+{
+  "id": "room_alley",
+  "_note": "Section 22.2 — Rufino, the grate with Herminia, the dumpster, graffiti.",
+  "display_name_key": "room_alley.name",
+  "background": "res://assets/rooms/room_alley/bg.png",
+  "size": [1920, 1080],
+  "walkable": {
+    "polygons": [[[140, 800], [1780, 800], [1820, 1050], [100, 1050]]],
+    "holes": []
+  },
+  "depth_scale": {
+    "y_top": 740,
+    "scale_top": 0.7,
+    "y_bottom": 1080,
+    "scale_bottom": 1.0
+  },
+  "entries": [{ "id": "entry_from_street", "position": [260, 900], "facing": "right" }],
+  "exits": [
+    {
+      "id": "exit_to_street",
+      "polygon": [[100, 720], [170, 720], [170, 1010], [100, 1010]],
+      "target_room": "room_street",
+      "target_entry": "entry_from_alley",
+      "cursor": "exit_left",
+      "walk_to": [200, 900]
+    }
+  ],
+  "placements": [
+    { "entity_id": "obj_dumpster", "position": [380, 760], "walk_to": [520, 900] },
+    { "entity_id": "obj_grate", "position": [1150, 940], "walk_to": [1150, 980] },
+    {
+      "entity_id": "npc_drunk",
+      "position": [1320, 880],
+      "facing": "left",
+      "walk_to": [1250, 910]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hs_graffiti",
+      "display_name_key": "hs_graffiti.name",
+      "polygon": [[700, 380], [1080, 380], [1080, 640], [700, 640]],
+      "walk_to": [890, 850],
+      "interactions": {
+        "look": {
+          "effects": [
+            {
+              "op": "say_line",
+              "speaker_id": "pc_player",
+              "text_key": "hs_graffiti.look",
+              "variants": "sequence"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "regions": [],
+  "markers": [
+    { "id": "mk_grate", "position": [1150, 980] },
+    { "id": "mk_crate", "position": [1320, 910] }
+  ],
+  "audio": {
+    "music": null,
+    "ambient": "amb_alley"
+  }
+}

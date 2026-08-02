@@ -1,0 +1,72 @@
+{
+  "id": "obj_dumpster",
+  "_note": "Section 24.2 — pushing it reveals obj_stick. Uses the openable capability for the lid gag.",
+  "display_name_key": "obj_dumpster.name",
+  "initial_state": "default",
+  "states": {
+    "default": {
+      "sprite": "default",
+      "examine_key": "obj_dumpster.look.default",
+      "interaction_set": "default_rules",
+      "default_verb": "push"
+    },
+    "moved": {
+      "sprite": "moved",
+      "examine_key": "obj_dumpster.look.moved",
+      "interaction_set": "moved_rules",
+      "default_verb": "look"
+    }
+  },
+  "default_verb": "push",
+  "interactions": {
+    "default_rules": {
+      "push": {
+        "effects": [
+          { "op": "play_anim", "entity_id": "pc_player", "anim": "interact", "wait": true },
+          { "op": "play_sfx", "sfx_id": "sfx_dumpster_drag" },
+          { "op": "set_entity_state", "entity_id": "obj_dumpster", "state": "moved" },
+          {
+            "op": "move_entity",
+            "entity_id": "obj_stick",
+            "room_id": "room_alley",
+            "position": [560, 860]
+          },
+          {
+            "op": "say_line",
+            "speaker_id": "pc_player",
+            "text_key": "obj_dumpster.push.default"
+          }
+        ]
+      },
+      "pull": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_dumpster.pull" }
+        ]
+      },
+      "open": {
+        "effects": [
+          { "op": "play_sfx", "sfx_id": "sfx_dumpster_lid" },
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_dumpster.open" }
+        ]
+      }
+    },
+    "moved_rules": {
+      "push": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_dumpster.push.moved" }
+        ]
+      },
+      "pull": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_dumpster.pull" }
+        ]
+      },
+      "open": {
+        "effects": [
+          { "op": "play_sfx", "sfx_id": "sfx_dumpster_lid" },
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_dumpster.open" }
+        ]
+      }
+    }
+  }
+}

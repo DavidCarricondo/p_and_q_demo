@@ -1,0 +1,19 @@
+{
+  "id": "item_coin",
+  "_note": "Section 24.3 — Herminia. Giving her back is the use-on-NPC case.",
+  "display_name_key": "item_coin.name",
+  "icon": "res://assets/items/item_coin.png",
+  "examine_key": "item_coin.look",
+  "droppable": false,
+  "world_object": null,
+  "use_alone": {
+    "effects": [
+      { "op": "say_line", "speaker_id": "pc_player", "text_key": "item_coin.use_alone" }
+    ]
+  },
+  "use_on": {
+    "npc_drunk": {
+      "effects": [{ "op": "start_dialogue", "dialogue_id": "dlg_drunk_grateful" }]
+    }
+  }
+}

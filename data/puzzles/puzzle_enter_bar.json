@@ -1,0 +1,45 @@
+{
+  "id": "puzzle_enter_bar",
+  "_note": "Sections 21.4/24.5 — two parallel roots joining on the door.",
+  "steps": {
+    "learn_password": {
+      "_note": "Rufino trades the password for Herminia.",
+      "depends_on": [],
+      "done_when": [{ "flag": "street.knows_password", "is": true }],
+      "clue_refs": [
+        "item_flyer.look.1",
+        "dlg_bouncer.rufino_tip",
+        "obj_bar_door.open.blocked_no_pass"
+      ],
+      "on_done": [
+        {
+          "op": "say_line",
+          "speaker_id": "pc_player",
+          "text_key": "puzzle_enter_bar.learn_password.done"
+        }
+      ]
+    },
+    "distract_bouncer": {
+      "_note": "The flyer's typos are Gonzalo's weak spot.",
+      "depends_on": [],
+      "done_when": [{ "entity_state": "npc_bouncer", "is": "distracted" }],
+      "clue_refs": ["dlg_bouncer.brag", "item_flyer.look.1", "dlg_bouncer.pass_wall"],
+      "on_done": []
+    },
+    "open_door": {
+      "_note": "AND-join: password known and the door unwatched.",
+      "depends_on": ["learn_password", "distract_bouncer"],
+      "done_when": [{ "entity_state": "obj_bar_door", "is": "open" }],
+      "clue_refs": ["obj_bar_door.look.closed"],
+      "on_done": []
+    }
+  },
+  "solved_when": [{ "puzzle_step": ["puzzle_enter_bar", "open_door"], "is": "done" }],
+  "on_solved": [
+    {
+      "op": "set_quest_stage",
+      "quest_id": "quest_find_friend",
+      "stage": "find_friend_inside"
+    }
+  ]
+}

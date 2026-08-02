@@ -1,0 +1,14 @@
+{
+  "id": "seq_intro_street",
+  "_note": "Section 25.4 — Dani arrives and sets the tone.",
+  "locks_input": true,
+  "skippable": true,
+  "effects": [
+    { "op": "move_actor", "actor_id": "pc_player", "marker_id": "mk_street_center", "wait": true },
+    { "op": "say_line", "speaker_id": "pc_player", "text_key": "seq_intro_street.line1" },
+    { "op": "say_line", "speaker_id": "pc_player", "text_key": "seq_intro_street.line2" },
+    { "op": "play_sfx", "sfx_id": "sfx_muffled_beat" },
+    { "op": "face_actor", "actor_id": "pc_player", "target_id": "obj_bar_door" },
+    { "op": "say_line", "speaker_id": "pc_player", "text_key": "seq_intro_street.line3" }
+  ]
+}

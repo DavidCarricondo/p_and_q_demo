@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3 uid="uid://cmainelbar"]
+
+[ext_resource type="Script" path="res://main.gd" id="1_main"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="World" type="Node2D" parent="."]
+unique_name_in_owner = true
+
+[node name="GameUi" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 2
+
+[node name="Fade" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="FadeRect" type="ColorRect" parent="Fade"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0)
+mouse_filter = 2
+
+[node name="Menus" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 10

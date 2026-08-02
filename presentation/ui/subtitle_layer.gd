@@ -1,0 +1,119 @@
+class_name SubtitleLayer
+extends Control
+
+## Renders `say_line` and `show_text` (Sections 8.3, 18.3).
+##
+## Lines appear as outlined text above the speaker's head, clamped into the
+## viewport, and are never unskippable: a click or `skip_line` dismisses them.
+
+signal line_dismissed
+
+const MARGIN: float = 24.0
+const TOAST_SEC: float = 2.2
+
+var _label: Label = null
+var _toast: Label = null
+var _speaker_id: String = ""
+var _timer: SceneTreeTimer = null
+var _blocking: bool = false
+
+
+func _init() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	_label = Label.new()
+	_label.visible = false
+	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiTheme.style_subtitle(_label, Color.WHITE)
+	add_child(_label)
+	_toast = Label.new()
+	_toast.visible = false
+	_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiTheme.style_subtitle(_toast, UiTheme.COLOR_HIGHLIGHT)
+	add_child(_toast)
+
+
+func _process(_delta: float) -> void:
+	if _label.visible and not _speaker_id.is_empty():
+		_place_above_speaker()
+
+
+## Presenter for `say_line` / `show_text`.
+func handle_op(op: Dictionary, blocking: bool, skipping: bool) -> bool:
+	var text: String = LocalizationHelper.t(String(op.get("text_key", "")))
+	if String(op.get("op", "")) == Ops.SHOW_TEXT:
+		_show_toast(text)
+		return false
+	_speaker_id = String(op.get("speaker_id", ""))
+	_blocking = blocking and not skipping
+	show_line(text, _color_for(_speaker_id), _duration_for(op, text))
+	return _blocking
+
+
+## Shows one line for `duration` seconds, or until dismissed.
+func show_line(text: String, color: Color, duration: float) -> void:
+	_label.text = text
+	_label.add_theme_color_override("font_color", color)
+	_label.visible = true
+	_place_above_speaker()
+	_timer = get_tree().create_timer(duration)
+	_timer.timeout.connect(func() -> void: dismiss())
+
+
+## Dismisses the showing line and releases the effect queue.
+func dismiss() -> void:
+	if not _label.visible:
+		return
+	_label.visible = false
+	_timer = null
+	line_dismissed.emit()
+	if _blocking:
+		_blocking = false
+		GameStateService.interpreter.complete_blocking()
+
+
+func is_showing() -> bool:
+	return _label.visible
+
+
+func _show_toast(text: String) -> void:
+	_toast.text = text
+	_toast.visible = true
+	_toast.position = Vector2(0.0, UiTheme.CANVAS.y * 0.35)
+	_toast.size = Vector2(UiTheme.CANVAS.x, 60.0)
+	await get_tree().create_timer(TOAST_SEC).timeout
+	_toast.visible = false
+
+
+## Subtitle placement clamps into the viewport at screen edges (18.6).
+func _place_above_speaker() -> void:
+	var width: float = 900.0
+	var anchor: Vector2 = Vector2(UiTheme.CANVAS.x * 0.5, UiTheme.CANVAS.y * 0.5)
+	var view: ActorView = null
+	if SceneManager.current_view != null:
+		view = SceneManager.current_view.get_entity_view(_speaker_id)
+	if view != null:
+		var rect: Rect2 = view.get_pick_rect()
+		anchor = SceneManager.current_view.get_global_transform() * Vector2(
+			rect.position.x + rect.size.x * 0.5, rect.position.y
+		)
+	_label.size = Vector2(width, 80.0)
+	_label.position = Vector2(
+		clampf(anchor.x - width * 0.5, MARGIN, UiTheme.CANVAS.x - width - MARGIN),
+		clampf(anchor.y - 96.0, MARGIN, UiTheme.ROOM_VIEWPORT_HEIGHT - 96.0)
+	)
+
+
+func _color_for(speaker_id: String) -> Color:
+	var actor: ActorDef = ContentDB.get_actor(speaker_id)
+	if actor != null:
+		return actor.text_color
+	# Speaking objects are allowed (21.7); they get the neutral subtitle colour.
+	return UiTheme.COLOR_TEXT
+
+
+## Reading-speed formula shared with the dialogue UI (14.2.3).
+func _duration_for(op: Dictionary, text: String) -> float:
+	if op.has("duration_sec"):
+		return float(op["duration_sec"])
+	return maxf(1.6, text.length() * 0.09)

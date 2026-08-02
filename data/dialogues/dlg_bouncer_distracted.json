@@ -1,0 +1,13 @@
+{
+  "id": "dlg_bouncer_distracted",
+  "_note": "Section 23.3 — he is auditing his own typography and does not want to talk.",
+  "start": "line",
+  "nodes": {
+    "line": {
+      "type": "line",
+      "speaker": "npc_bouncer",
+      "variants": "sequence",
+      "next": "@end"
+    }
+  }
+}

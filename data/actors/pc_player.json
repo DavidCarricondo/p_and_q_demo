@@ -1,0 +1,92 @@
+{
+  "id": "pc_player",
+  "_note": "Dani. Looking at himself reports the current quest summary (Section 17.3).",
+  "display_name_key": "pc_player.name",
+  "initial_state": "default",
+  "states": {
+    "default": {
+      "sprite": "idle",
+      "examine_key": "pc_player.look",
+      "interaction_set": "default_rules"
+    }
+  },
+  "walk_speed": 260.0,
+  "facings": ["left", "right", "up", "down"],
+  "animations": {
+    "idle_left": "idle",
+    "idle_right": "idle",
+    "idle_up": "idle_up",
+    "idle_down": "idle",
+    "walk_left": "walk",
+    "walk_right": "walk",
+    "walk_up": "walk_up",
+    "walk_down": "walk",
+    "talk_left": "talk",
+    "talk_right": "talk",
+    "interact": "interact",
+    "mirror_left_right": true
+  },
+  "text_color": "#FFFFFF",
+  "default_verb": "look",
+  "interactions": {
+    "default_rules": {
+      "look": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "pc_player.look" },
+          {
+            "op": "if",
+            "condition": { "quest_stage": "quest_find_friend", "is": "reach_bar" },
+            "then": [
+              {
+                "op": "say_line",
+                "speaker_id": "pc_player",
+                "text_key": "quest_find_friend.reach_bar.summary"
+              }
+            ],
+            "else": [
+              {
+                "op": "if",
+                "condition": { "quest_stage": "quest_find_friend", "is": "get_inside" },
+                "then": [
+                  {
+                    "op": "say_line",
+                    "speaker_id": "pc_player",
+                    "text_key": "quest_find_friend.get_inside.summary"
+                  }
+                ],
+                "else": [
+                  {
+                    "op": "if",
+                    "condition": {
+                      "quest_stage": "quest_find_friend",
+                      "is": "find_friend_inside"
+                    },
+                    "then": [
+                      {
+                        "op": "say_line",
+                        "speaker_id": "pc_player",
+                        "text_key": "quest_find_friend.find_friend_inside.summary"
+                      }
+                    ],
+                    "else": [
+                      {
+                        "op": "say_line",
+                        "speaker_id": "pc_player",
+                        "text_key": "quest_find_friend.completed.summary"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "talk": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "pc_player.talk" }
+        ]
+      }
+    }
+  }
+}

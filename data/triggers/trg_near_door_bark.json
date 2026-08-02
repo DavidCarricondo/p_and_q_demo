@@ -1,0 +1,18 @@
+{
+  "id": "trg_near_door_bark",
+  "_note": "Section 25.3 — Gonzalo pre-empts the joke before the first conversation.",
+  "on": {
+    "event": "region_entered",
+    "match": { "region_id": "rg_near_door", "actor_id": "pc_player" }
+  },
+  "conditions": [{ "quest_stage": "quest_find_friend", "is": "reach_bar" }],
+  "effects": [
+    {
+      "op": "say_line",
+      "speaker_id": "npc_bouncer",
+      "text_key": "trg_near_door_bark.line"
+    }
+  ],
+  "fire_limit": 1,
+  "enabled": true
+}

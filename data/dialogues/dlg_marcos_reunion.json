@@ -1,0 +1,28 @@
+{
+  "id": "dlg_marcos_reunion",
+  "_note": "Section 23.7 — the finale conversation; its last node completes the quest.",
+  "start": "marcos_1",
+  "nodes": {
+    "marcos_1": { "type": "line", "speaker": "npc_friend", "next": "dani_1" },
+    "dani_1": { "type": "line", "speaker": "pc_player", "next": "marcos_2" },
+    "marcos_2": { "type": "line", "speaker": "npc_friend", "next": "dani_2" },
+    "dani_2": { "type": "line", "speaker": "pc_player", "next": "marcos_3" },
+    "marcos_3": { "type": "line", "speaker": "npc_friend", "next": "dani_3" },
+    "dani_3": { "type": "line", "speaker": "pc_player", "next": "marcos_4" },
+    "marcos_4": { "type": "line", "speaker": "npc_friend", "next": "dani_4" },
+    "dani_4": { "type": "line", "speaker": "pc_player", "next": "marcos_5" },
+    "marcos_5": { "type": "line", "speaker": "npc_friend", "next": "dani_5" },
+    "dani_5": {
+      "type": "line",
+      "speaker": "pc_player",
+      "effects": [
+        {
+          "op": "set_quest_stage",
+          "quest_id": "quest_find_friend",
+          "stage": "completed"
+        }
+      ],
+      "next": "@end"
+    }
+  }
+}

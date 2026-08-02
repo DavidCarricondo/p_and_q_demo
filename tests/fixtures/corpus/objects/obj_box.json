@@ -1,0 +1,120 @@
+{
+  "id": "obj_box",
+  "display_name_key": "obj_box.name",
+  "initial_state": "closed",
+  "states": {
+    "closed": {
+      "sprite": "closed",
+      "examine_key": "obj_box.look.closed",
+      "interaction_set": "closed_rules",
+      "default_verb": "open"
+    },
+    "open": {
+      "sprite": "open",
+      "examine_key": "obj_box.look.open",
+      "interaction_set": "open_rules",
+      "on_enter_effects": [
+        {
+          "op": "set_flag",
+          "name": "test.box_opened",
+          "value": true
+        }
+      ],
+      "nav_hole": [
+        [
+          600,
+          860
+        ],
+        [
+          700,
+          860
+        ],
+        [
+          700,
+          920
+        ],
+        [
+          600,
+          920
+        ]
+      ]
+    }
+  },
+  "capabilities": {
+    "openable": {
+      "starts_locked": true,
+      "unlocked_by": "item_key"
+    }
+  },
+  "default_verb": "open",
+  "interactions": {
+    "closed_rules": {
+      "look": {
+        "effects": [
+          {
+            "op": "say_line",
+            "speaker_id": "pc_hero",
+            "text_key": "obj_box.look.closed"
+          }
+        ]
+      },
+      "push": {
+        "conditions": [
+          {
+            "flag": "test.strong",
+            "is": true
+          }
+        ],
+        "effects": [
+          {
+            "op": "set_flag",
+            "name": "test.box_pushed",
+            "value": true
+          }
+        ],
+        "blocked": {
+          "effects": [
+            {
+              "op": "say_line",
+              "speaker_id": "pc_hero",
+              "text_key": "obj_box.push.blocked"
+            }
+          ]
+        }
+      },
+      "use_item": {
+        "item_key": {
+          "effects": [
+            {
+              "op": "set_entity_state",
+              "entity_id": "obj_box",
+              "state": "open"
+            }
+          ]
+        }
+      }
+    },
+    "open_rules": {
+      "look": {
+        "effects": [
+          {
+            "op": "say_line",
+            "speaker_id": "pc_hero",
+            "text_key": "obj_box.look.open"
+          }
+        ]
+      }
+    },
+    "*": {
+      "pull": {
+        "effects": [
+          {
+            "op": "say_line",
+            "speaker_id": "pc_hero",
+            "text_key": "obj_box.pull"
+          }
+        ]
+      }
+    }
+  }
+}
