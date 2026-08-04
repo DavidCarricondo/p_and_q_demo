@@ -16,18 +16,26 @@ const ICON_LABEL_SCALE: int = 1
 
 
 ## A flat colour box carrying its entity ID, deterministically tinted so
-## entities stay distinguishable at a glance.
-static func entity_texture(id: String, size: Vector2i) -> Texture2D:
-	return ImageTexture.create_from_image(entity_image(id, size))
+## entities stay distinguishable at a glance. `sprite_name` (the state's sprite)
+## is drawn underneath and shifts the tint, so state changes are visible even at
+## placeholder stage — the world must react on screen, not only in text
+## (Pillar 4).
+static func entity_texture(id: String, size: Vector2i, sprite_name: String = "") -> Texture2D:
+	return ImageTexture.create_from_image(entity_image(id, size, sprite_name))
 
 
-static func entity_image(id: String, size: Vector2i) -> Image:
+static func entity_image(id: String, size: Vector2i, sprite_name: String = "") -> Image:
 	var image: Image = Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
 	var tint: Color = color_for(id)
+	if not sprite_name.is_empty():
+		tint = tint.lerp(color_for(sprite_name), 0.25)
 	image.fill(tint)
 	_draw_border(image, Color(0, 0, 0, 0.6))
 	_draw_label_band(image, tint.darkened(0.45))
-	_draw_wrapped_label(image, id, tint.darkened(0.45))
+	var label: String = id
+	if not sprite_name.is_empty():
+		label = "%s_%s" % [id, sprite_name]
+	_draw_wrapped_label(image, label, tint.darkened(0.45))
 	return image
 
 

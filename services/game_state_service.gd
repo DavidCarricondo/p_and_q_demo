@@ -221,10 +221,15 @@ func _subscribe_engines() -> void:
 		EventBus.unsubscribe(String(subscription["event"]), subscription["handler"])
 	_engine_subscriptions.clear()
 
+	# Each handler ends with drain(): events published from presentation (a
+	# region crossing, a room entry) arrive outside any running drain, and the
+	# effects they enqueue must not sit in the queue soft-locking input. During
+	# a drain the re-entrant guard makes the call a no-op (8.4.3).
 	var engine_puzzle: PuzzleEngine = puzzle_engine
 	for event_name: String in engine_puzzle.subscribed_events():
 		var handler: Callable = func(payload: Dictionary) -> void:
 			engine_puzzle.on_event(event_name, payload)
+			drain()
 		EventBus.subscribe(event_name, handler)
 		_engine_subscriptions.append({"event": event_name, "handler": handler})
 
@@ -232,6 +237,7 @@ func _subscribe_engines() -> void:
 	for event_name: String in engine_triggers.subscribed_events():
 		var handler: Callable = func(payload: Dictionary) -> void:
 			engine_triggers.on_event(event_name, payload)
+			drain()
 		EventBus.subscribe(event_name, handler)
 		_engine_subscriptions.append({"event": event_name, "handler": handler})
 

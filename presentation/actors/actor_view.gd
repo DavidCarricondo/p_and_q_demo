@@ -18,6 +18,12 @@ var _definition: EntityDef = null
 var _room: RoomDef = null
 var _facing: String = Statuses.FACING_RIGHT
 var _sprite: Sprite2D = null
+var _state_subscription: Callable = Callable()
+
+
+func _exit_tree() -> void:
+	if _state_subscription.is_valid():
+		EventBus.unsubscribe(Events.ENTITY_STATE_CHANGED, _state_subscription)
 
 
 ## Builds the view for `id` inside `room`.
@@ -34,7 +40,7 @@ func setup(id: String, room: RoomDef) -> void:
 	_facing = GameStateService.state.get_entity_facing(id, _default_facing())
 	refresh_texture()
 	apply_depth_scale()
-	EventBus.subscribe_filtered(
+	_state_subscription = EventBus.subscribe_filtered(
 		Events.ENTITY_STATE_CHANGED,
 		{"entity_id": id},
 		func(_p: Dictionary) -> void: refresh_texture()
@@ -54,7 +60,7 @@ func refresh_texture() -> void:
 	if ResourceLoader.exists(path):
 		_sprite.texture = load(path)
 	else:
-		_sprite.texture = PlaceholderArt.entity_texture(entity_id, _placeholder_size())
+		_sprite.texture = PlaceholderArt.entity_texture(entity_id, _placeholder_size(), sprite_name)
 	# Anchor at the feet: sprites grow upward from the authored position.
 	_sprite.position = Vector2(-_sprite.texture.get_width() * 0.5, -_sprite.texture.get_height())
 	_sprite.flip_h = is_actor and (_definition as ActorDef).is_mirrored_for(_facing)

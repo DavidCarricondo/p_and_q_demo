@@ -70,7 +70,7 @@ func _generate_entity_sprites(corpus: Corpus) -> void:
 			for sprite_name: String in names.keys():
 				_write_image(
 					AssetPaths.entity_sprite(entity_id, sprite_name),
-					PlaceholderArt.entity_image(entity_id, size)
+					PlaceholderArt.entity_image(entity_id, size, sprite_name)
 				)
 
 

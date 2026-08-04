@@ -72,6 +72,11 @@ func get_walk_to(id: String) -> Dictionary:
 		var placement: PlacementDef = (corpus.rooms[room_id] as RoomDef).get_placement(id)
 		if placement != null and placement.has_walk_to:
 			return {"has": true, "value": placement.walk_to}
+		# An entity revealed or dropped mid-play has no authored placement; the
+		# player walks to where it landed rather than interacting from anywhere
+		# (10.2 reserves "no walk_to" for placed scenery like the moon).
+		if placement == null and corpus.objects.has(id):
+			return {"has": true, "value": get_entity_position(id)}
 	return {"has": false, "value": Vector2.ZERO}
 
 

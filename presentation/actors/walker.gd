@@ -106,13 +106,21 @@ func _write_back_position() -> void:
 	GameStateService.state.set_entity_facing(actor.entity_id, actor.get_facing())
 
 
+## The navigation map lives in global space (the region sits inside the
+## viewport-scaled RoomView), while the walker thinks in room coordinates —
+## every server query converts on the way in and out.
 func _compute_path(from: Vector2, to: Vector2) -> PackedVector2Array:
 	if navigation_map.is_valid():
+		var to_map: Transform2D = actor.get_parent().get_global_transform()
+		var to_room: Transform2D = to_map.affine_inverse()
 		var path: PackedVector2Array = NavigationServer2D.map_get_path(
-			navigation_map, from, to, true
+			navigation_map, to_map * from, to_map * to, true
 		)
 		if path.size() > 1:
-			return path
+			var local := PackedVector2Array()
+			for point: Vector2 in path:
+				local.append(to_room * point)
+			return local
 	return PackedVector2Array([from, to])
 
 
@@ -122,7 +130,10 @@ func _reachable_point(point: Vector2) -> Vector2:
 	if RoomGeometry.is_inside_walkable(room, point):
 		return point
 	if navigation_map.is_valid():
-		var closest: Vector2 = NavigationServer2D.map_get_closest_point(navigation_map, point)
+		var to_map: Transform2D = actor.get_parent().get_global_transform()
+		var closest: Vector2 = NavigationServer2D.map_get_closest_point(
+			navigation_map, to_map * point
+		)
 		if closest != Vector2.ZERO:
-			return closest
+			return to_map.affine_inverse() * closest
 	return RoomGeometry.closest_walkable_point(room, point)

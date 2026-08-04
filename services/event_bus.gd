@@ -22,16 +22,18 @@ func subscribe(event_name: String, handler: Callable) -> void:
 
 
 ## Subscribes to `event_name` but only for payloads matching every key of
-## `filter` (Section 8.1).
-func subscribe_filtered(event_name: String, filter: Dictionary, handler: Callable) -> void:
-	subscribe(
-		event_name,
-		func(payload: Dictionary) -> void:
-			for key: String in filter.keys():
-				if payload.get(key) != filter[key]:
-					return
-			handler.call(payload)
-	)
+## `filter` (Section 8.1). Returns the wrapper Callable — pass it to
+## `unsubscribe` when the subscriber leaves the tree.
+func subscribe_filtered(event_name: String, filter: Dictionary, handler: Callable) -> Callable:
+	var wrapper: Callable = func(payload: Dictionary) -> void:
+		if not handler.is_valid():
+			return
+		for key: String in filter.keys():
+			if payload.get(key) != filter[key]:
+				return
+		handler.call(payload)
+	subscribe(event_name, wrapper)
+	return wrapper
 
 
 func unsubscribe(event_name: String, handler: Callable) -> void:

@@ -142,7 +142,10 @@ func test_steps_12_and_13_the_reunion_completes_the_demo() -> void:
 	runner.intent(Verbs.TALK, "npc_friend")
 	runner.finish_dialogue()
 	assert_eq(runner.stage(), "completed")
-	assert_true(runner.spoken().has("seq_demo_finale.end_card"), "FIN DE LA DEMO")
+	assert_true(runner.spoken().has("seq_demo_finale.marcos"), "DJ Marquitos took his bow")
+	# The end card itself is presentation (D-008): it reacts to this event
+	# without touching state, so the golden path asserts the event, not a toast.
+	assert_true(runner.event_log().has(Events.QUEST_COMPLETED), "the end card's cue fired")
 	_assert_round_trip("after the finale")
 
 

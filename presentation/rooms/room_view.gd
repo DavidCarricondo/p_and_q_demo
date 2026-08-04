@@ -17,11 +17,18 @@ var player_view: ActorView = null
 
 var _regions_occupied: Dictionary = {}
 var _actor_scene: PackedScene = preload("res://presentation/actors/actor_view.tscn")
+var _on_entity_moved: Callable = Callable()
+var _on_state_changed: Callable = Callable()
 
 
 func _process(_delta: float) -> void:
 	if player_view != null:
 		_update_regions(player_view.position)
+
+
+func _exit_tree() -> void:
+	EventBus.unsubscribe(Events.ENTITY_MOVED, _on_entity_moved)
+	EventBus.unsubscribe(Events.ENTITY_STATE_CHANGED, _on_state_changed)
 
 
 ## Builds the whole room. Called by `SceneManager` once per transition.
@@ -30,6 +37,42 @@ func build(room_def: RoomDef) -> void:
 	_build_background()
 	_build_navigation()
 	_build_entities()
+	# The room stays truthful while it is on screen: entities moved in or out by
+	# effects (a revealed stick, a dropped item) spawn or free their views (10.2),
+	# and state changes rebake navigation for entities declaring nav holes (12.4).
+	_on_entity_moved = _handle_entity_moved
+	EventBus.subscribe(Events.ENTITY_MOVED, _on_entity_moved)
+	_on_state_changed = _handle_state_changed
+	EventBus.subscribe(Events.ENTITY_STATE_CHANGED, _on_state_changed)
+
+
+func _handle_entity_moved(payload: Dictionary) -> void:
+	var entity_id: String = String(payload.get("entity_id", ""))
+	var arrived: bool = String(payload.get("to_room", "")) == room.id
+	if arrived and not entity_views.has(entity_id):
+		_spawn_entity(entity_id)
+		return
+	if arrived and entity_views.has(entity_id):
+		var moved: ActorView = entity_views[entity_id]
+		moved.position = GameStateService.queries.get_entity_position(entity_id)
+		moved.apply_depth_scale()
+		return
+	if String(payload.get("from_room", "")) == room.id and entity_views.has(entity_id):
+		var view: ActorView = entity_views[entity_id]
+		entity_views.erase(entity_id)
+		if view == player_view:
+			player_view = null
+		view.queue_free()
+
+
+func _handle_state_changed(payload: Dictionary) -> void:
+	var definition: EntityDef = ContentDB.get_entity(String(payload.get("entity_id", "")))
+	if definition == null:
+		return
+	for state: StateDef in definition.states.values():
+		if state.has_nav_hole:
+			_build_navigation()
+			return
 
 
 ## The topmost interactable under `point`, or `{}` when the point is bare floor.
@@ -104,15 +147,18 @@ func _build_background() -> void:
 func _build_navigation() -> void:
 	var region: NavigationRegion2D = %Navigation
 	var polygon := NavigationPolygon.new()
+	# The walkable polygon IS the collision model (12.4): actors must be able to
+	# stand at walk_to points authored near its edges, so the agent-radius
+	# erosion stays minimal.
+	polygon.agent_radius = 4.0
+	var source := NavigationMeshSourceGeometryData2D.new()
 	for outline: PackedVector2Array in room.walkable_polygons:
-		polygon.add_outline(outline)
+		source.add_traversable_outline(outline)
 	for hole: PackedVector2Array in room.walkable_holes:
-		polygon.add_outline(hole)
+		source.add_obstruction_outline(hole)
 	for state_hole: PackedVector2Array in _state_nav_holes():
-		polygon.add_outline(state_hole)
-	NavigationServer2D.bake_from_source_geometry_data(
-		polygon, NavigationMeshSourceGeometryData2D.new()
-	)
+		source.add_obstruction_outline(state_hole)
+	NavigationServer2D.bake_from_source_geometry_data(polygon, source)
 	region.navigation_polygon = polygon
 
 
@@ -134,20 +180,20 @@ func _state_nav_holes() -> Array[PackedVector2Array]:
 ## Entity views come from the runtime truth, not from the authored placement
 ## list — an object picked up yesterday stays gone after a load (10.2).
 func _build_entities() -> void:
-	var container: Node2D = %Entities
-	var player_id: String = ContentDB.get_config().player_actor_id
 	for entity_id: String in GameStateService.queries.entities_in_room(room.id):
-		var view: ActorView = _actor_scene.instantiate()
-		container.add_child(view)
-		view.position = GameStateService.queries.get_entity_position(entity_id)
-		view.setup(entity_id, room)
-		entity_views[entity_id] = view
-		if entity_id == player_id:
-			player_view = view
-			if view.walker != null:
-				view.walker.navigation_map = (
-					(%Navigation as NavigationRegion2D).get_navigation_map()
-				)
+		_spawn_entity(entity_id)
+
+
+func _spawn_entity(entity_id: String) -> void:
+	var view: ActorView = _actor_scene.instantiate()
+	(%Entities as Node2D).add_child(view)
+	view.position = GameStateService.queries.get_entity_position(entity_id)
+	view.setup(entity_id, room)
+	entity_views[entity_id] = view
+	if entity_id == ContentDB.get_config().player_actor_id:
+		player_view = view
+		if view.walker != null:
+			view.walker.navigation_map = (%Navigation as NavigationRegion2D).get_navigation_map()
 
 
 ## Region events drive walk-in triggers (10.2).

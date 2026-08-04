@@ -52,6 +52,15 @@ jobs:
       - name: Localization round-trip (29.5)
         run: godot --headless --script tools/loc_report.gd
 
+      # The dimension gate of 29.2: assets keep the size and anchor the room
+      # canvas assumes. Placeholders are reported, never failed — art must not
+      # block design.
+      - name: Art contract (29.2)
+        run: |
+          godot --headless --script tools/gen_art_prompts.gd
+          git diff --exit-code art/manifest.json art/prompts.md
+          godot --headless --script tools/check_assets.gd
+
       - name: Tests — unit, content and E2E (Section 30)
         run: godot --headless -s addons/gut/gut_cmdln.gd -gdir=res://tests -ginclude_subdirs -gexit
 

@@ -14,6 +14,7 @@ replacement.
 | D-005 | 2026-08-01 | Godot renderer profile | **Compatibility (OpenGL)** | Forward+ (Vulkan); Mobile | ✅ Approved |
 | D-006 | 2026-08-01 | Content data serialization format | **JSON, one file per ID, thin typed loading layer** | Godot `.tres` custom Resources; hybrid JSON+`.tres` | ✅ Approved |
 | D-007 | 2026-08-01 | Condition grammar in content data | **Structured condition tree (nested data)** | String DSL with parser | ✅ Approved |
+| D-008 | 2026-08-03 | Framing screens (premise & end card) | **Dedicated full-screen story cards** driven by presentation, not by content effects | Narrator toasts only (status quo); an in-engine cutscene room | ✅ Approved |
 | D-101 | 2026-08-02 | Exact pinned Godot 4.x version | **4.7.1-stable** | 4.6.3, 4.5.2 (older stables) | ✅ Approved |
 | D-102 | 2026-08-02 | Testing framework | **GUT** | gdUnit4 | ✅ Approved |
 | D-103 | 2026-08-02 | Definition classes live in `core/defs/` | **New `core/defs/` subdirectory** | Definitions inside `services/`; raw dictionaries | ✅ Approved |
@@ -106,6 +107,35 @@ syntax; version-sensitive), hybrid (two pipelines).
 (`all`/`any`/`not`) over typed leaves mapping 1:1 to the `GameStateService`
 query API (Section 9.3). Rejected: string DSL (parser surface, late error
 detection, weaker schema validation).
+
+## D-008 — Framing screens (premise & end card)
+
+**Context.** Playtesting showed two gaps at the demo's edges: a new player
+lands in `room_street` without knowing who Marcos is or why the bar matters,
+and completing `quest_find_friend` returned straight to free play, so the
+demo had no perceptible ending.
+
+**Chosen: a reusable `StoryCard` presentation node** (`presentation/ui/story_card.gd`)
+shown at two moments: after «Nueva partida» (before the starting room loads)
+and on the `quest_completed` event, once the effect queue has drained so the
+finale sequence plays out first. All text lives behind `ui.premise.*` /
+`ui.end.*` localization keys.
+
+**Rationale.** Framing screens are presentation, not gameplay: they mutate no
+state, so they need no new effect op and cannot break the skip invariant
+(8.7). Reacting to `quest_completed` rather than hard-coding the demo's quest
+ID keeps the mechanism content-agnostic — any future quest with a
+`terminal: true` stage gets the same treatment. The end card offers «Seguir
+de fiesta», preserving the post-finale sandbox of 25.4.
+
+**Consequences.**
+- Section 25.4's `seq_demo_finale` drops its two `show_text` end-card toasts;
+  the in-world beats (music, lines, crowd cheer) are unchanged and the card
+  now carries the closure. `show_text` remains in the op catalog for narrator
+  gags.
+- Section 21.5 step 13 ends on the end card rather than on toasts.
+- The E2E golden path asserts quest completion, which is unaffected: the card
+  is presentation and never blocks the effect queue.
 
 ## D-102 — Testing framework
 

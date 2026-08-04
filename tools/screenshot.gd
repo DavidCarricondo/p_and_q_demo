@@ -39,7 +39,12 @@ func _process(delta: float) -> bool:
 	if _elapsed > 0.5 and _main.get("menu_ui") != null and _main.menu_ui.is_main_menu_open():
 		_main.call("start_new_game")
 	# Esc-equivalent: do not wait out the intro cutscene for a screenshot.
-	if _skip_intro and _elapsed > 1.0 and _game_state != null and _game_state.get("interpreter") != null:
+	if (
+		_skip_intro
+		and _elapsed > 1.0
+		and _game_state != null
+		and _game_state.get("interpreter") != null
+	):
 		_game_state.interpreter.skip_current_sequence()
 	if _elapsed >= _seconds and not _shot_taken:
 		_shot_taken = true

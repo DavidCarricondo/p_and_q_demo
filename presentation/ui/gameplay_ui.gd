@@ -40,6 +40,7 @@ func _ready() -> void:
 	GameStateService.register_presenter(
 		[EffectInterpreter.OP_DIALOGUE_BEAT], DialogueService.handle_op
 	)
+	DialogueService.line_shown.connect(subtitles.show_dialogue_line)
 	verb_grid.verb_armed.connect(_on_verb_armed)
 	inventory_strip.slot_clicked.connect(_on_slot_clicked)
 	inventory_strip.slot_hovered.connect(_on_slot_hovered)
@@ -110,6 +111,10 @@ func _walk_to(point: Vector2) -> void:
 
 func _update_pending_interaction() -> void:
 	if _pending.is_empty() or SceneManager.current_view == null:
+		return
+	# A bark or sequence can lock input mid-approach; the pending interaction
+	# waits it out instead of firing into a busy queue (8.4.5).
+	if GameStateService.is_input_locked():
 		return
 	var player: ActorView = SceneManager.current_view.player_view
 	if player == null:

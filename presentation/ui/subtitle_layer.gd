@@ -14,8 +14,12 @@ const TOAST_SEC: float = 2.2
 var _label: Label = null
 var _toast: Label = null
 var _speaker_id: String = ""
-var _timer: SceneTreeTimer = null
 var _blocking: bool = false
+## Runs when the current line is dismissed (dialogue lines acknowledge the
+## session through this instead of completing the effect queue directly).
+var _on_dismiss: Callable = Callable()
+## Invalidates stale auto-dismiss timers when a newer line replaces the old one.
+var _generation: int = 0
 
 
 func _init() -> void:
@@ -52,24 +56,57 @@ func handle_op(op: Dictionary, blocking: bool, skipping: bool) -> bool:
 
 ## Shows one line for `duration` seconds, or until dismissed.
 func show_line(text: String, color: Color, duration: float) -> void:
-	_label.text = text
-	_label.add_theme_color_override("font_color", color)
-	_label.visible = true
-	_place_above_speaker()
-	_timer = get_tree().create_timer(duration)
-	_timer.timeout.connect(func() -> void: dismiss())
+	_present(text, color)
+	_arm_timer(duration)
 
 
-## Dismisses the showing line and releases the effect queue.
+## Renders a dialogue-session line (Section 18.3). Identical to `say_line` on
+## screen; the difference is who gets told when it goes away: the dialogue
+## session, never the effect queue directly. Auto-advance only when the node
+## asks for it (14.2.3) — otherwise the line waits for a click or `skip_line`.
+func show_dialogue_line(
+	speaker_id: String, text: String, color: Color, auto: bool, duration: float
+) -> void:
+	_speaker_id = speaker_id
+	_blocking = false
+	_on_dismiss = DialogueService.advance
+	_present(text, color)
+	if auto:
+		_arm_timer(duration)
+
+
+## Dismisses the showing line and releases whoever is waiting on it.
 func dismiss() -> void:
 	if not _label.visible:
 		return
 	_label.visible = false
-	_timer = null
+	_generation += 1
+	var callback: Callable = _on_dismiss
+	_on_dismiss = Callable()
 	line_dismissed.emit()
 	if _blocking:
 		_blocking = false
 		GameStateService.interpreter.complete_blocking()
+	elif callback.is_valid():
+		callback.call()
+
+
+func _present(text: String, color: Color) -> void:
+	_generation += 1
+	_label.text = text
+	_label.add_theme_color_override("font_color", color)
+	_label.visible = true
+	_place_above_speaker()
+
+
+## Auto-dismiss that goes stale the moment a newer line replaces this one.
+func _arm_timer(duration: float) -> void:
+	var generation: int = _generation
+	get_tree().create_timer(duration).timeout.connect(
+		func() -> void:
+			if generation == _generation:
+				dismiss()
+	)
 
 
 func is_showing() -> bool:
