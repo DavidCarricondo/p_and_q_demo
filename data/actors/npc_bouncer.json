@@ -1,0 +1,94 @@
+{
+  "id": "npc_bouncer",
+  "_note": "Gonzalo. States drive idle art, look line, interaction set and dialogue binding (15.3).",
+  "display_name_key": "npc_bouncer.name",
+  "initial_state": "guarding",
+  "states": {
+    "guarding": {
+      "sprite_anim": "idle_arms_crossed",
+      "examine_key": "npc_bouncer.look.guarding",
+      "interaction_set": "guarding_rules"
+    },
+    "distracted": {
+      "sprite_anim": "idle_looking_away",
+      "examine_key": "npc_bouncer.look.distracted",
+      "interaction_set": "distracted_rules"
+    },
+    "annoyed": {
+      "sprite_anim": "idle_glaring",
+      "examine_key": "npc_bouncer.look.annoyed",
+      "interaction_set": "guarding_rules"
+    }
+  },
+  "capabilities": {
+    "talkable": {}
+  },
+  "walk_speed": 200.0,
+  "facings": ["left", "right"],
+  "animations": {
+    "idle_left": "idle",
+    "walk_left": "walk",
+    "talk_left": "talk",
+    "mirror_left_right": true
+  },
+  "text_color": "#7FB2FF",
+  "default_verb": "talk",
+  "dialogues": [
+    {
+      "conditions": [{ "entity_state": "npc_bouncer", "is": "distracted" }],
+      "dialogue_id": "dlg_bouncer_distracted"
+    },
+    {
+      "conditions": [{ "quest_stage": "quest_find_friend", "is": "find_friend_inside" }],
+      "dialogue_id": "dlg_bouncer_after"
+    },
+    { "dialogue_id": "dlg_bouncer" }
+  ],
+  "relationships": {
+    "pc_player": ["stranger"]
+  },
+  "inventory": [],
+  "schedule": [],
+  "interactions": {
+    "guarding_rules": {
+      "push": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "npc_bouncer.push" }
+        ]
+      },
+      "pull": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "npc_bouncer.pull" }
+        ]
+      },
+      "pick_up": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "npc_bouncer.pick_up" }
+        ]
+      },
+      "use_item": {
+        "item_gum": {
+          "effects": [
+            {
+              "op": "say_line",
+              "speaker_id": "pc_player",
+              "text_key": "npc_bouncer.use_item.item_gum"
+            }
+          ]
+        }
+      }
+    },
+    "distracted_rules": {
+      "push": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "npc_bouncer.push" }
+        ]
+      },
+      "pull": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "npc_bouncer.pull" }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "item_flyer",
+  "_note": "Section 24.3 - the clue for both puzzle branches; conditional behaviour on Gonzalo.",
+  "display_name_key": "item_flyer.name",
+  "icon": "res://assets/items/item_flyer.png",
+  "examine_key": "item_flyer.look",
+  "droppable": false,
+  "world_object": null,
+  "use_alone": {
+    "effects": [
+      { "op": "say_line", "speaker_id": "pc_player", "text_key": "item_flyer.use_alone" }
+    ]
+  },
+  "use_on": {
+    "npc_bouncer": {
+      "conditions": [{ "flag": "street.heard_brag", "is": true }],
+      "effects": [{ "op": "run_sequence", "sequence_id": "seq_distract_bouncer" }],
+      "blocked": {
+        "effects": [
+          {
+            "op": "say_line",
+            "speaker_id": "pc_player",
+            "text_key": "item_flyer.use_on.npc_bouncer.blocked"
+          }
+        ]
+      }
+    }
+  }
+}

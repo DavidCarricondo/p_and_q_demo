@@ -1,0 +1,15 @@
+{
+  "id": "seq_fishing",
+  "_note": "Section 25.4 - Herminia comes home.",
+  "locks_input": true,
+  "skippable": true,
+  "effects": [
+    { "op": "play_sfx", "sfx_id": "sfx_grate_fishing" },
+    { "op": "play_anim", "entity_id": "pc_player", "anim": "interact", "wait": true },
+    { "op": "say_line", "speaker_id": "pc_player", "text_key": "seq_fishing.line1" },
+    { "op": "play_sfx", "sfx_id": "sfx_coin_pickup" },
+    { "op": "add_item", "item_id": "item_coin" },
+    { "op": "set_entity_state", "entity_id": "obj_grate", "state": "coin_taken" },
+    { "op": "say_line", "speaker_id": "pc_player", "text_key": "seq_fishing.line2" }
+  ]
+}

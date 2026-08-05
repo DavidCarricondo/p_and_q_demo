@@ -1,0 +1,76 @@
+{
+  "id": "room_b",
+  "display_name_key": "room_b.name",
+  "background": "res://tests/fixtures/corpus/bg.png",
+  "size": [
+    1920,
+    1080
+  ],
+  "walkable": {
+    "polygons": [
+      [
+        [
+          100,
+          800
+        ],
+        [
+          1800,
+          800
+        ],
+        [
+          1800,
+          1000
+        ],
+        [
+          100,
+          1000
+        ]
+      ]
+    ],
+    "holes": []
+  },
+  "entries": [
+    {
+      "id": "entry_from_a",
+      "position": [
+        300,
+        900
+      ],
+      "facing": "right"
+    }
+  ],
+  "exits": [
+    {
+      "id": "exit_to_a",
+      "polygon": [
+        [
+          100,
+          800
+        ],
+        [
+          200,
+          800
+        ],
+        [
+          200,
+          1000
+        ],
+        [
+          100,
+          1000
+        ]
+      ],
+      "target_room": "room_a",
+      "target_entry": "entry_back",
+      "cursor": "exit_left"
+    }
+  ],
+  "placements": [],
+  "hotspots": [],
+  "regions": [],
+  "markers": [],
+  "audio": {
+    "music": null,
+    "ambient": null
+  }
+}

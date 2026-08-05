@@ -1,0 +1,83 @@
+{
+  "_note": "Sound id -> asset path + bus (Appendix B.11). The only place audio file paths appear; swapping a placeholder for final audio is a one-line edit here.",
+  "amb_street_night": {
+    "path": "res://assets/audio/ambient/amb_street_night.wav",
+    "bus": "Ambient",
+    "loop": true
+  },
+  "amb_alley": {
+    "path": "res://assets/audio/ambient/amb_alley.wav",
+    "bus": "Ambient",
+    "loop": true
+  },
+  "amb_bar_crowd": {
+    "path": "res://assets/audio/ambient/amb_bar_crowd.wav",
+    "bus": "Ambient",
+    "loop": true
+  },
+  "amb_bar_no_music": {
+    "path": "res://assets/audio/ambient/amb_bar_no_music.wav",
+    "bus": "Ambient",
+    "loop": true
+  },
+  "music_bar_party": {
+    "path": "res://assets/audio/music/music_bar_party.wav",
+    "bus": "Music",
+    "loop": true
+  },
+  "sfx_muffled_beat": {
+    "path": "res://assets/audio/sfx/sfx_muffled_beat.wav",
+    "bus": "SFX",
+    "loop": false
+  },
+  "sfx_door_creak": {
+    "path": "res://assets/audio/sfx/sfx_door_creak.wav",
+    "bus": "SFX",
+    "loop": false
+  },
+  "sfx_knock": {
+    "path": "res://assets/audio/sfx/sfx_knock.wav",
+    "bus": "SFX",
+    "loop": false
+  },
+  "sfx_peephole": {
+    "path": "res://assets/audio/sfx/sfx_peephole.wav",
+    "bus": "SFX",
+    "loop": false
+  },
+  "sfx_dumpster_drag": {
+    "path": "res://assets/audio/sfx/sfx_dumpster_drag.wav",
+    "bus": "SFX",
+    "loop": false
+  },
+  "sfx_dumpster_lid": {
+    "path": "res://assets/audio/sfx/sfx_dumpster_lid.wav",
+    "bus": "SFX",
+    "loop": false
+  },
+  "sfx_grate_fishing": {
+    "path": "res://assets/audio/sfx/sfx_grate_fishing.wav",
+    "bus": "SFX",
+    "loop": false
+  },
+  "sfx_coin_pickup": {
+    "path": "res://assets/audio/sfx/sfx_coin_pickup.wav",
+    "bus": "SFX",
+    "loop": false
+  },
+  "sfx_needle_scratch": {
+    "path": "res://assets/audio/sfx/sfx_needle_scratch.wav",
+    "bus": "SFX",
+    "loop": false
+  },
+  "sfx_record_rewind": {
+    "path": "res://assets/audio/sfx/sfx_record_rewind.wav",
+    "bus": "SFX",
+    "loop": false
+  },
+  "sfx_item_get": {
+    "path": "res://assets/audio/sfx/sfx_item_get.wav",
+    "bus": "SFX",
+    "loop": false
+  }
+}

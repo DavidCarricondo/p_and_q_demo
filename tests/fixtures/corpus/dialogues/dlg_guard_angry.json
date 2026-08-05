@@ -1,0 +1,12 @@
+{
+  "id": "dlg_guard_angry",
+  "start": "line",
+  "nodes": {
+    "line": {
+      "type": "line",
+      "speaker": "npc_guard",
+      "variants": "cycle",
+      "next": "@end"
+    }
+  }
+}

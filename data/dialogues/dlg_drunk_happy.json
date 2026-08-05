@@ -1,0 +1,13 @@
+{
+  "id": "dlg_drunk_happy",
+  "_note": "Section 23.5 - Rufino and Herminia, reunited, cycling their blessings.",
+  "start": "line",
+  "nodes": {
+    "line": {
+      "type": "line",
+      "speaker": "npc_drunk",
+      "variants": "cycle",
+      "next": "@end"
+    }
+  }
+}

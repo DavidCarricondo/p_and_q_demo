@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://bactorviewelbar"]
+
+[ext_resource type="Script" path="res://presentation/actors/actor_view.gd" id="1_actorview"]
+
+[node name="ActorView" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_actorview")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+centered = false

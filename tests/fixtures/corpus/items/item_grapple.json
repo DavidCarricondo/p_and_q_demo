@@ -1,0 +1,8 @@
+{
+  "id": "item_grapple",
+  "display_name_key": "item_grapple.name",
+  "icon": "res://tests/fixtures/corpus/icon.png",
+  "examine_key": "item_grapple.look",
+  "droppable": false,
+  "world_object": null
+}

@@ -1,0 +1,15 @@
+{
+  "_note": "Global content configuration (Appendix B.1, Section 25.6).",
+  "starting_room": "room_street",
+  "starting_entry": "entry_default",
+  "starting_inventory": [],
+  "initial_flags": {
+    "bar.music_playing": true
+  },
+  "initial_quest": {
+    "quest_id": "quest_find_friend",
+    "stage": "reach_bar"
+  },
+  "pinned_locale": "es",
+  "player_actor_id": "pc_player"
+}

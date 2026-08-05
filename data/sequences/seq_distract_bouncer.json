@@ -1,0 +1,24 @@
+{
+  "id": "seq_distract_bouncer",
+  "_note": "Section 25.4 - repeatable: the line variants escalate on each re-run.",
+  "locks_input": true,
+  "skippable": true,
+  "effects": [
+    {
+      "op": "say_line",
+      "speaker_id": "pc_player",
+      "text_key": "seq_distract_bouncer.dani",
+      "variants": "sequence"
+    },
+    {
+      "op": "say_line",
+      "speaker_id": "npc_bouncer",
+      "text_key": "seq_distract_bouncer.gonzalo",
+      "variants": "sequence"
+    },
+    { "op": "move_actor", "actor_id": "npc_bouncer", "marker_id": "mk_flyer_stack", "wait": true },
+    { "op": "set_entity_state", "entity_id": "npc_bouncer", "state": "distracted" },
+    { "op": "start_timer", "timer_id": "timer_bouncer_returns", "seconds": 60 },
+    { "op": "say_line", "speaker_id": "pc_player", "text_key": "seq_distract_bouncer.aside" }
+  ]
+}

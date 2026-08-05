@@ -1,0 +1,18 @@
+{
+  "id": "trg_region",
+  "on": {
+    "event": "region_entered",
+    "match": {
+      "region_id": "rg_center"
+    }
+  },
+  "effects": [
+    {
+      "op": "inc_flag",
+      "name": "test.region_count",
+      "by": 1
+    }
+  ],
+  "fire_limit": "unlimited",
+  "enabled": true
+}

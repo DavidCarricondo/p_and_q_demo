@@ -1,0 +1,29 @@
+# Project overrides on top of gdlint's defaults (Section 27.2). Each one
+# exists because the spec's own design requires it:
+#   max-public-methods  — GameState carries the query API of Section 7.4.
+#   max-returns         — condition and effect dispatch are flat tables.
+#   max-line-length     — 120 keeps typed signatures on one line.
+#   function-arguments-number — validators take (report, refs, ctx, data, …).
+class-definitions-order:
+- tools
+- classnames
+- extends
+- docstrings
+- signals
+- enums
+- consts
+- exports
+- pubvars
+- prvvars
+- onreadypubvars
+- onreadyprvvars
+- staticvars
+- others
+class-name: (([A-Z][a-z0-9]*)+|_)
+class-variable-name: (_{0,2})[a-z][a-z0-9]*(_[a-z0-9]+)*
+function-arguments-number: 12
+function-name: (_{0,2})[a-z][a-z0-9]*(_[a-z0-9]+)*(_{0,2})
+max-file-lines: 1200
+max-line-length: 120
+max-public-methods: 60
+max-returns: 12

@@ -1,0 +1,106 @@
+{
+  "id": "obj_grate",
+  "_note": "Section 24.2 - reaching in by hand is refused with a clue; the sticky stick is what actually works, whether used on the grate or grabbed for.",
+  "display_name_key": "obj_grate.name",
+  "initial_state": "coin_below",
+  "states": {
+    "coin_below": {
+      "sprite": "coin_below",
+      "examine_key": "obj_grate.look.coin_below",
+      "interaction_set": "coin_below_rules"
+    },
+    "coin_taken": {
+      "sprite": "coin_taken",
+      "examine_key": "obj_grate.look.coin_taken",
+      "interaction_set": "coin_taken_rules"
+    }
+  },
+  "default_verb": "look",
+  "interactions": {
+    "coin_below_rules": {
+      "pick_up": {
+        "conditions": [
+          {
+            "has_item": "item_sticky_stick"
+          }
+        ],
+        "effects": [
+          {
+            "op": "run_sequence",
+            "sequence_id": "seq_fishing"
+          }
+        ],
+        "blocked": {
+          "effects": [
+            {
+              "op": "say_line",
+              "speaker_id": "pc_player",
+              "text_key": "obj_grate.pick_up.blocked"
+            }
+          ]
+        }
+      },
+      "use": {
+        "conditions": [
+          {
+            "has_item": "item_sticky_stick"
+          }
+        ],
+        "effects": [
+          {
+            "op": "run_sequence",
+            "sequence_id": "seq_fishing"
+          }
+        ],
+        "blocked": {
+          "effects": [
+            {
+              "op": "say_line",
+              "speaker_id": "pc_player",
+              "text_key": "obj_grate.pick_up.blocked"
+            }
+          ]
+        }
+      },
+      "pull": {
+        "effects": [
+          {
+            "op": "say_line",
+            "speaker_id": "pc_player",
+            "text_key": "obj_grate.pull"
+          }
+        ]
+      },
+      "use_item": {
+        "item_sticky_stick": {
+          "effects": [
+            {
+              "op": "run_sequence",
+              "sequence_id": "seq_fishing"
+            }
+          ]
+        },
+        "item_stick": {
+          "effects": [
+            {
+              "op": "say_line",
+              "speaker_id": "pc_player",
+              "text_key": "obj_grate.use_item.item_stick"
+            }
+          ]
+        }
+      }
+    },
+    "coin_taken_rules": {
+      "pull": {
+        "effects": [
+          {
+            "op": "say_line",
+            "speaker_id": "pc_player",
+            "text_key": "obj_grate.pull"
+          }
+        ]
+      }
+    }
+  }
+}

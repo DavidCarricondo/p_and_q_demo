@@ -1,0 +1,58 @@
+{
+  "_note": "The Pillar 1 floor (Sections 11.4e, 24.4): three variants per verb, spoken by Dani.",
+  "look": {
+    "text_key": "default.look",
+    "variants": "random",
+    "speaker_id": "pc_player"
+  },
+  "talk": {
+    "text_key": "default.talk",
+    "variants": "random",
+    "speaker_id": "pc_player"
+  },
+  "use": {
+    "text_key": "default.use",
+    "variants": "random",
+    "speaker_id": "pc_player"
+  },
+  "pick_up": {
+    "text_key": "default.pick_up",
+    "variants": "random",
+    "speaker_id": "pc_player"
+  },
+  "drop": {
+    "text_key": "default.drop",
+    "variants": "random",
+    "speaker_id": "pc_player"
+  },
+  "open": {
+    "text_key": "default.open",
+    "variants": "random",
+    "speaker_id": "pc_player"
+  },
+  "close": {
+    "text_key": "default.close",
+    "variants": "random",
+    "speaker_id": "pc_player"
+  },
+  "push": {
+    "text_key": "default.push",
+    "variants": "random",
+    "speaker_id": "pc_player"
+  },
+  "pull": {
+    "text_key": "default.pull",
+    "variants": "random",
+    "speaker_id": "pc_player"
+  },
+  "blocked": {
+    "text_key": "default.blocked",
+    "variants": "random",
+    "speaker_id": "pc_player"
+  },
+  "unreachable": {
+    "text_key": "default.unreachable",
+    "variants": "random",
+    "speaker_id": "pc_player"
+  }
+}

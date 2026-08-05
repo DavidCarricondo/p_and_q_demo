@@ -1,0 +1,47 @@
+{
+  "id": "obj_flyer_stack",
+  "_note": "Section 24.1 - source of item_flyer; Gonzalo's pride and joy.",
+  "display_name_key": "obj_flyer_stack.name",
+  "initial_state": "full",
+  "states": {
+    "full": {
+      "sprite": "full",
+      "examine_key": "obj_flyer_stack.look",
+      "interaction_set": "full_rules",
+      "default_verb": "pick_up"
+    },
+    "one_less": {
+      "sprite": "one_less",
+      "examine_key": "obj_flyer_stack.look",
+      "interaction_set": "one_less_rules",
+      "default_verb": "look"
+    }
+  },
+  "default_verb": "pick_up",
+  "interactions": {
+    "full_rules": {
+      "pick_up": {
+        "effects": [
+          { "op": "add_item", "item_id": "item_flyer" },
+          { "op": "set_entity_state", "entity_id": "obj_flyer_stack", "state": "one_less" },
+          {
+            "op": "say_line",
+            "speaker_id": "pc_player",
+            "text_key": "obj_flyer_stack.pick_up.full"
+          }
+        ]
+      }
+    },
+    "one_less_rules": {
+      "pick_up": {
+        "effects": [
+          {
+            "op": "say_line",
+            "speaker_id": "pc_player",
+            "text_key": "obj_flyer_stack.pick_up.one_less"
+          }
+        ]
+      }
+    }
+  }
+}

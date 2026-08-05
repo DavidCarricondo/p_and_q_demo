@@ -1,0 +1,65 @@
+{
+  "id": "npc_drunk",
+  "_note": "Rufino. Mourning until Herminia comes home (Section 23.4).",
+  "display_name_key": "npc_drunk.name",
+  "initial_state": "mourning",
+  "states": {
+    "mourning": {
+      "sprite_anim": "idle_mourning",
+      "examine_key": "npc_drunk.look.mourning",
+      "interaction_set": "mourning_rules"
+    },
+    "happy": {
+      "sprite_anim": "idle_happy",
+      "examine_key": "npc_drunk.look.happy",
+      "interaction_set": "happy_rules"
+    }
+  },
+  "capabilities": {
+    "talkable": {}
+  },
+  "walk_speed": 150.0,
+  "facings": ["left", "right"],
+  "animations": {
+    "idle_left": "idle",
+    "walk_left": "walk",
+    "talk_left": "talk",
+    "hug_coin": "hug_coin",
+    "mirror_left_right": true
+  },
+  "text_color": "#FFB84D",
+  "default_verb": "talk",
+  "dialogues": [
+    {
+      "conditions": [{ "entity_state": "npc_drunk", "is": "happy" }],
+      "dialogue_id": "dlg_drunk_happy"
+    },
+    { "dialogue_id": "dlg_drunk" }
+  ],
+  "relationships": {
+    "pc_player": ["stranger"]
+  },
+  "inventory": [],
+  "schedule": [],
+  "interactions": {
+    "mourning_rules": {
+      "pick_up": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "npc_drunk.pick_up" }
+        ]
+      },
+      "push": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "npc_drunk.push" }
+        ]
+      }
+    },
+    "happy_rules": {
+      "push": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "npc_drunk.push" }
+        ]
+      }
+    }
+  }
+}

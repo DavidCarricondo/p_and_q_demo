@@ -1,0 +1,11 @@
+# Godot 4 editor cache and imported assets
+.godot/
+/android/
+
+# Exported builds (the presets themselves are versioned: they are the
+# release contract CI builds from)
+build/
+
+# OS / editor noise
+.DS_Store
+*~

@@ -1,0 +1,28 @@
+{
+  "id": "dlg_drunk_grateful",
+  "_note": "Section 23.5 - started by using item_coin on Rufino; hands over the password.",
+  "start": "give",
+  "nodes": {
+    "give": { "type": "line", "speaker": "pc_player", "next": "joy" },
+    "joy": {
+      "type": "line",
+      "speaker": "npc_drunk",
+      "effects": [
+        { "op": "play_anim", "entity_id": "npc_drunk", "anim": "hug_coin", "wait": false }
+      ],
+      "next": "reveal"
+    },
+    "reveal": { "type": "line", "speaker": "npc_drunk", "next": "reveal_2" },
+    "reveal_2": { "type": "line", "speaker": "pc_player", "next": "reveal_3" },
+    "reveal_3": {
+      "type": "line",
+      "speaker": "npc_drunk",
+      "effects": [
+        { "op": "remove_item", "item_id": "item_coin" },
+        { "op": "set_flag", "name": "street.knows_password", "value": true },
+        { "op": "set_entity_state", "entity_id": "npc_drunk", "state": "happy" }
+      ],
+      "next": "@end"
+    }
+  }
+}

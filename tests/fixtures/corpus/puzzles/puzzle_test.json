@@ -1,0 +1,68 @@
+{
+  "id": "puzzle_test",
+  "steps": {
+    "find_key": {
+      "depends_on": [],
+      "done_when": [
+        {
+          "has_item": "item_key"
+        }
+      ],
+      "clue_refs": [
+        "obj_box.look.closed"
+      ],
+      "on_done": [
+        {
+          "op": "set_flag",
+          "name": "test.step_find_key",
+          "value": true
+        }
+      ]
+    },
+    "open_box": {
+      "depends_on": [],
+      "done_when": [
+        {
+          "entity_state": "obj_box",
+          "is": "open"
+        }
+      ],
+      "clue_refs": [
+        "obj_box.look.closed"
+      ],
+      "on_done": []
+    },
+    "finish": {
+      "depends_on": [
+        "find_key",
+        "open_box"
+      ],
+      "done_when": [
+        {
+          "flag": "test.finished",
+          "is": true
+        }
+      ],
+      "clue_refs": [
+        "hs_poster.look"
+      ],
+      "on_done": []
+    }
+  },
+  "solved_when": [
+    {
+      "puzzle_step": [
+        "puzzle_test",
+        "finish"
+      ],
+      "is": "done"
+    }
+  ],
+  "on_solved": [
+    {
+      "op": "set_quest_stage",
+      "quest_id": "quest_test",
+      "stage": "stage_two"
+    }
+  ]
+}

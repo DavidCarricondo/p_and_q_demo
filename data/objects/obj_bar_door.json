@@ -1,0 +1,137 @@
+{
+  "id": "obj_bar_door",
+  "_note": "Section 24.1. Gating lives here: the door owns both puzzle branches.",
+  "display_name_key": "obj_bar_door.name",
+  "initial_state": "closed",
+  "states": {
+    "closed": {
+      "sprite": "closed",
+      "examine_key": "obj_bar_door.look.closed",
+      "interaction_set": "closed_rules",
+      "default_verb": "open"
+    },
+    "open": {
+      "sprite": "open",
+      "examine_key": "obj_bar_door.look.open",
+      "interaction_set": "open_rules",
+      "default_verb": "use",
+      "on_enter_effects": [{ "op": "play_sfx", "sfx_id": "sfx_door_creak" }]
+    }
+  },
+  "default_verb": "open",
+  "interactions": {
+    "closed_rules": {
+      "open": {
+        "conditions": [
+          { "flag": "street.knows_password", "is": true },
+          { "entity_state": "npc_bouncer", "is": "distracted" }
+        ],
+        "effects": [{ "op": "run_sequence", "sequence_id": "seq_password_door" }],
+        "blocked": {
+          "effects": [
+            {
+              "op": "if",
+              "condition": { "entity_state": "npc_bouncer", "is": "distracted" },
+              "then": [
+                {
+                  "op": "say_line",
+                  "speaker_id": "pc_player",
+                  "text_key": "obj_bar_door.open.blocked_no_pass"
+                }
+              ],
+              "else": [
+                {
+                  "op": "say_line",
+                  "speaker_id": "npc_bouncer",
+                  "text_key": "obj_bar_door.open.blocked_guard",
+                  "variants": "sequence"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "use": {
+        "conditions": [
+          { "flag": "street.knows_password", "is": true },
+          { "entity_state": "npc_bouncer", "is": "distracted" }
+        ],
+        "effects": [{ "op": "run_sequence", "sequence_id": "seq_password_door" }],
+        "blocked": {
+          "effects": [
+            {
+              "op": "if",
+              "condition": { "entity_state": "npc_bouncer", "is": "distracted" },
+              "then": [
+                {
+                  "op": "say_line",
+                  "speaker_id": "pc_player",
+                  "text_key": "obj_bar_door.open.blocked_no_pass"
+                }
+              ],
+              "else": [
+                {
+                  "op": "say_line",
+                  "speaker_id": "npc_bouncer",
+                  "text_key": "obj_bar_door.open.blocked_guard",
+                  "variants": "sequence"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "talk": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_bar_door.talk.closed" }
+        ]
+      },
+      "push": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_bar_door.push" }
+        ]
+      },
+      "pull": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_bar_door.push" }
+        ]
+      },
+      "use_item": {
+        "item_flyer": {
+          "effects": [
+            {
+              "op": "say_line",
+              "speaker_id": "pc_player",
+              "text_key": "obj_bar_door.use_flyer"
+            }
+          ]
+        }
+      }
+    },
+    "open_rules": {
+      "use": {
+        "effects": [
+          {
+            "op": "change_room",
+            "room_id": "room_bar_interior",
+            "entry_id": "entry_from_street"
+          }
+        ]
+      },
+      "open": {
+        "effects": [
+          {
+            "op": "change_room",
+            "room_id": "room_bar_interior",
+            "entry_id": "entry_from_street"
+          }
+        ]
+      },
+      "close": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_bar_door.close.open" }
+        ]
+      }
+    }
+  }
+}

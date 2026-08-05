@@ -1,0 +1,196 @@
+{
+  "_note": "What each asset looks like, keyed by the IDs in data/. The corpus decides WHICH assets exist; this file decides what they show. Briefs are English (project policy); Spanish stays in data/locale/es.csv.",
+
+  "rooms": {
+    "room_street": {
+      "name": "Calle del Bar",
+      "brief": "A narrow city street at night. The facade of a bar fills the centre: grimy brickwork, a shallow recessed doorway dead centre framed by a worn stone lintel and a scuffed step, standing empty. A weathered SE TRASPASA sign is taped high on the wall to the left, so old it has yellowed and curled. Kerb and pavement run across the bottom; a shuttered shopfront closes the left edge, a dark side passage opens at the right edge.",
+      "palette": "sodium-lamp orange pooling on wet asphalt, deep blue-violet shadows, sky a flat dark indigo with no stars",
+      "notes": "The door itself, the neon sign, the flyers and the bench are separate sprites: paint the doorway as an empty recess in shadow, leave the wall above it bare and unlit, and keep the pavement clear.",
+      "allow_text": true
+    },
+
+    "room_alley": {
+      "name": "El callejon",
+      "brief": "A cramped service alley behind the bar, seen straight on. Damp brick walls on both sides layered with old graffiti tags, one of them large and legible on the centre-left wall. A single fluorescent tube high on the right wall throws a cold, uneven light. Puddles, cables, a stack of empty crates. The alley mouth back to the street is a bright gap at the left edge.",
+      "palette": "cold blue-green fluorescent light, black-teal shadows, one distant warm orange spill from the street mouth at the left",
+      "notes": "The floor grate, the dumpster, the broom stick and Rufino's crate are separate sprites: keep the ground clear where they will stand.",
+      "allow_text": true
+    },
+
+    "room_bar_interior": {
+      "name": "El Bar (por dentro)",
+      "brief": "The inside of a small, packed neighbourhood bar mid-party, and it is a colour explosion after the street. A mirror ball hangs high centre throwing dots of light everywhere, strings of warm bulbs zigzag across the ceiling, a bar counter with bottles runs along the back wall, and a low stage platform sits at the right. The door back to the street is at the lower left, a rectangle of cold night air in all this warmth.",
+      "palette": "saturated magenta, cyan and gold stage light over warm amber room light, deep purple shadows, glints on glass and chrome",
+      "notes": "The DJ booth, the mixer and Marcos are separate sprites: leave the stage platform at the right empty. Paint the dancing crowd into the background as loose silhouetted figures in the centre; they are scenery, not entities."
+    }
+  },
+
+  "entities": {
+    "pc_player": {
+      "name": "Dani",
+      "brief": "The player character. A dry, self-aware man in his early thirties, average build, unremarkable in the way that is its own kind of character: short dark hair he has stopped fighting, three days of stubble, a plain dark jacket over a faded t-shirt, jeans, worn sneakers. He looks like he was told the night would be easy and has already been proven wrong.",
+      "sprites": {
+        "idle": "standing at rest in three-quarter view facing left, weight on one leg, hands loose or half in pockets, chin slightly raised in mild scepticism",
+        "idle_up": "seen from directly behind, standing at rest, back of the jacket and back of the head visible, no face",
+        "walk": "mid-stride in three-quarter view facing left, one leg forward, opposite arm swinging, jacket moving with the step",
+        "walk_up": "seen from directly behind, mid-stride walking away from the viewer, no face",
+        "talk": "three-quarter view facing left, mouth open mid-sentence, one hand raised in a small explanatory gesture, eyebrows up",
+        "interact": "three-quarter view facing left, leaning slightly forward, one arm extended to reach and touch something at chest height"
+      }
+    },
+
+    "npc_bouncer": {
+      "name": "Gonzalo",
+      "brief": "The bouncer guarding the door of El Bar. A very large man in his forties with arms like hams and the patience of a civil servant: shaved head, small neat beard, black bomber jacket over a black polo, black trousers, an earpiece coiling into his collar. Deadpan and immovable. His secret is that he designed the party flyers himself and cannot bear anyone noticing the typos.",
+      "sprites": {
+        "idle": "standing at rest in three-quarter view facing left, arms hanging heavy at his sides, feet planted wide",
+        "idle_arms_crossed": "three-quarter view facing left, arms folded across his chest, blocking the way, expression completely neutral",
+        "idle_glaring": "three-quarter view facing left, arms folded, head tilted down and eyes narrowed in a slow, unimpressed glare",
+        "idle_looking_away": "three-quarter view facing left but turned away from the viewer, absorbed in a paper flyer he holds up close with both hands, appalled by what he is reading, one hand rising to his temple",
+        "walk": "mid-stride in three-quarter view facing left, heavy and unhurried, shoulders leading",
+        "talk": "three-quarter view facing left, mouth open saying something short and final, one palm raised flat in a stop gesture"
+      }
+    },
+
+    "npc_drunk": {
+      "name": "Rufino",
+      "brief": "An alley regular in his late sixties, tragicomically devoted to a coin he dropped through a grate and named Herminia. Rumpled brown suit jacket over a cardigan, shirt buttoned wrong, flat cap pushed back, white stubble, red-tipped nose, eyes permanently glassy. He sits on a wooden crate. Dignified even at his worst, which makes it worse.",
+      "sprites": {
+        "idle": "sitting on a low wooden crate in three-quarter view facing left, elbows on knees, hands dangling, cap askew",
+        "idle_mourning": "sitting on the crate facing left and leaning down toward the ground, one hand reaching hopelessly toward the floor, face crumpled in genuine grief",
+        "idle_happy": "sitting up straight on the crate facing left, beaming, both hands clasped over his heart, cap straightened, transfigured",
+        "hug_coin": "sitting on the crate facing left, hunched forward hugging a single large old coin to his chest with both hands, eyes closed, cheek pressed against it, weeping with joy",
+        "walk": "mid-stride in three-quarter view facing left, unsteady, one arm out for balance, cap slipping",
+        "talk": "sitting on the crate in three-quarter view facing left, mouth open mid-declaration, one finger raised to make a point he will not remember"
+      }
+    },
+
+    "npc_friend": {
+      "name": "Marcos",
+      "brief": "The friend being looked for, who turns out to be tonight's DJ, DJ Marquitos. Same age as Dani, wiry, delighted with himself: patterned shirt half-buttoned over a t-shirt, oversized headphones worn half-on with one ear free, a tangle of necklaces, hair that has been under a strobe for two hours. Lit from below by his own equipment.",
+      "sprites": {
+        "idle": "standing at rest in three-quarter view facing left, headphones around his neck, grinning at nothing",
+        "idle_djing": "three-quarter view facing left, standing behind waist-high equipment, one hand on an unseen fader below the waistline, other hand raised, one headphone cup pressed to his ear, eyes shut in bliss",
+        "walk": "mid-stride in three-quarter view facing left, bouncy, still moving to a beat only he can hear",
+        "talk": "three-quarter view facing left, shouting cheerfully over music with both hands cupped near his mouth, eyebrows high"
+      }
+    },
+
+    "obj_bar_door": {
+      "name": "Puerta del bar",
+      "brief": "The heavy metal entrance door of El Bar, seen straight on. Scuffed dark grey steel, riveted frame, a small hinged peephole hatch at head height, a battered kick plate at the bottom, no handle worth the name. It has been closed for longer than it has been open.",
+      "box": [200, 340],
+      "sprites": {
+        "closed": "shut tight, peephole hatch closed, a thin warm line of light escaping under the bottom edge",
+        "open": "swung inward, revealing a warm magenta-and-gold glow and a suggestion of noise and bodies beyond the threshold"
+      }
+    },
+
+    "obj_neon_sign": {
+      "name": "Neon del bar",
+      "brief": "A cheap horizontal neon sign that should read EL BAR but has lost two letters, so it reads E BA. Rusted mounting bracket, dusty glass tubing, the dead letters visibly unlit rather than absent.",
+      "box": [420, 140],
+      "allow_text": true,
+      "sprites": {
+        "flickering": "the letters E and BA glowing a tired pink-white and casting a small halo, the gaps where L and R should be dark and dead"
+      }
+    },
+
+    "obj_flyer_stack": {
+      "name": "Monton de folletos",
+      "brief": "A stack of freshly printed party flyers taped and piled by the bar entrance, at knee height on a small ledge. Garish purple and yellow print, over-designed, laid out by someone very proud and not very careful.",
+      "box": [160, 140],
+      "allow_text": true,
+      "sprites": {
+        "full": "a thick, neat stack, top flyer square to the pile",
+        "one_less": "the same stack, visibly thinner, the top flyer slightly askew"
+      }
+    },
+
+    "obj_bench": {
+      "name": "Banco",
+      "brief": "A public street bench seen in three-quarter view from the front-left: green-painted slats gone chalky, black cast-iron legs bolted into the pavement, one slat missing. It has seen things.",
+      "box": [300, 160],
+      "sprites": {
+        "default": "the bench, unremarkable, nothing under it",
+        "gum_spotted": "the same bench, with a fossilised grey-pink lump of chewing gum clearly visible stuck under the front edge of the seat",
+        "gum_taken": "the same bench with a small pale scar where the gum used to be"
+      }
+    },
+
+    "obj_dumpster": {
+      "name": "Contenedor",
+      "brief": "A municipal wheeled dumpster in three-quarter view, dented green plastic body, black lid, two grubby castor wheels, one drooping side handle. Sits slightly crooked, as if hiding something.",
+      "box": [300, 200],
+      "sprites": {
+        "default": "standing crooked and flush against the wall, lid down",
+        "moved": "shoved aside at a clear angle, wheels turned, a scrape mark on the ground behind it and bare wall revealed"
+      }
+    },
+
+    "obj_stick": {
+      "name": "Palo de escoba",
+      "brief": "A retired wooden broom handle lying on the ground, no brush head left, one end splintered, pale wood darkened with grime.",
+      "box": [240, 70],
+      "sheet_group": "room_alley",
+      "sprites": {
+        "available": "lying at a slight diagonal on the alley floor, catching a thin highlight along its length"
+      }
+    },
+
+    "obj_grate": {
+      "name": "Rejilla",
+      "brief": "A rusted rectangular street drain grate set flush into the alley floor, seen from above at a shallow angle, thick iron bars with black gaps between them.",
+      "box": [220, 80],
+      "sprites": {
+        "coin_below": "a small warm golden glint visible far down between two of the bars, everything else below unreadable darkness",
+        "coin_taken": "the same grate, the darkness below now completely unlit"
+      }
+    },
+
+    "obj_dj_booth": {
+      "name": "Cabina del DJ",
+      "brief": "A modest DJ setup on a low stage: two scuffed PA speakers flanking a waist-high table, a laptop plastered with stickers, coiled cables underneath, and an energy drink can the size of a small child. Seen straight on.",
+      "box": [480, 280],
+      "sprites": {
+        "default": "the booth complete and powered, small green and red equipment LEDs alive, laptop screen glowing"
+      }
+    },
+
+    "obj_mixer": {
+      "name": "Mesa de mezclas",
+      "brief": "A DJ mixer seen from a shallow top-down angle: black chassis, a row of channel faders, knobs, a jog wheel, and a hand-written NO TOCAR sign taped to its front edge.",
+      "box": [180, 70],
+      "allow_text": true,
+      "sprites": {
+        "music_on": "every channel LED lit, level meters bright, faders pushed up",
+        "music_off": "faders pulled all the way down, meters dark, a single standby LED"
+      }
+    }
+  },
+
+  "items": {
+    "item_flyer": {
+      "name": "Folleto",
+      "brief": "A single party flyer for the bar, held flat: garish purple and yellow, over-designed, dense text badly kerned, obvious typos. Slightly creased corner.",
+      "allow_text": true
+    },
+    "item_gum": {
+      "name": "Chicle fosilizado",
+      "brief": "A fossilised lump of chewing gum, grey-pink, hardened, dusty, with the ghost of a thumbprint in it. Somehow still tacky."
+    },
+    "item_stick": {
+      "name": "Palo de escoba",
+      "brief": "A retired wooden broom handle shown at a diagonal, no brush head, splintered tip, grimy pale wood."
+    },
+    "item_sticky_stick": {
+      "name": "Palo con chicle",
+      "brief": "The same broom handle with the grey-pink lump of gum mashed onto its tip, shown at a diagonal. Improvised, slightly heroic."
+    },
+    "item_coin": {
+      "name": "Herminia",
+      "brief": "A large old worn coin, warm gold, embossed profile rubbed almost smooth by decades of handling, catching one soft highlight. Beloved."
+    }
+  }
+}

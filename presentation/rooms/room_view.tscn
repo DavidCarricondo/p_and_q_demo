@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3 uid="uid://broomviewelbar"]
+
+[ext_resource type="Script" path="res://presentation/rooms/room_view.gd" id="1_roomview"]
+
+[node name="RoomView" type="Node2D"]
+script = ExtResource("1_roomview")
+
+[node name="Background" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+centered = false
+
+[node name="Navigation" type="NavigationRegion2D" parent="."]
+unique_name_in_owner = true
+
+[node name="Entities" type="Node2D" parent="."]
+unique_name_in_owner = true
+y_sort_enabled = true
+
+[node name="Overlay" type="Node2D" parent="."]
+unique_name_in_owner = true
+z_index = 100

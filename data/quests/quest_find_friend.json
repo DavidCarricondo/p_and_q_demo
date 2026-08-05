@@ -1,0 +1,30 @@
+{
+  "id": "quest_find_friend",
+  "_note": "Section 25.1 - four stages, advanced by dialogue, puzzle and the finale.",
+  "name_key": "quest_find_friend.name",
+  "description_key": "quest_find_friend.desc",
+  "stages": [
+    {
+      "id": "reach_bar",
+      "summary_key": "quest_find_friend.reach_bar.summary",
+      "on_enter": []
+    },
+    {
+      "id": "get_inside",
+      "summary_key": "quest_find_friend.get_inside.summary",
+      "on_enter": [{ "op": "start_puzzle", "puzzle_id": "puzzle_enter_bar" }]
+    },
+    {
+      "id": "find_friend_inside",
+      "summary_key": "quest_find_friend.find_friend_inside.summary",
+      "on_enter": []
+    },
+    {
+      "id": "completed",
+      "terminal": true,
+      "summary_key": "quest_find_friend.completed.summary",
+      "on_enter": [{ "op": "run_sequence", "sequence_id": "seq_demo_finale" }]
+    }
+  ],
+  "allow_skips": false
+}

@@ -1,0 +1,52 @@
+{
+  "id": "npc_guard",
+  "display_name_key": "npc_guard.name",
+  "initial_state": "calm",
+  "states": {
+    "calm": {
+      "sprite_anim": "idle",
+      "examine_key": "npc_guard.look.calm"
+    },
+    "angry": {
+      "sprite_anim": "idle_angry",
+      "examine_key": "npc_guard.look.angry"
+    }
+  },
+  "capabilities": {
+    "talkable": {}
+  },
+  "walk_speed": 180.0,
+  "facings": [
+    "left",
+    "right"
+  ],
+  "animations": {
+    "idle_left": "idle",
+    "walk_left": "walk",
+    "talk_left": "talk",
+    "mirror_left_right": true
+  },
+  "text_color": "#7FB2FF",
+  "default_verb": "talk",
+  "dialogues": [
+    {
+      "conditions": [
+        {
+          "entity_state": "npc_guard",
+          "is": "angry"
+        }
+      ],
+      "dialogue_id": "dlg_guard_angry"
+    },
+    {
+      "dialogue_id": "dlg_guard"
+    }
+  ],
+  "relationships": {
+    "pc_hero": [
+      "stranger"
+    ]
+  },
+  "inventory": [],
+  "schedule": []
+}

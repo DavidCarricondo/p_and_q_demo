@@ -1,0 +1,109 @@
+{
+  "id": "dlg_guard",
+  "start": [
+    {
+      "conditions": [
+        {
+          "flag": "test.met_guard",
+          "is": true
+        }
+      ],
+      "node": "again"
+    },
+    {
+      "node": "intro"
+    }
+  ],
+  "nodes": {
+    "intro": {
+      "type": "line",
+      "speaker": "npc_guard",
+      "variants": "sequence",
+      "effects": [
+        {
+          "op": "set_flag",
+          "name": "test.met_guard",
+          "value": true
+        }
+      ],
+      "next": "menu"
+    },
+    "again": {
+      "type": "line",
+      "speaker": "npc_guard",
+      "next": "menu"
+    },
+    "menu": {
+      "type": "choice",
+      "options": [
+        {
+          "id": "opt_once",
+          "once": true,
+          "effects": [
+            {
+              "op": "inc_entity_var",
+              "entity_id": "npc_guard",
+              "key": "annoyed"
+            }
+          ],
+          "next": "router"
+        },
+        {
+          "id": "opt_gated",
+          "conditions": [
+            {
+              "has_item": "item_grapple"
+            }
+          ],
+          "next": "gated"
+        },
+        {
+          "id": "opt_bye",
+          "next": "@end"
+        }
+      ]
+    },
+    "router": {
+      "type": "branch",
+      "cases": [
+        {
+          "conditions": [
+            {
+              "entity_var": [
+                "npc_guard",
+                "annoyed"
+              ],
+              "gte": 2
+            }
+          ],
+          "next": "fed_up"
+        },
+        {
+          "next": "mild"
+        }
+      ]
+    },
+    "mild": {
+      "type": "line",
+      "speaker": "npc_guard",
+      "next": "menu"
+    },
+    "fed_up": {
+      "type": "line",
+      "speaker": "npc_guard",
+      "effects": [
+        {
+          "op": "set_entity_state",
+          "entity_id": "npc_guard",
+          "state": "angry"
+        }
+      ],
+      "next": "@end"
+    },
+    "gated": {
+      "type": "line",
+      "speaker": "npc_guard",
+      "next": "menu"
+    }
+  }
+}

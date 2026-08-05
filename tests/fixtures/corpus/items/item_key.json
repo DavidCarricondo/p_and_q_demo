@@ -1,0 +1,55 @@
+{
+  "id": "item_key",
+  "display_name_key": "item_key.name",
+  "icon": "res://tests/fixtures/corpus/icon.png",
+  "examine_key": "item_key.look",
+  "droppable": true,
+  "world_object": "obj_key_world",
+  "use_alone": {
+    "effects": [
+      {
+        "op": "say_line",
+        "speaker_id": "pc_hero",
+        "text_key": "item_key.use_alone"
+      }
+    ]
+  },
+  "use_on": {
+    "npc_guard": {
+      "conditions": [
+        {
+          "quest_stage": "quest_test",
+          "is": "stage_two"
+        }
+      ],
+      "effects": [
+        {
+          "op": "set_flag",
+          "name": "test.gave_key",
+          "value": true
+        }
+      ],
+      "blocked": {
+        "effects": [
+          {
+            "op": "say_line",
+            "speaker_id": "pc_hero",
+            "text_key": "item_key.use_on.npc_guard.blocked"
+          }
+        ]
+      }
+    }
+  },
+  "combine": {
+    "item_rope": {
+      "result": "item_grapple",
+      "effects": [
+        {
+          "op": "say_line",
+          "speaker_id": "pc_hero",
+          "text_key": "item_key.combine.item_rope"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "quest_test",
+  "name_key": "quest_test.name",
+  "description_key": "quest_test.desc",
+  "stages": [
+    {
+      "id": "stage_one",
+      "summary_key": "quest_test.stage_one.summary",
+      "on_enter": [
+        {
+          "op": "start_puzzle",
+          "puzzle_id": "puzzle_test"
+        }
+      ]
+    },
+    {
+      "id": "stage_two",
+      "summary_key": "quest_test.stage_two.summary",
+      "on_enter": []
+    },
+    {
+      "id": "stage_done",
+      "terminal": true,
+      "summary_key": "quest_test.stage_done.summary",
+      "on_enter": [
+        {
+          "op": "run_sequence",
+          "sequence_id": "seq_test"
+        }
+      ]
+    }
+  ],
+  "allow_skips": false
+}

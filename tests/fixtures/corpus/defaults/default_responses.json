@@ -1,0 +1,57 @@
+{
+  "look": {
+    "text_key": "default.look",
+    "variants": "random",
+    "speaker_id": "pc_hero"
+  },
+  "talk": {
+    "text_key": "default.talk",
+    "variants": "random",
+    "speaker_id": "pc_hero"
+  },
+  "use": {
+    "text_key": "default.use",
+    "variants": "random",
+    "speaker_id": "pc_hero"
+  },
+  "pick_up": {
+    "text_key": "default.pick_up",
+    "variants": "random",
+    "speaker_id": "pc_hero"
+  },
+  "drop": {
+    "text_key": "default.drop",
+    "variants": "random",
+    "speaker_id": "pc_hero"
+  },
+  "open": {
+    "text_key": "default.open",
+    "variants": "random",
+    "speaker_id": "pc_hero"
+  },
+  "close": {
+    "text_key": "default.close",
+    "variants": "random",
+    "speaker_id": "pc_hero"
+  },
+  "push": {
+    "text_key": "default.push",
+    "variants": "random",
+    "speaker_id": "pc_hero"
+  },
+  "pull": {
+    "text_key": "default.pull",
+    "variants": "random",
+    "speaker_id": "pc_hero"
+  },
+  "blocked": {
+    "text_key": "default.blocked",
+    "variants": "random",
+    "speaker_id": "pc_hero"
+  },
+  "unreachable": {
+    "text_key": "default.unreachable",
+    "variants": "random",
+    "speaker_id": "pc_hero"
+  }
+}
