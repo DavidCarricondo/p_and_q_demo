@@ -1,6 +1,6 @@
 {
   "id": "room_street",
-  "_note": "Section 22.1 — the hub: bar facade, door, neon, flyers, bench, Gonzalo.",
+  "_note": "Section 22.1 - the hub: bar facade, door, neon, flyers, bench, Gonzalo.",
   "display_name_key": "room_street.name",
   "background": "res://assets/rooms/room_street/bg.png",
   "size": [1920, 1080],

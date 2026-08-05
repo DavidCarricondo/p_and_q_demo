@@ -1,6 +1,6 @@
 {
   "id": "obj_dj_booth",
-  "_note": "Section 24.3 — scenery with opinions.",
+  "_note": "Section 24.3 - scenery with opinions.",
   "display_name_key": "obj_dj_booth.name",
   "initial_state": "default",
   "states": {

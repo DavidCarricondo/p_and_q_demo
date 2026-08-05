@@ -1,6 +1,6 @@
 {
   "id": "quest_find_friend",
-  "_note": "Section 25.1 — four stages, advanced by dialogue, puzzle and the finale.",
+  "_note": "Section 25.1 - four stages, advanced by dialogue, puzzle and the finale.",
   "name_key": "quest_find_friend.name",
   "description_key": "quest_find_friend.desc",
   "stages": [

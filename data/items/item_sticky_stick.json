@@ -1,6 +1,6 @@
 {
   "id": "item_sticky_stick",
-  "_note": "Section 24.3 — «Tecnología punta». Fishes Herminia out of the grate.",
+  "_note": "Section 24.3 - \"Tecnolog\u00eda punta\". Fishes Herminia out of the grate.",
   "display_name_key": "item_sticky_stick.name",
   "icon": "res://assets/items/item_sticky_stick.png",
   "examine_key": "item_sticky_stick.look",

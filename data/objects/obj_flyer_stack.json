@@ -1,6 +1,6 @@
 {
   "id": "obj_flyer_stack",
-  "_note": "Section 24.1 — source of item_flyer; Gonzalo's pride and joy.",
+  "_note": "Section 24.1 - source of item_flyer; Gonzalo's pride and joy.",
   "display_name_key": "obj_flyer_stack.name",
   "initial_state": "full",
   "states": {

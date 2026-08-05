@@ -1,6 +1,6 @@
 {
   "id": "dlg_marcos_reunion",
-  "_note": "Section 23.7 — the finale conversation; its last node completes the quest.",
+  "_note": "Section 23.7 - the finale conversation; its last node completes the quest.",
   "start": "marcos_1",
   "nodes": {
     "marcos_1": { "type": "line", "speaker": "npc_friend", "next": "dani_1" },

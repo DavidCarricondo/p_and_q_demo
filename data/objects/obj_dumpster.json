@@ -1,6 +1,6 @@
 {
   "id": "obj_dumpster",
-  "_note": "Section 24.2 — pushing it reveals obj_stick. Uses the openable capability for the lid gag.",
+  "_note": "Section 24.2 - pushing it reveals obj_stick. Uses the openable capability for the lid gag.",
   "display_name_key": "obj_dumpster.name",
   "initial_state": "default",
   "states": {

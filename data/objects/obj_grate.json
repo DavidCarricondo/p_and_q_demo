@@ -1,6 +1,6 @@
 {
   "id": "obj_grate",
-  "_note": "Section 24.2 — reaching in by hand is refused with a clue; the sticky stick is what actually works, whether used on the grate or grabbed for.",
+  "_note": "Section 24.2 - reaching in by hand is refused with a clue; the sticky stick is what actually works, whether used on the grate or grabbed for.",
   "display_name_key": "obj_grate.name",
   "initial_state": "coin_below",
   "states": {

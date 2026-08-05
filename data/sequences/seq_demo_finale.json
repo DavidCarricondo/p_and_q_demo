@@ -1,6 +1,6 @@
 {
   "id": "seq_demo_finale",
-  "_note": "Section 25.4 (amended by D-008) — finale beats; the end card screen follows, then free play continues.",
+  "_note": "Section 25.4 (amended by D-008) - finale beats; the end card screen follows, then free play continues.",
   "locks_input": true,
   "skippable": true,
   "effects": [

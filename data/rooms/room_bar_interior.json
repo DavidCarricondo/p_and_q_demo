@@ -1,6 +1,6 @@
 {
   "id": "room_bar_interior",
-  "_note": "Section 22.3 — the payoff: party, DJ booth, Marcos, finale.",
+  "_note": "Section 22.3 - the payoff: party, DJ booth, Marcos, finale.",
   "display_name_key": "room_bar_interior.name",
   "background": "res://assets/rooms/room_bar_interior/bg.png",
   "size": [1920, 1080],

@@ -1,6 +1,6 @@
 {
   "id": "item_stick",
-  "_note": "Section 24.3 — droppable (exercises 13.2 Drop); owns the combine registration.",
+  "_note": "Section 24.3 - droppable (exercises 13.2 Drop); owns the combine registration.",
   "display_name_key": "item_stick.name",
   "icon": "res://assets/items/item_stick.png",
   "examine_key": "item_stick.look",

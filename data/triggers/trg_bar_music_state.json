@@ -1,6 +1,6 @@
 {
   "id": "trg_bar_music_state",
-  "_note": "Section 25.3 — keeps audio consistent when re-entering after the mixer gag.",
+  "_note": "Section 25.3 - keeps audio consistent when re-entering after the mixer gag.",
   "on": {
     "event": "room_entered",
     "match": { "room_id": "room_bar_interior" }

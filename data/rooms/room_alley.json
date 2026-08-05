@@ -1,6 +1,6 @@
 {
   "id": "room_alley",
-  "_note": "Section 22.2 — Rufino, the grate with Herminia, the dumpster, graffiti.",
+  "_note": "Section 22.2 - Rufino, the grate with Herminia, the dumpster, graffiti.",
   "display_name_key": "room_alley.name",
   "background": "res://assets/rooms/room_alley/bg.png",
   "size": [1920, 1080],

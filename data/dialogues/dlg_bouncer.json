@@ -1,6 +1,6 @@
 {
   "id": "dlg_bouncer",
-  "_note": "Section 23.2 — the stonewalling menu. Advances the quest on first contact.",
+  "_note": "Section 23.2 - the stonewalling menu. Advances the quest on first contact.",
   "start": "intro",
   "nodes": {
     "intro": {

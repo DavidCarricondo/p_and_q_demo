@@ -1,6 +1,6 @@
 {
   "id": "obj_neon_sign",
-  "_note": "Section 24.1 — «E BA». No walk_to: interact from anywhere.",
+  "_note": "Section 24.1 - \"E BA\". No walk_to: interact from anywhere.",
   "display_name_key": "obj_neon_sign.name",
   "initial_state": "flickering",
   "states": {

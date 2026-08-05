@@ -1,6 +1,6 @@
 {
   "id": "seq_distract_bouncer",
-  "_note": "Section 25.4 — repeatable: the line variants escalate on each re-run.",
+  "_note": "Section 25.4 - repeatable: the line variants escalate on each re-run.",
   "locks_input": true,
   "skippable": true,
   "effects": [

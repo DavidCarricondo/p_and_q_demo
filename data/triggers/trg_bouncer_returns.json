@@ -1,6 +1,6 @@
 {
   "id": "trg_bouncer_returns",
-  "_note": "Section 25.3 — the distraction is repeatable, so this never blocks progress.",
+  "_note": "Section 25.3 - the distraction is repeatable, so this never blocks progress.",
   "on": {
     "event": "timer_elapsed",
     "match": { "timer_id": "timer_bouncer_returns" }

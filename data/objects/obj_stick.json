@@ -1,6 +1,6 @@
 {
   "id": "obj_stick",
-  "_note": "Section 24.2 — hidden until the dumpster moves; the portable twin of item_stick.",
+  "_note": "Section 24.2 - hidden until the dumpster moves; the portable twin of item_stick.",
   "display_name_key": "obj_stick.name",
   "initial_state": "available",
   "states": {

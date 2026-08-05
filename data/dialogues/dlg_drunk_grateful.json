@@ -1,6 +1,6 @@
 {
   "id": "dlg_drunk_grateful",
-  "_note": "Section 23.5 — started by using item_coin on Rufino; hands over the password.",
+  "_note": "Section 23.5 - started by using item_coin on Rufino; hands over the password.",
   "start": "give",
   "nodes": {
     "give": { "type": "line", "speaker": "pc_player", "next": "joy" },

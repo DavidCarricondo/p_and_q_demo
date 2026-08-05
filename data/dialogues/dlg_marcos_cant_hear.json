@@ -1,6 +1,6 @@
 {
   "id": "dlg_marcos_cant_hear",
-  "_note": "Section 23.6 — the shout-fest; its last line is the honest clue about the mixer.",
+  "_note": "Section 23.6 - the shout-fest; its last line is the honest clue about the mixer.",
   "start": "dani_1",
   "nodes": {
     "dani_1": { "type": "line", "speaker": "pc_player", "next": "marcos_1" },

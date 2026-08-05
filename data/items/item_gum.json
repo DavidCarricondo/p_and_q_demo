@@ -1,6 +1,6 @@
 {
   "id": "item_gum",
-  "_note": "Section 24.3 — half of the combine pair.",
+  "_note": "Section 24.3 - half of the combine pair.",
   "display_name_key": "item_gum.name",
   "icon": "res://assets/items/item_gum.png",
   "examine_key": "item_gum.look",

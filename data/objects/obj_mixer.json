@@ -1,6 +1,6 @@
 {
   "id": "obj_mixer",
-  "_note": "Section 24.3 — the music toggle; its states mirror the bar.music_playing flag.",
+  "_note": "Section 24.3 - the music toggle; its states mirror the bar.music_playing flag.",
   "display_name_key": "obj_mixer.name",
   "initial_state": "music_on",
   "states": {

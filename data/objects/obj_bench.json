@@ -1,6 +1,6 @@
 {
   "id": "obj_bench",
-  "_note": "Section 24.1 — looking under it reveals item_gum (state-driven discovery).",
+  "_note": "Section 24.1 - looking under it reveals item_gum (state-driven discovery).",
   "display_name_key": "obj_bench.name",
   "initial_state": "default",
   "states": {

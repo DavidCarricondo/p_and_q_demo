@@ -1,6 +1,6 @@
 {
   "id": "trg_open_door_guarded",
-  "_note": "Section 25.3 — once the door is open it stays open; Gonzalo's return joke moves to dlg_bouncer_after.",
+  "_note": "Section 25.3 - once the door is open it stays open; Gonzalo's return joke moves to dlg_bouncer_after.",
   "on": {
     "event": "entity_state_changed",
     "match": { "entity_id": "obj_bar_door", "new": "open" }

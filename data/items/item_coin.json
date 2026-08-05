@@ -1,6 +1,6 @@
 {
   "id": "item_coin",
-  "_note": "Section 24.3 — Herminia. Giving her back is the use-on-NPC case.",
+  "_note": "Section 24.3 - Herminia. Giving her back is the use-on-NPC case.",
   "display_name_key": "item_coin.name",
   "icon": "res://assets/items/item_coin.png",
   "examine_key": "item_coin.look",
