@@ -1,0 +1,31 @@
+{
+  "_note": "House art direction for one game. Swap this file (and descriptions.json) for a different adventure; the tools stay untouched. See docs/art-bible.md.",
+
+  "style_id": "el-bar-painted-night",
+
+  "style_sentence": "hand-painted 2D point-and-click adventure game art, thick confident ink linework over painted cel shading, slightly exaggerated cartoon proportions with believable anatomy underneath, warm sodium-orange night palette with deep blue-violet shadows, visible brush texture, gritty but affectionate Spanish urban nightlife, cinematic lighting that still reads clearly at 1920x1080",
+
+  "negative": "photorealism, 3D render, anime, manga, chibi, pixel art, sketch, unfinished lineart, watermark, signature, logo, UI elements, frame, border, vignette, drop shadow cast on the backdrop, mixed art styles, blurry, low resolution, jpeg artifacts, extra limbs, malformed hands",
+
+  "text_negative": "text, letters, words, captions, labels, typography",
+
+  "camera": "eye-level camera at standing height, orthographic-ish flat framing with almost no lens distortion, subjects seen straight on",
+
+  "sheet": {
+    "_note": "Mechanical contract between the prompts and tools/import_art.gd.",
+    "background_hex": "#FF00FF",
+    "tolerance": 0.22,
+    "erode_px": 1,
+    "max_pad_ratio": 1.7,
+    "resolution_hint_sheet": "at least 2048px on the long side",
+    "resolution_hint_background": "16:9, at least 1920x1080"
+  },
+
+  "sizes": {
+    "_note": "Engine-space pixels on the room canvas. actor_height is the texture height of every actor sprite (depth scaling shrinks it at runtime); object_box and icon_box are bounding boxes.",
+    "actor_height": 256,
+    "object_box": [128, 128],
+    "icon_box": [96, 96],
+    "icon_margin": 6
+  }
+}

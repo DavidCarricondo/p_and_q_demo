@@ -1,0 +1,8 @@
+{
+  "id": "item_rope",
+  "display_name_key": "item_rope.name",
+  "icon": "res://tests/fixtures/corpus/icon.png",
+  "examine_key": "item_rope.look",
+  "droppable": false,
+  "world_object": null
+}

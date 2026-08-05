@@ -1,0 +1,14 @@
+{
+  "id": "dlg_marcos_cant_hear",
+  "_note": "Section 23.6 - the shout-fest; its last line is the honest clue about the mixer.",
+  "start": "dani_1",
+  "nodes": {
+    "dani_1": { "type": "line", "speaker": "pc_player", "next": "marcos_1" },
+    "marcos_1": { "type": "line", "speaker": "npc_friend", "next": "dani_2" },
+    "dani_2": { "type": "line", "speaker": "pc_player", "next": "marcos_2" },
+    "marcos_2": { "type": "line", "speaker": "npc_friend", "next": "dani_3" },
+    "dani_3": { "type": "line", "speaker": "pc_player", "next": "marcos_3" },
+    "marcos_3": { "type": "line", "speaker": "npc_friend", "next": "dani_4" },
+    "dani_4": { "type": "line", "speaker": "pc_player", "next": "@end" }
+  }
+}

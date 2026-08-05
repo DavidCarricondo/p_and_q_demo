@@ -1,0 +1,52 @@
+{
+  "id": "npc_friend",
+  "_note": "Marcos, alias DJ Marquitos. His dialogue binding reads the music flag (Section 23.1).",
+  "display_name_key": "npc_friend.name",
+  "initial_state": "djing",
+  "states": {
+    "djing": {
+      "sprite_anim": "idle_djing",
+      "examine_key": "npc_friend.look.djing",
+      "interaction_set": "djing_rules"
+    }
+  },
+  "capabilities": {
+    "talkable": {}
+  },
+  "walk_speed": 220.0,
+  "facings": ["left", "right"],
+  "animations": {
+    "idle_left": "idle",
+    "walk_left": "walk",
+    "talk_left": "talk",
+    "mirror_left_right": true
+  },
+  "text_color": "#7FFF9E",
+  "default_verb": "talk",
+  "dialogues": [
+    {
+      "conditions": [{ "flag": "bar.music_playing", "is": true }],
+      "dialogue_id": "dlg_marcos_cant_hear"
+    },
+    { "dialogue_id": "dlg_marcos_reunion" }
+  ],
+  "relationships": {
+    "pc_player": ["best_friend"]
+  },
+  "inventory": [],
+  "schedule": [],
+  "interactions": {
+    "djing_rules": {
+      "push": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "npc_friend.push" }
+        ]
+      },
+      "use": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "npc_friend.use" }
+        ]
+      }
+    }
+  }
+}

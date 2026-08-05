@@ -1,0 +1,44 @@
+{
+  "id": "dlg_drunk",
+  "_note": "Section 23.4 - Rufino mourns Herminia and gates the password behind her rescue.",
+  "start": "intro",
+  "nodes": {
+    "intro": {
+      "type": "line",
+      "speaker": "npc_drunk",
+      "variants": "sequence",
+      "next": "intro_2"
+    },
+    "intro_2": {
+      "type": "branch",
+      "cases": [
+        {
+          "conditions": [{ "node_visits": "dlg_drunk.intro", "gte": 2 }],
+          "next": "menu"
+        },
+        { "next": "intro_3" }
+      ]
+    },
+    "intro_3": { "type": "line", "speaker": "pc_player", "next": "intro_4" },
+    "intro_4": { "type": "line", "speaker": "npc_drunk", "next": "menu" },
+    "menu": {
+      "type": "choice",
+      "options": [
+        { "id": "opt_herminia", "once": true, "next": "herminia" },
+        {
+          "id": "opt_password",
+          "conditions": [{ "has_item": "item_flyer" }],
+          "next": "pass_locked"
+        },
+        { "id": "opt_bye", "next": "bye" }
+      ]
+    },
+    "herminia": { "type": "line", "speaker": "npc_drunk", "next": "herminia_2" },
+    "herminia_2": { "type": "line", "speaker": "pc_player", "next": "herminia_3" },
+    "herminia_3": { "type": "line", "speaker": "npc_drunk", "next": "menu" },
+    "pass_locked": { "type": "line", "speaker": "npc_drunk", "next": "pass_locked_2" },
+    "pass_locked_2": { "type": "line", "speaker": "pc_player", "next": "pass_locked_3" },
+    "pass_locked_3": { "type": "line", "speaker": "npc_drunk", "next": "menu" },
+    "bye": { "type": "line", "speaker": "npc_drunk", "next": "@end" }
+  }
+}

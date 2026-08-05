@@ -1,0 +1,57 @@
+{
+  "id": "obj_mixer",
+  "_note": "Section 24.3 - the music toggle; its states mirror the bar.music_playing flag.",
+  "display_name_key": "obj_mixer.name",
+  "initial_state": "music_on",
+  "states": {
+    "music_on": {
+      "sprite": "music_on",
+      "examine_key": "obj_mixer.look.music_on",
+      "interaction_set": "music_on_rules",
+      "default_verb": "use"
+    },
+    "music_off": {
+      "sprite": "music_off",
+      "examine_key": "obj_mixer.look.music_off",
+      "interaction_set": "music_off_rules",
+      "default_verb": "use"
+    }
+  },
+  "default_verb": "use",
+  "interactions": {
+    "music_on_rules": {
+      "use": {
+        "effects": [
+          { "op": "play_sfx", "sfx_id": "sfx_needle_scratch" },
+          { "op": "set_flag", "name": "bar.music_playing", "value": false },
+          { "op": "set_entity_state", "entity_id": "obj_mixer", "state": "music_off" },
+          { "op": "stop_music", "fade_sec": 0.2 },
+          { "op": "set_ambient", "amb_id": "amb_bar_no_music" },
+          { "op": "say_line", "speaker_id": "hs_crowd", "text_key": "obj_mixer.use.crowd" },
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_mixer.use.dani" }
+        ]
+      },
+      "push": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_mixer.push" }
+        ]
+      }
+    },
+    "music_off_rules": {
+      "use": {
+        "effects": [
+          { "op": "play_music", "music_id": "music_bar_party", "fade_sec": 0.3 },
+          { "op": "set_flag", "name": "bar.music_playing", "value": true },
+          { "op": "set_entity_state", "entity_id": "obj_mixer", "state": "music_on" },
+          { "op": "set_ambient", "amb_id": "amb_bar_crowd" },
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_mixer.use.back_on" }
+        ]
+      },
+      "push": {
+        "effects": [
+          { "op": "say_line", "speaker_id": "pc_player", "text_key": "obj_mixer.push" }
+        ]
+      }
+    }
+  }
+}

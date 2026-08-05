@@ -1,0 +1,52 @@
+{
+  "id": "seq_demo_finale",
+  "_note": "Section 25.4 (amended by D-008) - finale beats; the end card screen follows, then free play continues.",
+  "locks_input": true,
+  "skippable": true,
+  "effects": [
+    {
+      "op": "play_music",
+      "music_id": "music_bar_party",
+      "fade_sec": 0.5
+    },
+    {
+      "op": "set_flag",
+      "name": "bar.music_playing",
+      "value": true
+    },
+    {
+      "op": "set_entity_state",
+      "entity_id": "obj_mixer",
+      "state": "music_on"
+    },
+    {
+      "op": "set_ambient",
+      "amb_id": "amb_bar_crowd"
+    },
+    {
+      "op": "move_actor",
+      "actor_id": "pc_player",
+      "marker_id": "mk_booth_side",
+      "wait": true
+    },
+    {
+      "op": "say_line",
+      "speaker_id": "npc_friend",
+      "text_key": "seq_demo_finale.marcos"
+    },
+    {
+      "op": "say_line",
+      "speaker_id": "pc_player",
+      "text_key": "seq_demo_finale.dani"
+    },
+    {
+      "op": "say_line",
+      "speaker_id": "hs_crowd",
+      "text_key": "seq_demo_finale.crowd"
+    },
+    {
+      "op": "play_sfx",
+      "sfx_id": "sfx_record_rewind"
+    }
+  ]
+}

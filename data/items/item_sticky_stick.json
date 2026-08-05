@@ -1,0 +1,20 @@
+{
+  "id": "item_sticky_stick",
+  "_note": "Section 24.3 - \"Tecnolog\u00eda punta\". Fishes Herminia out of the grate.",
+  "display_name_key": "item_sticky_stick.name",
+  "icon": "res://assets/items/item_sticky_stick.png",
+  "examine_key": "item_sticky_stick.look",
+  "droppable": false,
+  "world_object": null,
+  "use_on": {
+    "npc_bouncer": {
+      "effects": [
+        {
+          "op": "say_line",
+          "speaker_id": "pc_player",
+          "text_key": "item_sticky_stick.use_on.npc_bouncer"
+        }
+      ]
+    }
+  }
+}

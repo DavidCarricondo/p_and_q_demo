@@ -1,0 +1,61 @@
+{
+  "id": "seq_test",
+  "locks_input": true,
+  "skippable": true,
+  "effects": [
+    {
+      "op": "say_line",
+      "speaker_id": "pc_hero",
+      "text_key": "seq_test.line1"
+    },
+    {
+      "op": "wait",
+      "seconds": 0.5
+    },
+    {
+      "op": "set_flag",
+      "name": "test.sequence_done",
+      "value": true
+    },
+    {
+      "op": "if",
+      "condition": {
+        "flag": "test.started",
+        "is": true
+      },
+      "then": [
+        {
+          "op": "set_flag",
+          "name": "test.branch_taken",
+          "value": "then"
+        }
+      ],
+      "else": [
+        {
+          "op": "set_flag",
+          "name": "test.branch_taken",
+          "value": "else"
+        }
+      ]
+    },
+    {
+      "op": "random_one_of",
+      "lists": [
+        [
+          {
+            "op": "set_flag",
+            "name": "test.random_pick",
+            "value": 1
+          }
+        ],
+        [
+          {
+            "op": "set_flag",
+            "name": "test.random_pick",
+            "value": 2
+          }
+        ]
+      ]
+    }
+  ]
+}

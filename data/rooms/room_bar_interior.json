@@ -1,0 +1,79 @@
+{
+  "id": "room_bar_interior",
+  "_note": "Section 22.3 - the payoff: party, DJ booth, Marcos, finale.",
+  "display_name_key": "room_bar_interior.name",
+  "background": "res://assets/rooms/room_bar_interior/bg.png",
+  "size": [1920, 1080],
+  "walkable": {
+    "polygons": [[[120, 820], [1560, 820], [1620, 1050], [80, 1050]]],
+    "holes": [[[620, 830], [1060, 830], [1060, 980], [620, 980]]]
+  },
+  "depth_scale": {
+    "y_top": 760,
+    "scale_top": 0.75,
+    "y_bottom": 1080,
+    "scale_bottom": 1.0
+  },
+  "entries": [{ "id": "entry_from_street", "position": [200, 920], "facing": "right" }],
+  "exits": [
+    {
+      "id": "exit_to_street",
+      "polygon": [[80, 760], [190, 760], [190, 1010], [80, 1010]],
+      "target_room": "room_street",
+      "target_entry": "entry_from_bar",
+      "cursor": "exit_door",
+      "walk_to": [230, 940]
+    }
+  ],
+  "placements": [
+    { "entity_id": "obj_dj_booth", "position": [1420, 800], "walk_to": [1300, 900] },
+    { "entity_id": "obj_mixer", "position": [1400, 750], "walk_to": [1300, 900] },
+    {
+      "entity_id": "npc_friend",
+      "position": [1460, 780],
+      "facing": "left",
+      "walk_to": [1330, 890]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hs_crowd",
+      "display_name_key": "hs_crowd.name",
+      "polygon": [[620, 830], [1060, 830], [1060, 980], [620, 980]],
+      "walk_to": [560, 950],
+      "interactions": {
+        "look": {
+          "effects": [
+            { "op": "say_line", "speaker_id": "pc_player", "text_key": "hs_crowd.look" }
+          ]
+        },
+        "talk": {
+          "effects": [
+            { "op": "say_line", "speaker_id": "pc_player", "text_key": "hs_crowd.talk" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hs_disco_ball",
+      "display_name_key": "hs_disco_ball.name",
+      "polygon": [[820, 180], [960, 180], [960, 320], [820, 320]],
+      "interactions": {
+        "look": {
+          "effects": [
+            { "op": "say_line", "speaker_id": "pc_player", "text_key": "hs_disco_ball.look" }
+          ]
+        }
+      }
+    }
+  ],
+  "regions": [],
+  "markers": [
+    { "id": "mk_booth_side", "position": [1330, 890] },
+    { "id": "mk_dance_floor", "position": [560, 950] }
+  ],
+  "audio": {
+    "music": "music_bar_party",
+    "ambient": "amb_bar_crowd"
+  }
+}

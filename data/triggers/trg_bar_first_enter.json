@@ -1,0 +1,18 @@
+{
+  "id": "trg_bar_first_enter",
+  "_note": "Section 25.3 - the payoff line on stepping inside the \"closed\" bar.",
+  "on": {
+    "event": "room_entered",
+    "match": { "room_id": "room_bar_interior", "first_time": true }
+  },
+  "effects": [
+    { "op": "play_music", "music_id": "music_bar_party" },
+    {
+      "op": "say_line",
+      "speaker_id": "pc_player",
+      "text_key": "trg_bar_first_enter.line"
+    }
+  ],
+  "fire_limit": 1,
+  "enabled": true
+}

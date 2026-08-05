@@ -1,0 +1,25 @@
+{
+  "id": "pc_hero",
+  "display_name_key": "pc_hero.name",
+  "initial_state": "default",
+  "states": {
+    "default": {
+      "sprite": "idle",
+      "examine_key": "pc_hero.look"
+    }
+  },
+  "walk_speed": 200.0,
+  "facings": [
+    "left",
+    "right"
+  ],
+  "animations": {
+    "idle_left": "idle",
+    "walk_left": "walk",
+    "talk_left": "talk",
+    "interact": "interact",
+    "mirror_left_right": true
+  },
+  "text_color": "#FFFFFF",
+  "default_verb": "look"
+}

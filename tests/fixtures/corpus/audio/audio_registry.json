@@ -1,0 +1,17 @@
+{
+  "sfx_ping": {
+    "path": "res://tests/fixtures/corpus/silent.wav",
+    "bus": "SFX",
+    "loop": false
+  },
+  "music_theme": {
+    "path": "res://tests/fixtures/corpus/silent.wav",
+    "bus": "Music",
+    "loop": true
+  },
+  "amb_room": {
+    "path": "res://tests/fixtures/corpus/silent.wav",
+    "bus": "Ambient",
+    "loop": true
+  }
+}

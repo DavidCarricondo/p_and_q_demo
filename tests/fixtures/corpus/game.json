@@ -1,0 +1,17 @@
+{
+  "_note": "Synthetic fixture corpus (Section 30.3): exercises every schema feature without depending on demo content.",
+  "starting_room": "room_a",
+  "starting_entry": "entry_default",
+  "starting_inventory": [
+    "item_key"
+  ],
+  "initial_flags": {
+    "test.started": true
+  },
+  "initial_quest": {
+    "quest_id": "quest_test",
+    "stage": "stage_one"
+  },
+  "pinned_locale": "es",
+  "player_actor_id": "pc_hero"
+}

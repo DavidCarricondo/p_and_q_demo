@@ -1,0 +1,40 @@
+{
+  "id": "trg_bouncer_returns",
+  "_note": "Section 25.3 - the distraction is repeatable, so this never blocks progress.",
+  "on": {
+    "event": "timer_elapsed",
+    "match": { "timer_id": "timer_bouncer_returns" }
+  },
+  "conditions": [{ "entity_state": "npc_bouncer", "is": "distracted" }],
+  "effects": [
+    {
+      "op": "if",
+      "condition": { "in_room": "room_street" },
+      "then": [
+        {
+          "op": "move_actor",
+          "actor_id": "npc_bouncer",
+          "marker_id": "mk_door_post",
+          "wait": true
+        }
+      ],
+      "else": [
+        {
+          "op": "move_entity",
+          "entity_id": "npc_bouncer",
+          "room_id": "room_street",
+          "position": [1080, 850]
+        }
+      ]
+    },
+    { "op": "set_entity_state", "entity_id": "npc_bouncer", "state": "guarding" },
+    {
+      "op": "say_line",
+      "speaker_id": "npc_bouncer",
+      "text_key": "trg_bouncer_returns.line",
+      "variants": "sequence"
+    }
+  ],
+  "fire_limit": "unlimited",
+  "enabled": true
+}

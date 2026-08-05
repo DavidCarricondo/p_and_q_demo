@@ -1,0 +1,26 @@
+{
+  "id": "item_stick",
+  "_note": "Section 24.3 - droppable (exercises 13.2 Drop); owns the combine registration.",
+  "display_name_key": "item_stick.name",
+  "icon": "res://assets/items/item_stick.png",
+  "examine_key": "item_stick.look",
+  "droppable": true,
+  "world_object": "obj_stick",
+  "use_alone": {
+    "effects": [
+      { "op": "say_line", "speaker_id": "pc_player", "text_key": "item_stick.use_alone" }
+    ]
+  },
+  "combine": {
+    "item_gum": {
+      "result": "item_sticky_stick",
+      "effects": [
+        {
+          "op": "say_line",
+          "speaker_id": "pc_player",
+          "text_key": "item_stick.combine.item_gum"
+        }
+      ]
+    }
+  }
+}

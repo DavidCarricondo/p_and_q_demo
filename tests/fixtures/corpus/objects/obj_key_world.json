@@ -1,0 +1,22 @@
+{
+  "id": "obj_key_world",
+  "display_name_key": "obj_key_world.name",
+  "initial_state": "available",
+  "states": {
+    "available": {
+      "sprite": "available",
+      "examine_key": "obj_key_world.look"
+    },
+    "taken": {
+      "sprite": "available",
+      "examine_key": "obj_key_world.look"
+    }
+  },
+  "capabilities": {
+    "portable": {
+      "grants_item_id": "item_key"
+    }
+  },
+  "default_verb": "pick_up",
+  "interactions": {}
+}

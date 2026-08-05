@@ -1,0 +1,10 @@
+{
+  "id": "seq_test_flags",
+  "_note": "Writes the flags the fixture conditions read, so the fixture corpus is lint-clean; tests set them directly.",
+  "locks_input": false,
+  "skippable": true,
+  "effects": [
+    { "op": "set_flag", "name": "test.strong", "value": true },
+    { "op": "set_flag", "name": "test.finished", "value": true }
+  ]
+}
