@@ -14,15 +14,12 @@
   "facings": ["left", "right", "up", "down"],
   "animations": {
     "idle_left": "idle",
-    "idle_right": "idle",
     "idle_up": "idle_up",
     "idle_down": "idle",
     "walk_left": "walk",
-    "walk_right": "walk",
     "walk_up": "walk_up",
     "walk_down": "walk",
     "talk_left": "talk",
-    "talk_right": "talk",
     "interact": "interact",
     "mirror_left_right": true
   },

@@ -80,7 +80,11 @@ func _initialize() -> void:
 		)
 	)
 	if _written > 0 and not _dry_run:
-		print("run `godot --headless --import` to refresh Godot's texture cache")
+		# The game loads `.godot/imported/*.ctex`, never the PNG: without this the
+		# new art sits on disk while the old placeholder keeps rendering.
+		print("")
+		print("NEXT: godot --headless --import")
+		print("      until you do, the game still renders the previously imported art")
 	quit(1 if _failed > 0 else 0)
 
 

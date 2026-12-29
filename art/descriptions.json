@@ -80,7 +80,7 @@
     "obj_bar_door": {
       "name": "Puerta del bar",
       "brief": "The heavy metal entrance door of El Bar, seen straight on. Scuffed dark grey steel, riveted frame, a small hinged peephole hatch at head height, a battered kick plate at the bottom, no handle worth the name. It has been closed for longer than it has been open.",
-      "box": [200, 340],
+      "box": [400, 680],
       "sprites": {
         "closed": "shut tight, peephole hatch closed, a thin warm line of light escaping under the bottom edge",
         "open": "swung inward, revealing a warm magenta-and-gold glow and a suggestion of noise and bodies beyond the threshold"
@@ -90,7 +90,7 @@
     "obj_neon_sign": {
       "name": "Neon del bar",
       "brief": "A cheap horizontal neon sign that should read EL BAR but has lost two letters, so it reads E BA. Rusted mounting bracket, dusty glass tubing, the dead letters visibly unlit rather than absent.",
-      "box": [420, 140],
+      "box": [840, 280],
       "allow_text": true,
       "sprites": {
         "flickering": "the letters E and BA glowing a tired pink-white and casting a small halo, the gaps where L and R should be dark and dead"
@@ -100,7 +100,7 @@
     "obj_flyer_stack": {
       "name": "Monton de folletos",
       "brief": "A stack of freshly printed party flyers taped and piled by the bar entrance, at knee height on a small ledge. Garish purple and yellow print, over-designed, laid out by someone very proud and not very careful.",
-      "box": [160, 140],
+      "box": [320, 280],
       "allow_text": true,
       "sprites": {
         "full": "a thick, neat stack, top flyer square to the pile",
@@ -111,7 +111,7 @@
     "obj_bench": {
       "name": "Banco",
       "brief": "A public street bench seen in three-quarter view from the front-left: green-painted slats gone chalky, black cast-iron legs bolted into the pavement, one slat missing. It has seen things.",
-      "box": [300, 160],
+      "box": [600, 320],
       "sprites": {
         "default": "the bench, unremarkable, nothing under it",
         "gum_spotted": "the same bench, with a fossilised grey-pink lump of chewing gum clearly visible stuck under the front edge of the seat",
@@ -122,7 +122,7 @@
     "obj_dumpster": {
       "name": "Contenedor",
       "brief": "A municipal wheeled dumpster in three-quarter view, dented green plastic body, black lid, two grubby castor wheels, one drooping side handle. Sits slightly crooked, as if hiding something.",
-      "box": [300, 200],
+      "box": [600, 400],
       "sprites": {
         "default": "standing crooked and flush against the wall, lid down",
         "moved": "shoved aside at a clear angle, wheels turned, a scrape mark on the ground behind it and bare wall revealed"
@@ -132,7 +132,7 @@
     "obj_stick": {
       "name": "Palo de escoba",
       "brief": "A retired wooden broom handle lying on the ground, no brush head left, one end splintered, pale wood darkened with grime.",
-      "box": [240, 70],
+      "box": [480, 140],
       "sheet_group": "room_alley",
       "sprites": {
         "available": "lying at a slight diagonal on the alley floor, catching a thin highlight along its length"
@@ -142,7 +142,7 @@
     "obj_grate": {
       "name": "Rejilla",
       "brief": "A rusted rectangular street drain grate set flush into the alley floor, seen from above at a shallow angle, thick iron bars with black gaps between them.",
-      "box": [220, 80],
+      "box": [440, 160],
       "sprites": {
         "coin_below": "a small warm golden glint visible far down between two of the bars, everything else below unreadable darkness",
         "coin_taken": "the same grate, the darkness below now completely unlit"
@@ -152,7 +152,7 @@
     "obj_dj_booth": {
       "name": "Cabina del DJ",
       "brief": "A modest DJ setup on a low stage: two scuffed PA speakers flanking a waist-high table, a laptop plastered with stickers, coiled cables underneath, and an energy drink can the size of a small child. Seen straight on.",
-      "box": [480, 280],
+      "box": [960, 560],
       "sprites": {
         "default": "the booth complete and powered, small green and red equipment LEDs alive, laptop screen glowing"
       }
@@ -161,7 +161,7 @@
     "obj_mixer": {
       "name": "Mesa de mezclas",
       "brief": "A DJ mixer seen from a shallow top-down angle: black chassis, a row of channel faders, knobs, a jog wheel, and a hand-written NO TOCAR sign taped to its front edge.",
-      "box": [180, 70],
+      "box": [360, 140],
       "allow_text": true,
       "sprites": {
         "music_on": "every channel LED lit, level meters bright, faders pushed up",

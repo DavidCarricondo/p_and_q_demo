@@ -6,6 +6,8 @@ extends Node
 signal room_built(room_id: String)
 
 const FADE_SEC: float = 0.3
+## How long one `play_anim` beat holds its sprite before the state pose returns.
+const ANIM_SEC: float = 0.4
 const OPS: Array[String] = [
 	Ops.CHANGE_ROOM, Ops.MOVE_ACTOR, Ops.FACE_ACTOR, Ops.PLAY_ANIM, Ops.WAIT
 ]
@@ -183,16 +185,17 @@ func _face_actor(op: Dictionary) -> void:
 		view.face_point(target_view.position)
 
 
-## Animation playback is a presentation concern; with placeholder art the
-## animation is a no-op that still honours its blocking contract.
+## Animation playback is a presentation concern: the view shows the named
+## animation for a beat and falls back to its state pose (12.2). A skipped
+## sequence draws nothing but still honours the blocking contract.
 func _play_anim(op: Dictionary, blocking: bool, skipping: bool) -> bool:
 	var view: ActorView = _find_view(String(op.get("entity_id", "")))
-	if view != null:
-		view.refresh_texture()
+	if view != null and not skipping:
+		view.play_action(String(op.get("anim", "")), ANIM_SEC)
 	if not blocking or skipping:
 		return false
 	_pending_completion = true
-	_wait_seconds(0.4)
+	_wait_seconds(ANIM_SEC)
 	return true
 
 

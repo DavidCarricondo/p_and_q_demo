@@ -85,7 +85,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_npc_bouncer__idle",
 					"fit": "height",
@@ -99,7 +99,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_npc_bouncer__idle_arms_crossed",
 					"fit": "height",
@@ -113,7 +113,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_npc_bouncer__idle_glaring",
 					"fit": "height",
@@ -127,7 +127,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_npc_bouncer__idle_looking_away",
 					"fit": "height",
@@ -141,7 +141,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_npc_bouncer__talk",
 					"fit": "height",
@@ -155,7 +155,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_npc_bouncer__walk",
 					"fit": "height",
@@ -178,7 +178,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_npc_drunk__idle",
 					"fit": "height",
@@ -192,7 +192,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_npc_drunk__hug_coin",
 					"fit": "height",
@@ -206,7 +206,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_npc_drunk__idle_happy",
 					"fit": "height",
@@ -220,7 +220,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_npc_drunk__idle_mourning",
 					"fit": "height",
@@ -234,7 +234,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_npc_drunk__talk",
 					"fit": "height",
@@ -248,7 +248,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_npc_drunk__walk",
 					"fit": "height",
@@ -271,7 +271,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_npc_friend__idle",
 					"fit": "height",
@@ -285,7 +285,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_npc_friend__idle_djing",
 					"fit": "height",
@@ -299,7 +299,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_npc_friend__talk",
 					"fit": "height",
@@ -313,7 +313,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_npc_friend__walk",
 					"fit": "height",
@@ -336,7 +336,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_pc_player__idle",
 					"fit": "height",
@@ -350,7 +350,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_pc_player__idle_up",
 					"fit": "height",
@@ -364,7 +364,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_pc_player__interact",
 					"fit": "height",
@@ -378,7 +378,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_pc_player__talk",
 					"fit": "height",
@@ -392,7 +392,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_pc_player__walk",
 					"fit": "height",
@@ -406,7 +406,7 @@
 					"anchor": "feet",
 					"box": [
 						0,
-						256
+						512
 					],
 					"cell_id": "actor_pc_player__walk_up",
 					"fit": "height",
@@ -428,8 +428,8 @@
 				{
 					"anchor": "feet",
 					"box": [
-						300,
-						200
+						600,
+						400
 					],
 					"cell_id": "props_room_alley__obj_dumpster_default",
 					"fit": "contain",
@@ -442,8 +442,8 @@
 				{
 					"anchor": "feet",
 					"box": [
-						300,
-						200
+						600,
+						400
 					],
 					"cell_id": "props_room_alley__obj_dumpster_moved",
 					"fit": "contain",
@@ -456,8 +456,8 @@
 				{
 					"anchor": "feet",
 					"box": [
-						220,
-						80
+						440,
+						160
 					],
 					"cell_id": "props_room_alley__obj_grate_coin_below",
 					"fit": "contain",
@@ -470,8 +470,8 @@
 				{
 					"anchor": "feet",
 					"box": [
-						220,
-						80
+						440,
+						160
 					],
 					"cell_id": "props_room_alley__obj_grate_coin_taken",
 					"fit": "contain",
@@ -484,8 +484,8 @@
 				{
 					"anchor": "feet",
 					"box": [
-						240,
-						70
+						480,
+						140
 					],
 					"cell_id": "props_room_alley__obj_stick_available",
 					"fit": "contain",
@@ -507,8 +507,8 @@
 				{
 					"anchor": "feet",
 					"box": [
-						480,
-						280
+						960,
+						560
 					],
 					"cell_id": "props_room_bar_interior__obj_dj_booth_default",
 					"fit": "contain",
@@ -521,8 +521,8 @@
 				{
 					"anchor": "feet",
 					"box": [
-						180,
-						70
+						360,
+						140
 					],
 					"cell_id": "props_room_bar_interior__obj_mixer_music_off",
 					"fit": "contain",
@@ -535,8 +535,8 @@
 				{
 					"anchor": "feet",
 					"box": [
-						180,
-						70
+						360,
+						140
 					],
 					"cell_id": "props_room_bar_interior__obj_mixer_music_on",
 					"fit": "contain",
@@ -558,8 +558,8 @@
 				{
 					"anchor": "feet",
 					"box": [
-						200,
-						340
+						400,
+						680
 					],
 					"cell_id": "props_room_street__obj_bar_door_closed",
 					"fit": "contain",
@@ -572,8 +572,8 @@
 				{
 					"anchor": "feet",
 					"box": [
-						200,
-						340
+						400,
+						680
 					],
 					"cell_id": "props_room_street__obj_bar_door_open",
 					"fit": "contain",
@@ -586,8 +586,8 @@
 				{
 					"anchor": "feet",
 					"box": [
-						300,
-						160
+						600,
+						320
 					],
 					"cell_id": "props_room_street__obj_bench_default",
 					"fit": "contain",
@@ -600,8 +600,8 @@
 				{
 					"anchor": "feet",
 					"box": [
-						300,
-						160
+						600,
+						320
 					],
 					"cell_id": "props_room_street__obj_bench_gum_spotted",
 					"fit": "contain",
@@ -614,8 +614,8 @@
 				{
 					"anchor": "feet",
 					"box": [
-						300,
-						160
+						600,
+						320
 					],
 					"cell_id": "props_room_street__obj_bench_gum_taken",
 					"fit": "contain",
@@ -628,8 +628,8 @@
 				{
 					"anchor": "feet",
 					"box": [
-						160,
-						140
+						320,
+						280
 					],
 					"cell_id": "props_room_street__obj_flyer_stack_full",
 					"fit": "contain",
@@ -642,8 +642,8 @@
 				{
 					"anchor": "feet",
 					"box": [
-						160,
-						140
+						320,
+						280
 					],
 					"cell_id": "props_room_street__obj_flyer_stack_one_less",
 					"fit": "contain",
@@ -656,8 +656,8 @@
 				{
 					"anchor": "feet",
 					"box": [
-						420,
-						140
+						840,
+						280
 					],
 					"cell_id": "props_room_street__obj_neon_sign_flickering",
 					"fit": "contain",

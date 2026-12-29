@@ -145,3 +145,86 @@ func test_debug_overlay_and_console_operate_on_the_live_game() -> void:
 	tools.get_console().run_command("state obj_bench gum_spotted")
 	GameStateService.drain()
 	assert_eq(GameStateService.queries.get_entity_state("obj_bench"), "gum_spotted")
+
+
+## Free play with no cutscene line left on screen: the sprite assertions below
+## are then about what the test itself does, not about the intro.
+func _start_idle() -> void:
+	await _start_and_settle()
+	main.gameplay_ui.subtitles.dismiss()
+	await wait_frames(2)
+
+
+## The sprite an entity shows on screen, as an asset path.
+func _sprite_path(view: ActorView) -> String:
+	var sprite: Sprite2D = view.get_node("Sprite") as Sprite2D
+	return sprite.texture.resource_path
+
+
+## Section 12.2: what an actor is doing is drawn, not just tracked. The pose
+## comes back to the state's own when the action ends.
+func test_walking_and_talking_swap_the_actors_sprite() -> void:
+	await _start_idle()
+	var actor: ActorView = SceneManager.current_view.get_entity_view("pc_player")
+	var idle: String = _sprite_path(actor)
+
+	actor.walk_to(actor.position + Vector2(220.0, 20.0))
+	assert_eq(_sprite_path(actor), "res://assets/sprites/pc_player/walk.png", "he walks")
+	await wait_seconds(2.5)
+	assert_eq(_sprite_path(actor), idle, "and stands again where he stopped")
+
+	GameStateService.perform_intent(Verbs.LOOK, "obj_neon_sign")
+	GameStateService.drain()
+	await wait_frames(2)
+	assert_eq(_sprite_path(actor), "res://assets/sprites/pc_player/talk.png", "he speaks")
+
+	main.gameplay_ui.subtitles.dismiss()
+	await wait_frames(2)
+	assert_eq(_sprite_path(actor), idle, "and shuts up when the line goes")
+
+
+## The interact reach of 11.5 is implicit: no rule asks for it.
+func test_an_interaction_with_consequences_plays_the_reach() -> void:
+	await _start_idle()
+	var actor: ActorView = SceneManager.current_view.get_entity_view("pc_player")
+
+	GameStateService.perform_intent(Verbs.PICK_UP, "obj_flyer_stack")
+	GameStateService.drain()
+	await wait_frames(2)
+
+	assert_eq(_sprite_path(actor), "res://assets/sprites/pc_player/interact.png", "he reaches")
+	assert_true(GameStateService.is_input_locked(), "and the consequences wait for the reach")
+
+	await wait_seconds(SceneManager.ANIM_SEC + 0.3)
+	assert_ne(_sprite_path(actor), "res://assets/sprites/pc_player/interact.png", "one beat only")
+	assert_true(GameStateService.queries.has_item("item_flyer"), "then the flyer is his")
+
+
+## A facing may name its own drawing; the rest are mirrored (12.2).
+func test_facing_picks_the_drawing_and_the_mirror() -> void:
+	await _start_idle()
+	var actor: ActorView = SceneManager.current_view.get_entity_view("pc_player")
+	var sprite: Sprite2D = actor.get_node("Sprite") as Sprite2D
+
+	actor.set_facing(Statuses.FACING_UP)
+	assert_eq(_sprite_path(actor), "res://assets/sprites/pc_player/idle_up.png", "his back to us")
+	assert_false(sprite.flip_h)
+
+	actor.set_facing(Statuses.FACING_RIGHT)
+	assert_eq(_sprite_path(actor), "res://assets/sprites/pc_player/idle.png")
+	assert_true(sprite.flip_h, "the left-facing drawing, mirrored")
+
+
+## An NPC state names a pose of its own, and keeps it across the swap (10.2).
+func test_an_npc_shows_the_pose_of_its_state() -> void:
+	await _start_idle()
+	var bouncer: ActorView = SceneManager.current_view.get_entity_view("npc_bouncer")
+	assert_eq(_sprite_path(bouncer), "res://assets/sprites/npc_bouncer/idle_arms_crossed.png")
+
+	GameStateService.enqueue_effects(
+		[{"op": Ops.SET_ENTITY_STATE, "entity_id": "npc_bouncer", "state": "distracted"}], "test"
+	)
+	GameStateService.drain()
+	await wait_frames(2)
+
+	assert_eq(_sprite_path(bouncer), "res://assets/sprites/npc_bouncer/idle_looking_away.png")

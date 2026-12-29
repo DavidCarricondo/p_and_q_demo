@@ -65,7 +65,7 @@ static func _validate_animations(
 	var mirrored: bool = bool(animations.get("mirror_left_right", false))
 	for facing: Variant in facings:
 		var facing_name: String = String(facing)
-		for slot: String in ["idle", "walk"]:
+		for slot: String in Statuses.ANIM_REQUIRED:
 			var key: String = "%s_%s" % [slot, facing_name]
 			if animations.has(key):
 				continue

@@ -143,7 +143,7 @@ func _finish_intent(
 	else:
 		EventBus.publish(Events.INTERACTION_PERFORMED, payload)
 	enqueue_effects(
-		result.effects,
+		result.queued_effects(ContentDB.get_config().player_actor_id),
 		"intent.%s.%s" % [verb, target_id],
 		{"variant_counter": result.variant_counter}
 	)

@@ -31,6 +31,16 @@ const FACING_UP: String = "up"
 const FACING_DOWN: String = "down"
 const FACING_ALL: Array[String] = [FACING_LEFT, FACING_RIGHT, FACING_UP, FACING_DOWN]
 
+# --- Animation slots (Section 12.2) ---
+const ANIM_IDLE: String = "idle"
+const ANIM_WALK: String = "walk"
+const ANIM_TALK: String = "talk"
+const ANIM_INTERACT: String = "interact"
+## Slots every actor must declare for each of its facings (9.4).
+const ANIM_REQUIRED: Array[String] = [ANIM_IDLE, ANIM_WALK]
+## `pc_anim` value suppressing the implicit interact reach of 11.5.
+const PC_ANIM_NONE: String = "none"
+
 # --- item_added.source / item_removed.reason (Section 8.2) ---
 const SOURCE_WORLD: String = "world"
 const SOURCE_COMBINE: String = "combine"

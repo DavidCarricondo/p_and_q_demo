@@ -23,8 +23,8 @@
 
   "sizes": {
     "_note": "Engine-space pixels on the room canvas. actor_height is the texture height of every actor sprite (depth scaling shrinks it at runtime); object_box and icon_box are bounding boxes.",
-    "actor_height": 256,
-    "object_box": [128, 128],
+    "actor_height": 512,
+    "object_box": [256, 256],
     "icon_box": [96, 96],
     "icon_margin": 6
   }

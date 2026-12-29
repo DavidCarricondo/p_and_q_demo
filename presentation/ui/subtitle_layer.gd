@@ -14,6 +14,9 @@ const TOAST_SEC: float = 2.2
 var _label: Label = null
 var _toast: Label = null
 var _speaker_id: String = ""
+## Who is currently playing their talk animation, so the pose is taken off the
+## previous speaker when a line replaces another.
+var _talking_id: String = ""
 var _blocking: bool = false
 ## Runs when the current line is dismissed (dialogue lines acknowledge the
 ## session through this instead of completing the effect queue directly).
@@ -81,6 +84,7 @@ func dismiss() -> void:
 		return
 	_label.visible = false
 	_generation += 1
+	_set_talking("")
 	var callback: Callable = _on_dismiss
 	_on_dismiss = Callable()
 	line_dismissed.emit()
@@ -96,7 +100,31 @@ func _present(text: String, color: Color) -> void:
 	_label.text = text
 	_label.add_theme_color_override("font_color", color)
 	_label.visible = true
+	_set_talking(_speaker_id)
 	_place_above_speaker()
+
+
+## The speaker holds its talk animation for exactly as long as its line is on
+## screen (12.2) — a `say_line` and a dialogue line behave identically here.
+func _set_talking(speaker_id: String) -> void:
+	if speaker_id != _talking_id:
+		var previous: ActorView = _view_for(_talking_id)
+		if previous != null:
+			previous.set_action("")
+		_talking_id = speaker_id
+	# Reapplied on every line rather than only on a change of speaker: walking
+	# away mid-line takes the pose off the actor, and the next line puts it back.
+	var view: ActorView = _view_for(_talking_id)
+	if view != null:
+		view.set_action(Statuses.ANIM_TALK)
+
+
+## The speaker's view in the room on screen, or null — a line may well be spoken
+## by someone the player cannot see (an offscreen object, a narrator).
+func _view_for(speaker_id: String) -> ActorView:
+	if speaker_id.is_empty() or SceneManager.current_view == null:
+		return null
+	return SceneManager.current_view.get_entity_view(speaker_id)
 
 
 ## Auto-dismiss that goes stale the moment a newer line replaces this one.
@@ -126,9 +154,7 @@ func _show_toast(text: String) -> void:
 func _place_above_speaker() -> void:
 	var width: float = 900.0
 	var anchor: Vector2 = Vector2(UiTheme.CANVAS.x * 0.5, UiTheme.CANVAS.y * 0.5)
-	var view: ActorView = null
-	if SceneManager.current_view != null:
-		view = SceneManager.current_view.get_entity_view(_speaker_id)
+	var view: ActorView = _view_for(_speaker_id)
 	if view != null:
 		var rect: Rect2 = view.get_pick_rect()
 		anchor = (
