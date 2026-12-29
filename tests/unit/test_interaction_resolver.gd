@@ -138,3 +138,30 @@ func test_non_droppable_items_fall_through_to_the_default_line() -> void:
 	harness.state.add_item("item_rope")
 	var result: InteractionResult = harness.resolver.resolve(Verbs.DROP, "item_rope")
 	assert_eq(result.source, "default")
+
+
+## The implicit reach of 11.5: the PC animates for what it acts on, and only for
+## what it acts on — a look line moves nobody.
+func test_a_rule_with_consequences_queues_the_interact_reach() -> void:
+	var result: InteractionResult = harness.resolver.resolve(Verbs.USE, "obj_box", "item_key")
+	var queued: Array = result.queued_effects("pc_hero")
+
+	assert_eq(String(queued[0]["op"]), Ops.PLAY_ANIM, "the reach runs first")
+	assert_eq(String(queued[0]["entity_id"]), "pc_hero")
+	assert_eq(String(queued[0]["anim"]), Statuses.ANIM_INTERACT)
+	assert_eq(queued.slice(1), result.effects, "the rule's own effects follow, untouched")
+
+
+func test_a_talking_rule_queues_no_animation() -> void:
+	var result: InteractionResult = harness.resolver.resolve(Verbs.LOOK, "obj_box")
+	assert_eq(result.queued_effects("pc_hero"), result.effects)
+
+
+func test_pc_anim_names_another_animation_or_opts_out() -> void:
+	var result: InteractionResult = harness.resolver.resolve(Verbs.USE, "obj_box", "item_key")
+
+	result.pc_anim = "hug_coin"
+	assert_eq(String(result.queued_effects("pc_hero")[0]["anim"]), "hug_coin")
+
+	result.pc_anim = Statuses.PC_ANIM_NONE
+	assert_eq(result.queued_effects("pc_hero"), result.effects)

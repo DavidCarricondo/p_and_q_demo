@@ -8,8 +8,8 @@ extends SceneTree
 ## room backgrounds, entity sprites, item icons and silent audio — so content is
 ## playable the moment it validates and art never blocks design.
 
-const ACTOR_SIZE: Vector2i = Vector2i(128, 256)
-const OBJECT_SIZE: Vector2i = Vector2i(128, 128)
+const ACTOR_SIZE: Vector2i = Vector2i(256, 512)
+const OBJECT_SIZE: Vector2i = Vector2i(256, 256)
 const ICON_SIZE: Vector2i = Vector2i(96, 96)
 const SILENCE_SEC: float = 1.0
 const SAMPLE_RATE: int = 22050

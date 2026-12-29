@@ -91,12 +91,12 @@ Layout: 3 × 2 grid, 6 cells used.
 
 | Cell | Subject | Output file | Size |
 |---|---|---|---|
-| 1 | `idle` | `assets/sprites/npc_bouncer/idle.png` | 256 px tall, width free |
-| 2 | `idle_arms_crossed` | `assets/sprites/npc_bouncer/idle_arms_crossed.png` | 256 px tall, width free |
-| 3 | `idle_glaring` | `assets/sprites/npc_bouncer/idle_glaring.png` | 256 px tall, width free |
-| 4 | `idle_looking_away` | `assets/sprites/npc_bouncer/idle_looking_away.png` | 256 px tall, width free |
-| 5 | `talk` | `assets/sprites/npc_bouncer/talk.png` | 256 px tall, width free |
-| 6 | `walk` | `assets/sprites/npc_bouncer/walk.png` | 256 px tall, width free |
+| 1 | `idle` | `assets/sprites/npc_bouncer/idle.png` | 512 px tall, width free |
+| 2 | `idle_arms_crossed` | `assets/sprites/npc_bouncer/idle_arms_crossed.png` | 512 px tall, width free |
+| 3 | `idle_glaring` | `assets/sprites/npc_bouncer/idle_glaring.png` | 512 px tall, width free |
+| 4 | `idle_looking_away` | `assets/sprites/npc_bouncer/idle_looking_away.png` | 512 px tall, width free |
+| 5 | `talk` | `assets/sprites/npc_bouncer/talk.png` | 512 px tall, width free |
+| 6 | `walk` | `assets/sprites/npc_bouncer/walk.png` | 512 px tall, width free |
 
 ```text
 hand-painted 2D point-and-click adventure game art, thick confident ink linework over painted cel shading, slightly exaggerated cartoon proportions with believable anatomy underneath, warm sodium-orange night palette with deep blue-violet shadows, visible brush texture, gritty but affectionate Spanish urban nightlife, cinematic lighting that still reads clearly at 1920x1080. eye-level camera at standing height, orthographic-ish flat framing with almost no lens distortion, subjects seen straight on.
@@ -127,12 +127,12 @@ Layout: 3 × 2 grid, 6 cells used.
 
 | Cell | Subject | Output file | Size |
 |---|---|---|---|
-| 1 | `idle` | `assets/sprites/npc_drunk/idle.png` | 256 px tall, width free |
-| 2 | `hug_coin` | `assets/sprites/npc_drunk/hug_coin.png` | 256 px tall, width free |
-| 3 | `idle_happy` | `assets/sprites/npc_drunk/idle_happy.png` | 256 px tall, width free |
-| 4 | `idle_mourning` | `assets/sprites/npc_drunk/idle_mourning.png` | 256 px tall, width free |
-| 5 | `talk` | `assets/sprites/npc_drunk/talk.png` | 256 px tall, width free |
-| 6 | `walk` | `assets/sprites/npc_drunk/walk.png` | 256 px tall, width free |
+| 1 | `idle` | `assets/sprites/npc_drunk/idle.png` | 512 px tall, width free |
+| 2 | `hug_coin` | `assets/sprites/npc_drunk/hug_coin.png` | 512 px tall, width free |
+| 3 | `idle_happy` | `assets/sprites/npc_drunk/idle_happy.png` | 512 px tall, width free |
+| 4 | `idle_mourning` | `assets/sprites/npc_drunk/idle_mourning.png` | 512 px tall, width free |
+| 5 | `talk` | `assets/sprites/npc_drunk/talk.png` | 512 px tall, width free |
+| 6 | `walk` | `assets/sprites/npc_drunk/walk.png` | 512 px tall, width free |
 
 ```text
 hand-painted 2D point-and-click adventure game art, thick confident ink linework over painted cel shading, slightly exaggerated cartoon proportions with believable anatomy underneath, warm sodium-orange night palette with deep blue-violet shadows, visible brush texture, gritty but affectionate Spanish urban nightlife, cinematic lighting that still reads clearly at 1920x1080. eye-level camera at standing height, orthographic-ish flat framing with almost no lens distortion, subjects seen straight on.
@@ -163,10 +163,10 @@ Layout: 2 × 2 grid, 4 cells used.
 
 | Cell | Subject | Output file | Size |
 |---|---|---|---|
-| 1 | `idle` | `assets/sprites/npc_friend/idle.png` | 256 px tall, width free |
-| 2 | `idle_djing` | `assets/sprites/npc_friend/idle_djing.png` | 256 px tall, width free |
-| 3 | `talk` | `assets/sprites/npc_friend/talk.png` | 256 px tall, width free |
-| 4 | `walk` | `assets/sprites/npc_friend/walk.png` | 256 px tall, width free |
+| 1 | `idle` | `assets/sprites/npc_friend/idle.png` | 512 px tall, width free |
+| 2 | `idle_djing` | `assets/sprites/npc_friend/idle_djing.png` | 512 px tall, width free |
+| 3 | `talk` | `assets/sprites/npc_friend/talk.png` | 512 px tall, width free |
+| 4 | `walk` | `assets/sprites/npc_friend/walk.png` | 512 px tall, width free |
 
 ```text
 hand-painted 2D point-and-click adventure game art, thick confident ink linework over painted cel shading, slightly exaggerated cartoon proportions with believable anatomy underneath, warm sodium-orange night palette with deep blue-violet shadows, visible brush texture, gritty but affectionate Spanish urban nightlife, cinematic lighting that still reads clearly at 1920x1080. eye-level camera at standing height, orthographic-ish flat framing with almost no lens distortion, subjects seen straight on.
@@ -195,12 +195,12 @@ Layout: 3 × 2 grid, 6 cells used.
 
 | Cell | Subject | Output file | Size |
 |---|---|---|---|
-| 1 | `idle` | `assets/sprites/pc_player/idle.png` | 256 px tall, width free |
-| 2 | `idle_up` | `assets/sprites/pc_player/idle_up.png` | 256 px tall, width free |
-| 3 | `interact` | `assets/sprites/pc_player/interact.png` | 256 px tall, width free |
-| 4 | `talk` | `assets/sprites/pc_player/talk.png` | 256 px tall, width free |
-| 5 | `walk` | `assets/sprites/pc_player/walk.png` | 256 px tall, width free |
-| 6 | `walk_up` | `assets/sprites/pc_player/walk_up.png` | 256 px tall, width free |
+| 1 | `idle` | `assets/sprites/pc_player/idle.png` | 512 px tall, width free |
+| 2 | `idle_up` | `assets/sprites/pc_player/idle_up.png` | 512 px tall, width free |
+| 3 | `interact` | `assets/sprites/pc_player/interact.png` | 512 px tall, width free |
+| 4 | `talk` | `assets/sprites/pc_player/talk.png` | 512 px tall, width free |
+| 5 | `walk` | `assets/sprites/pc_player/walk.png` | 512 px tall, width free |
+| 6 | `walk_up` | `assets/sprites/pc_player/walk_up.png` | 512 px tall, width free |
 
 ```text
 hand-painted 2D point-and-click adventure game art, thick confident ink linework over painted cel shading, slightly exaggerated cartoon proportions with believable anatomy underneath, warm sodium-orange night palette with deep blue-violet shadows, visible brush texture, gritty but affectionate Spanish urban nightlife, cinematic lighting that still reads clearly at 1920x1080. eye-level camera at standing height, orthographic-ish flat framing with almost no lens distortion, subjects seen straight on.
@@ -231,11 +231,11 @@ Layout: 3 × 2 grid, 5 cells used.
 
 | Cell | Subject | Output file | Size |
 |---|---|---|---|
-| 1 | `obj_dumpster.default` | `assets/sprites/obj_dumpster/default.png` | fits 300 × 200 |
-| 2 | `obj_dumpster.moved` | `assets/sprites/obj_dumpster/moved.png` | fits 300 × 200 |
-| 3 | `obj_grate.coin_below` | `assets/sprites/obj_grate/coin_below.png` | fits 220 × 80 |
-| 4 | `obj_grate.coin_taken` | `assets/sprites/obj_grate/coin_taken.png` | fits 220 × 80 |
-| 5 | `obj_stick.available` | `assets/sprites/obj_stick/available.png` | fits 240 × 70 |
+| 1 | `obj_dumpster.default` | `assets/sprites/obj_dumpster/default.png` | fits 600 × 400 |
+| 2 | `obj_dumpster.moved` | `assets/sprites/obj_dumpster/moved.png` | fits 600 × 400 |
+| 3 | `obj_grate.coin_below` | `assets/sprites/obj_grate/coin_below.png` | fits 440 × 160 |
+| 4 | `obj_grate.coin_taken` | `assets/sprites/obj_grate/coin_taken.png` | fits 440 × 160 |
+| 5 | `obj_stick.available` | `assets/sprites/obj_stick/available.png` | fits 480 × 140 |
 
 ```text
 hand-painted 2D point-and-click adventure game art, thick confident ink linework over painted cel shading, slightly exaggerated cartoon proportions with believable anatomy underneath, warm sodium-orange night palette with deep blue-violet shadows, visible brush texture, gritty but affectionate Spanish urban nightlife, cinematic lighting that still reads clearly at 1920x1080. eye-level camera at standing height, orthographic-ish flat framing with almost no lens distortion, subjects seen straight on.
@@ -243,9 +243,9 @@ hand-painted 2D point-and-click adventure game art, thick confident ink linework
 Prop sheet for the props of "El callejon". They all live in that room, so light them for: cold blue-green fluorescent light, black-teal shadows, one distant warm orange spill from the street mouth at the left.
 
 The props, described once each:
-- Contenedor, about 300×200 px on the room canvas: A municipal wheeled dumpster in three-quarter view, dented green plastic body, black lid, two grubby castor wheels, one drooping side handle. Sits slightly crooked, as if hiding something.
-- Rejilla, about 220×80 px on the room canvas: A rusted rectangular street drain grate set flush into the alley floor, seen from above at a shallow angle, thick iron bars with black gaps between them.
-- Palo de escoba, about 240×70 px on the room canvas: A retired wooden broom handle lying on the ground, no brush head left, one end splintered, pale wood darkened with grime.
+- Contenedor, about 600×400 px on the room canvas: A municipal wheeled dumpster in three-quarter view, dented green plastic body, black lid, two grubby castor wheels, one drooping side handle. Sits slightly crooked, as if hiding something.
+- Rejilla, about 440×160 px on the room canvas: A rusted rectangular street drain grate set flush into the alley floor, seen from above at a shallow angle, thick iron bars with black gaps between them.
+- Palo de escoba, about 480×140 px on the room canvas: A retired wooden broom handle lying on the ground, no brush head left, one end splintered, pale wood darkened with grime.
 
 One single image containing exactly 5 props in a 3 × 2 grid, evenly spaced, read left to right then top to bottom: Leave the last cell of the grid completely empty.
 1. Contenedor, variant "default" — standing crooked and flush against the wall, lid down
@@ -268,9 +268,9 @@ Layout: 3 × 1 grid, 3 cells used.
 
 | Cell | Subject | Output file | Size |
 |---|---|---|---|
-| 1 | `obj_dj_booth.default` | `assets/sprites/obj_dj_booth/default.png` | fits 480 × 280 |
-| 2 | `obj_mixer.music_off` | `assets/sprites/obj_mixer/music_off.png` | fits 180 × 70 |
-| 3 | `obj_mixer.music_on` | `assets/sprites/obj_mixer/music_on.png` | fits 180 × 70 |
+| 1 | `obj_dj_booth.default` | `assets/sprites/obj_dj_booth/default.png` | fits 960 × 560 |
+| 2 | `obj_mixer.music_off` | `assets/sprites/obj_mixer/music_off.png` | fits 360 × 140 |
+| 3 | `obj_mixer.music_on` | `assets/sprites/obj_mixer/music_on.png` | fits 360 × 140 |
 
 ```text
 hand-painted 2D point-and-click adventure game art, thick confident ink linework over painted cel shading, slightly exaggerated cartoon proportions with believable anatomy underneath, warm sodium-orange night palette with deep blue-violet shadows, visible brush texture, gritty but affectionate Spanish urban nightlife, cinematic lighting that still reads clearly at 1920x1080. eye-level camera at standing height, orthographic-ish flat framing with almost no lens distortion, subjects seen straight on.
@@ -278,8 +278,8 @@ hand-painted 2D point-and-click adventure game art, thick confident ink linework
 Prop sheet for the props of "El Bar (por dentro)". They all live in that room, so light them for: saturated magenta, cyan and gold stage light over warm amber room light, deep purple shadows, glints on glass and chrome.
 
 The props, described once each:
-- Cabina del DJ, about 480×280 px on the room canvas: A modest DJ setup on a low stage: two scuffed PA speakers flanking a waist-high table, a laptop plastered with stickers, coiled cables underneath, and an energy drink can the size of a small child. Seen straight on.
-- Mesa de mezclas, about 180×70 px on the room canvas: A DJ mixer seen from a shallow top-down angle: black chassis, a row of channel faders, knobs, a jog wheel, and a hand-written NO TOCAR sign taped to its front edge.
+- Cabina del DJ, about 960×560 px on the room canvas: A modest DJ setup on a low stage: two scuffed PA speakers flanking a waist-high table, a laptop plastered with stickers, coiled cables underneath, and an energy drink can the size of a small child. Seen straight on.
+- Mesa de mezclas, about 360×140 px on the room canvas: A DJ mixer seen from a shallow top-down angle: black chassis, a row of channel faders, knobs, a jog wheel, and a hand-written NO TOCAR sign taped to its front edge.
 
 One single image containing exactly 3 props in a 3 × 1 grid, evenly spaced, read left to right then top to bottom:
 1. Cabina del DJ, variant "default" — the booth complete and powered, small green and red equipment LEDs alive, laptop screen glowing
@@ -300,14 +300,14 @@ Layout: 3 × 3 grid, 8 cells used.
 
 | Cell | Subject | Output file | Size |
 |---|---|---|---|
-| 1 | `obj_bar_door.closed` | `assets/sprites/obj_bar_door/closed.png` | fits 200 × 340 |
-| 2 | `obj_bar_door.open` | `assets/sprites/obj_bar_door/open.png` | fits 200 × 340 |
-| 3 | `obj_bench.default` | `assets/sprites/obj_bench/default.png` | fits 300 × 160 |
-| 4 | `obj_bench.gum_spotted` | `assets/sprites/obj_bench/gum_spotted.png` | fits 300 × 160 |
-| 5 | `obj_bench.gum_taken` | `assets/sprites/obj_bench/gum_taken.png` | fits 300 × 160 |
-| 6 | `obj_flyer_stack.full` | `assets/sprites/obj_flyer_stack/full.png` | fits 160 × 140 |
-| 7 | `obj_flyer_stack.one_less` | `assets/sprites/obj_flyer_stack/one_less.png` | fits 160 × 140 |
-| 8 | `obj_neon_sign.flickering` | `assets/sprites/obj_neon_sign/flickering.png` | fits 420 × 140 |
+| 1 | `obj_bar_door.closed` | `assets/sprites/obj_bar_door/closed.png` | fits 400 × 680 |
+| 2 | `obj_bar_door.open` | `assets/sprites/obj_bar_door/open.png` | fits 400 × 680 |
+| 3 | `obj_bench.default` | `assets/sprites/obj_bench/default.png` | fits 600 × 320 |
+| 4 | `obj_bench.gum_spotted` | `assets/sprites/obj_bench/gum_spotted.png` | fits 600 × 320 |
+| 5 | `obj_bench.gum_taken` | `assets/sprites/obj_bench/gum_taken.png` | fits 600 × 320 |
+| 6 | `obj_flyer_stack.full` | `assets/sprites/obj_flyer_stack/full.png` | fits 320 × 280 |
+| 7 | `obj_flyer_stack.one_less` | `assets/sprites/obj_flyer_stack/one_less.png` | fits 320 × 280 |
+| 8 | `obj_neon_sign.flickering` | `assets/sprites/obj_neon_sign/flickering.png` | fits 840 × 280 |
 
 ```text
 hand-painted 2D point-and-click adventure game art, thick confident ink linework over painted cel shading, slightly exaggerated cartoon proportions with believable anatomy underneath, warm sodium-orange night palette with deep blue-violet shadows, visible brush texture, gritty but affectionate Spanish urban nightlife, cinematic lighting that still reads clearly at 1920x1080. eye-level camera at standing height, orthographic-ish flat framing with almost no lens distortion, subjects seen straight on.
@@ -315,10 +315,10 @@ hand-painted 2D point-and-click adventure game art, thick confident ink linework
 Prop sheet for the props of "Calle del Bar". They all live in that room, so light them for: sodium-lamp orange pooling on wet asphalt, deep blue-violet shadows, sky a flat dark indigo with no stars.
 
 The props, described once each:
-- Puerta del bar, about 200×340 px on the room canvas: The heavy metal entrance door of El Bar, seen straight on. Scuffed dark grey steel, riveted frame, a small hinged peephole hatch at head height, a battered kick plate at the bottom, no handle worth the name. It has been closed for longer than it has been open.
-- Banco, about 300×160 px on the room canvas: A public street bench seen in three-quarter view from the front-left: green-painted slats gone chalky, black cast-iron legs bolted into the pavement, one slat missing. It has seen things.
-- Monton de folletos, about 160×140 px on the room canvas: A stack of freshly printed party flyers taped and piled by the bar entrance, at knee height on a small ledge. Garish purple and yellow print, over-designed, laid out by someone very proud and not very careful.
-- Neon del bar, about 420×140 px on the room canvas: A cheap horizontal neon sign that should read EL BAR but has lost two letters, so it reads E BA. Rusted mounting bracket, dusty glass tubing, the dead letters visibly unlit rather than absent.
+- Puerta del bar, about 400×680 px on the room canvas: The heavy metal entrance door of El Bar, seen straight on. Scuffed dark grey steel, riveted frame, a small hinged peephole hatch at head height, a battered kick plate at the bottom, no handle worth the name. It has been closed for longer than it has been open.
+- Banco, about 600×320 px on the room canvas: A public street bench seen in three-quarter view from the front-left: green-painted slats gone chalky, black cast-iron legs bolted into the pavement, one slat missing. It has seen things.
+- Monton de folletos, about 320×280 px on the room canvas: A stack of freshly printed party flyers taped and piled by the bar entrance, at knee height on a small ledge. Garish purple and yellow print, over-designed, laid out by someone very proud and not very careful.
+- Neon del bar, about 840×280 px on the room canvas: A cheap horizontal neon sign that should read EL BAR but has lost two letters, so it reads E BA. Rusted mounting bracket, dusty glass tubing, the dead letters visibly unlit rather than absent.
 
 One single image containing exactly 8 props in a 3 × 3 grid, evenly spaced, read left to right then top to bottom: Leave the last cell of the grid completely empty.
 1. Puerta del bar, variant "closed" — shut tight, peephole hatch closed, a thin warm line of light escaping under the bottom edge

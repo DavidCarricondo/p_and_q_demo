@@ -45,6 +45,7 @@ func walk_to(point: Vector2) -> void:
 		_finish()
 		return
 	_walking = true
+	actor.set_action(Statuses.ANIM_WALK)
 
 
 ## Aborts the current walk without emitting `arrived` (a new click, 11.4.2).
@@ -53,6 +54,7 @@ func cancel() -> void:
 		return
 	_walking = false
 	_path = PackedVector2Array()
+	actor.set_action("")
 	path_cancelled.emit()
 
 
@@ -60,6 +62,7 @@ func cancel() -> void:
 func snap_to(point: Vector2) -> void:
 	_walking = false
 	_path = PackedVector2Array()
+	actor.set_action("")
 	actor.position = point
 	actor.apply_depth_scale()
 	_write_back_position()
@@ -95,6 +98,7 @@ func _step(delta: float) -> void:
 func _finish() -> void:
 	_walking = false
 	_path = PackedVector2Array()
+	actor.set_action("")
 	_write_back_position()
 	arrived.emit()
 

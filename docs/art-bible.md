@@ -31,14 +31,15 @@ breaks them renders wrong.
 | Pixel size **is** on-screen size | nothing normalises a texture; a 512-tall actor renders twice as big as a 256-tall one, then depth scaling shrinks both | `actor_view.gd:70` |
 | Crop tight; empty margin stays clickable | the pick rectangle is the whole texture, transparency included | `actor_view.gd:116` |
 | One PNG per state — **no animation** | `sprite_anim` resolves to a single file; `walk`, `talk`, `flickering` are one frame each | `actor_view.gd:58` |
+| An **action covers the state pose** while it runs | walking, talking and reaching draw the actor's `walk` / `talk` / `interact` frame; the state's own pose returns underneath when the action ends | `actor_view.gd` (`_current_sprite_name`) |
 | Mirrored actors must be drawn **facing left** | `mirror_left_right` flips the left-facing sprite for the right-facing direction | `core/defs/actor_def.gd` |
 
 Two consequences worth stating out loud:
 
-- **Actor height is fixed** (256 px by default) so every character shares a
+- **Actor height is fixed** (512 px by default) so every character shares a
   scale. Width is free — it is whatever the tight crop gives.
-- **Object size is a design decision, not a constant.** The 128×128 placeholder
-  is a stand-in; a dumpster on a 1920-wide canvas wants ~300×200. Set the real
+- **Object size is a design decision, not a constant.** The 256×256 placeholder
+  is a stand-in; a dumpster on a 1920-wide canvas wants ~600×400. Set the real
   size in `art/descriptions.json` and expect one polish pass on the room's
   `walk_to` points afterwards, with the F3 overlay (Section 29.3).
 
@@ -120,7 +121,7 @@ loud rather than silent.
   "entities": {
     "obj_x": {
       "name": "…", "brief": "…",
-      "box": [300, 200],           // on-canvas size; overrides sizes.object_box
+      "box": [600, 400],           // on-canvas size; overrides sizes.object_box
       "sheet_group": "room_alley", // which prop sheet, for objects placed nowhere
       "sprites": { "<sprite name>": "how this variant differs" }
     }

@@ -100,7 +100,10 @@ func intent(verb: String, target_id: String, item_id: String = "") -> Interactio
 		Events.INTERACTION_BLOCKED if result.blocked else Events.INTERACTION_PERFORMED,
 		{"verb": verb, "target_id": target_id, "item_id": item_id}
 	)
-	run(result.effects, {"variant_counter": result.variant_counter})
+	run(
+		result.queued_effects(corpus.config.player_actor_id),
+		{"variant_counter": result.variant_counter}
+	)
 	return result
 
 

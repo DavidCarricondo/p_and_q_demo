@@ -23,8 +23,8 @@ generated placeholder assets (29.2) — art never blocks design.
 - `tools/gen_placeholders.gd` (headless) reads the corpus and generates
   any missing referenced asset: solid-color room backgrounds with painted
   walkable outline and room ID label; labeled boxes for entity sprites
-  (sized from a `placeholder_size` field, default 128×256 actors /
-  128×128 objects); gray icons with item ID text; 1-second silent audio.
+  (sized from a `placeholder_size` field, default 256×512 actors /
+  256×256 objects); gray icons with item ID text; 1-second silent audio.
   Generated files land in the real asset paths (26.2 placeholder
   discipline) and are committed.
 - Final asset intake = overwrite the file, same name/dimensions; a CI

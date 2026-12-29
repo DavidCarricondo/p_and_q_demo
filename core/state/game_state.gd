@@ -227,9 +227,11 @@ func increment_node_visits(dialogue_node_id: String) -> int:
 	return value
 
 
-func increment_choices_taken(option_counter_key: String) -> void:
+func increment_choices_taken(option_counter_key: String) -> int:
 	var taken: Dictionary = dialogue["choices_taken"]
-	taken[option_counter_key] = int(taken.get(option_counter_key, 0)) + 1
+	var value: int = int(taken.get(option_counter_key, 0)) + 1
+	taken[option_counter_key] = value
+	return value
 
 
 func increment_attempts(entity_id: String, verb: String) -> int:

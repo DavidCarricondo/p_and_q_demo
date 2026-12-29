@@ -7,8 +7,8 @@ extends Node2D
 ## `GameStateService` and reacts to `entity_state_changed`. Position is authored
 ## at the entity's feet, which is also what depth scaling and Y-sorting use.
 
-const PLACEHOLDER_OBJECT_SIZE: Vector2i = Vector2i(128, 128)
-const PLACEHOLDER_ACTOR_SIZE: Vector2i = Vector2i(128, 256)
+const PLACEHOLDER_OBJECT_SIZE: Vector2i = Vector2i(256, 256)
+const PLACEHOLDER_ACTOR_SIZE: Vector2i = Vector2i(256, 512)
 
 var entity_id: String = ""
 var is_actor: bool = false
@@ -19,6 +19,20 @@ var _room: RoomDef = null
 var _facing: String = Statuses.FACING_RIGHT
 var _sprite: Sprite2D = null
 var _state_subscription: Callable = Callable()
+## Animation slot covering the state pose while it lasts — "walk" while the
+## walker runs, "talk" while a line is on screen, a `play_anim` name for a beat
+## (12.2, 11.5). Empty means the entity shows its state's own pose.
+var _action: String = ""
+## Seconds left of a timed action; 0 while a held action or no action runs.
+var _action_seconds_left: float = 0.0
+
+
+## Only timed actions need a frame: the countdown that returns the entity to its
+## state pose. Held actions are cleared by whoever set them.
+func _process(delta: float) -> void:
+	_action_seconds_left -= delta
+	if _action_seconds_left <= 0.0:
+		set_action("")
 
 
 func _exit_tree() -> void:
@@ -33,6 +47,7 @@ func setup(id: String, room: RoomDef) -> void:
 	_definition = ContentDB.get_entity(id)
 	is_actor = _definition is ActorDef
 	_sprite = %Sprite
+	set_process(false)
 	if is_actor:
 		walker = Walker.new()
 		walker.setup(self, _definition as ActorDef, room)
@@ -47,15 +62,32 @@ func setup(id: String, room: RoomDef) -> void:
 	)
 
 
-## Reloads the sprite for the entity's current state.
+## Holds `slot` until it is cleared with an empty string — walking and talking
+## last exactly as long as the thing that caused them.
+func set_action(slot: String) -> void:
+	_action_seconds_left = 0.0
+	set_process(false)
+	if slot == _action:
+		return
+	_action = slot
+	refresh_texture()
+
+
+## Shows `anim` for `seconds` and then falls back to the state pose: the
+## `play_anim` op and the implicit interact reach of 11.5.
+func play_action(anim: String, seconds: float) -> void:
+	set_action(anim)
+	if anim.is_empty():
+		return
+	_action_seconds_left = maxf(seconds, 0.01)
+	set_process(true)
+
+
+## Reloads the sprite for what the entity is doing right now.
 func refresh_texture() -> void:
 	if _definition == null:
 		return
-	var state_id: String = GameStateService.get_entity_state(entity_id)
-	var state: StateDef = _definition.get_state(state_id)
-	var sprite_name: String = ""
-	if state != null:
-		sprite_name = state.sprite if state.sprite != "" else state.sprite_anim
+	var sprite_name: String = _current_sprite_name()
 	var path: String = AssetPaths.entity_sprite(entity_id, sprite_name)
 	if ResourceLoader.exists(path):
 		_sprite.texture = load(path)
@@ -118,6 +150,30 @@ func get_pick_rect() -> Rect2:
 		return Rect2(position, Vector2.ZERO)
 	var size: Vector2 = _sprite.texture.get_size() * scale
 	return Rect2(position - Vector2(size.x * 0.5, size.y), size)
+
+
+## The sprite to draw right now: the running action when there is one, the
+## current state's pose otherwise — both resolved through the actor's animation
+## table, so each facing can name its own drawing (12.2).
+func _current_sprite_name() -> String:
+	var state: StateDef = _definition.get_state(GameStateService.get_entity_state(entity_id))
+	var state_sprite: String = ""
+	if state != null:
+		state_sprite = state.sprite if state.sprite != "" else state.sprite_anim
+	var actor: ActorDef = _definition as ActorDef
+	if actor == null:
+		return state_sprite
+	if not _action.is_empty():
+		var action_sprite: String = actor.get_animation(_action, _facing)
+		# A `play_anim` op may also name a sprite the table does not declare.
+		return action_sprite if action_sprite != "" else _action
+	# The state names the idle pose. Looking that name up as a slot is what lets
+	# an actor with no special pose still turn — `idle` becomes `idle_up` — while
+	# a state that names a pose of its own (`idle_arms_crossed`) keeps it.
+	var posed: String = actor.get_animation(
+		state_sprite if not state_sprite.is_empty() else Statuses.ANIM_IDLE, _facing
+	)
+	return posed if not posed.is_empty() else state_sprite
 
 
 func _default_facing() -> String:
